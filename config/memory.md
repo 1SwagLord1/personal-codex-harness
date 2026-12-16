@@ -83,7 +83,9 @@ fresh worker. Keep the existing V1 store and its generation and read settings.
 The lifecycle analysis below describes the [17.9.0 baseline][cm]. The
 [17.12.0 release](https://github.com/thedotmack/claude-mem/releases/tag/v17.12.0)
 retains the provider, SQLite schema and local MCP registration. The launcher
-now uses protocol 8. See [maintenance](maintenance.md) before updating or restoring.
+now uses protocol 8. The [live compaction](../evals/recovery.md#live-compaction)
+preserved the indexed data and resumed native backfill. See
+[maintenance](maintenance.md) before updating or restoring.
 
 - **Ingress.** SessionStart supplies project context. UserPromptSubmit initializes
   the session. PreToolUse targets file context. PostToolUse sends eligible observations.

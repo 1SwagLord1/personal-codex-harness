@@ -11,7 +11,15 @@ describe one installation. A successful check can leave an update pending.
 | OpenAI Docs | Hosted by the provider. | Check MCP initialization and both allowed tools. Discovery can lag a short first turn. |
 | CodeGraph | The [daily job](../scripts/maintain.py) can advance the existing standalone Apple silicon install. | Review changes outside the allowlist. Keep telemetry and the upstream update check off. Never run the integration installer. |
 | npm Codex CLI, Node, npm and Bun | Daily release detection. No automatic global package replacement. | The [CLI helper](https://github.com/openai/codex/blob/rust-v0.178.0/codex-rs/tui/src/update_action.rs) uses an unpinned global npm install. Compare the exact stable tag and registry release, verify integrity, retain the previous package and test in a disposable home. Homebrew Node can replace npm and shared libraries. Bun changes the worker and compiled launcher. Review compatibility before switching. |
-| Claude-Mem | Daily upstream and on-disk bundle check. Deployment is gated. | Review the locked dependencies, schema, capture, data destinations, hooks and launcher. Back up, test and switch together as below. |
+| Claude-Mem | Daily release, bundle, launcher and running worker check. Detection only. | Review the locked dependencies, schema, capture, data destinations, hooks and launcher. Back up, test and switch together as below. |
+
+The [CLI update command](https://developers.openai.com/codex/cli/reference/)
+has no exact-target option on 0.178.0. Its npm path cannot bind a verified build to
+an idle, reversible switch. The [managed daemon](https://github.com/openai/codex/blob/rust-v0.178.0/codex-rs/app-server-daemon/README.md)
+can restart its own server. It does not update the global CLI. Do not schedule
+another updater for it. Apply compatible changes within existing authority once
+the technical checks pass. Hold migrations, access changes and new data flows
+for an explicit decision.
 
 ## Daily job
 
@@ -44,30 +52,58 @@ launchctl bootstrap "gui/$(id -u)" "$job"
 )
 ```
 
-Check `launchctl print "gui/$(id -u)/local.personal-harness.maintenance"` and
-the last line of `~/Library/Application Support/Personal Codex Harness/Updates/history.jsonl`.
-The last 30 checks contain versions, decisions and error classes. A nonblocking
+Show the most recent check without contacting upstream or starting a worker.
+Check its timestamp, pending releases, mismatches and errors even on exit zero.
+
+```sh
+dir="$HOME/Library/Application Support/Personal Codex Harness/Updates"
+/opt/homebrew/bin/python3 -I -B "$dir/maintain.py" --status
+launchctl print "gui/$(id -u)/local.personal-harness.maintenance"
+```
+
+`history.jsonl` keeps 30 checks with versions, decisions and error classes. A nonblocking
 lock excludes concurrent jobs. Failures are isolated per component. Retry at the
 next interval or use `launchctl kickstart` with that service target after resolving
 the cause. Disable by unloading the idle job with `launchctl bootout` and moving
 its plist out of LaunchAgents. Keep prior binaries and history.
 
-CodeGraph requires a newer stable patch in the same minor series. Only language
-extractors, tests, Markdown and the package version may change. Incomplete
-comparisons, other files or a busy process defer the update. Reject a release
-if its tag no longer points at the compared revision. Verify the archive
-digest and GitHub build attestation against the release workflow and the parent
-of the changelog-only tag. Only regular files and directories under the expected
-root are allowed. Check version and help in a temporary home, then atomically
-switch the managed symlink and check it again. A failed post-check restores
-the old link if still owned. Keep both directories. Inspect a failed candidate
-before retrying. To revert later, point the link back to the recorded old path
-when idle. The process check is advisory. Existing processes retain their files.
-Provenance and a path allowlist cannot certify arbitrary future behavior.
+## CodeGraph patch boundary
+
+The verified 1.6.7 receipt is embedded in the script. Check the real link target
+and hash the installed paths, executable flags and file contents. Compare from
+the receipted build commit, never from a previous tag. Only accept a newer
+stable patch in the same minor series with a complete forward comparison
+limited to language extractors, tests, Markdown and the package version.
+Recheck the candidate tag, asset SHA-256 and GitHub attestation for the release
+workflow and build commit (the parent of the changelog-only tag). Reject links,
+special files and archive paths outside the expected root.
+
+Both CLI probes use a deny-by-default macOS `sandbox-exec` profile with the
+bundle, required system files, a fresh writable scratch directory, a minimal
+environment and no network grant. A temporary home alone is insufficient.
+If the platform cannot enforce the profile, leave the current install active.
+The profile covers these probes only. Provenance cannot certify future behavior.
+
+The job lock excludes other job runs. Process snapshots before download,
+before probing and before switching can miss renamed or newly starting clients.
+They are advisory. Defer on observed activity. Never stop clients, modify
+an existing bundle, open an index or migrate it. Publish a new directory and
+atomically redirect the managed link. Check its target, CLI and contents before
+creating `~/.local/opt/codegraph/<version>.installed.json` once with version,
+source commit, archive and bundle digests, installation success and time.
+Missing or inconsistent evidence blocks further promotion. A failed post-check
+restores the prior link only while still owned. Preserve both versions for
+inspection. To revert later, point the idle link back to its verified old path.
 
 ## Memory maintenance
 
-Claude Code's marketplace auto-update and the [worker updater](https://github.com/thedotmack/claude-mem/blob/v17.12.0/src/services/auto-update/auto-update-check.ts)
+The daily report compares marketplace metadata, expected Claude and Codex
+cache files and the MCP bundle. Loaded client code can remain older until
+reconnection. The launcher reports its protocol via `--version`. Only a direct
+loopback health response with a matching listening PID identifies the running
+worker. Keep `unknown` on missing evidence. Never start a worker to check it.
+
+Claude Code's marketplace auto-update and the [worker updater](https://github.com/thedotmack/claude-mem/blob/v17.12.0/src/services/auto-update/auto-update-check.ts#L742-L766)
 compete. The worker follows a promoted release and can override a busy deferral.
 Neither path guarantees this installation's preflight or a coordinated Codex
 switch. Keep the two `thedotmack` marketplace auto-update flags off and
@@ -95,10 +131,21 @@ Leave provider, capture, access, cloud and telemetry settings alone.
    Check its PID, path, provider, queue, model, vectors, retrieval and a fresh client.
    On failure stop the new writer, reconcile state and restore the old components
    only if data remains compatible. Never revert newer observations silently.
-4. Database replacement is a separate operation requiring explicit acceptance.
-   Take a **fresh** snapshot at the write boundary. Use the pinned vendor restore
-   command with a snapshot name in its backup directory. Inspect
-   `backups/last-restore.json`, the saved pre-restore copy, worker readiness and
-   retrieval before admitting writes. Reconcile unknown results before retrying.
-   To undo, restore the pre-restore snapshot with matching settings and recheck.
-   Do not prune history, old backups, Chroma or logs as part of compaction.
+
+### Separately authorized physical compaction
+
+Drain producers, active sessions, parked work, hook spool and pending queues.
+Hold the [spawn gate](https://github.com/thedotmack/claude-mem/blob/v17.12.0/src/shared/worker-spawn-gate.ts)
+while stopping the identified worker. Confirm no open writers. Preserve the
+original, settings and device identity. Record row digests and high-water marks.
+Make a fresh compact snapshot, run the checks above and rehearse that exact
+snapshot offline. Recheck space, gate ownership, writers, queues and unchanged
+contents immediately before staging. Abort on drift.
+
+Use the pinned [pending restore path](https://github.com/thedotmack/claude-mem/blob/v17.12.0/src/services/backup/restore-swap.ts)
+and verify `backups/last-restore.json`, the saved original, rows, links and
+indexes before reopening. Check one worker, scoped retrieval, new observations
+and their vectors. On ambiguity stop writers, preserve both states and reconcile
+later commits before any retry or rollback. Restore with the matching identity.
+SQLite sequence counters can retain a higher value on rollback. Keep the
+original through acceptance. Preserve prior backups, Chroma, logs and history.

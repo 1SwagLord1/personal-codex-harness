@@ -89,9 +89,9 @@ vectors, no exact FTS match on those hits and no keyword fallback.
 
 At 00:42:27 the live counter was **8,704 / 105,588** eligible documents
 (8.24%, 96,884 remaining), zero quarantined failures. The index was growing.
-55 new project observations already had vectors. The worker reports
-`loading` during partial retrieval. Complete backfill and exhaustive recall
-remain unverified. Recheck `/api/search/status` and the error table together.
+55 new project observations already had vectors. The worker reported
+`loading` during partial retrieval. See the [completed backfill](#completed-backfill)
+for the subsequent `ready` state and retrieval limits.
 
 A second read transaction at 00:49 counted 20,835 chunks for 14,912 distinct
 documents. No failed, orphaned or malformed vectors were found. Both observation
@@ -99,12 +99,12 @@ FTS tables covered 86,054 records and both summary tables covered 5,838.
 Live FTS and vector objects occupied 121,401,344 and 25,501,696 bytes respectively.
 Counts grow during recovery. Use the same transaction when comparing SQL counts.
 
-## Physical recovery
+## Initial recovery rehearsal
 
 Private storage had 75,432,652,800 bytes free before the first snapshot and
 67,832,926,208 before the second. Both came from read-only connections using
 `VACUUM INTO` to new files. Verified SHA-256, full integrity and foreign keys.
-No copies entered Git. No live database swap or semantic deletion.
+No copies entered Git. The rehearsal left the live database in place.
 
 | At snapshot | Before switch | After switch, 00:37 |
 | --- | ---: | ---: |
@@ -118,7 +118,7 @@ No copies entered Git. No live database swap or semantic deletion.
 The second live sample had 783,253,504 occupied bytes and 96.68% free pages.
 The compact snapshot had zero free pages. Its FTS objects occupied 121,147,392
 bytes and vector objects 4,603,904 bytes by SQLite `dbstat`. Legacy Chroma
-remained separate at 2,987,824 KiB. No space was reclaimed in production.
+remained separate at 2,987,824 KiB. See the [subsequent live cutover](#live-compaction).
 
 Use a separate network-denied profile that allows only its own loopback port.
 Stage a synthetic sentinel, stop the test worker and exercise the vendor
@@ -151,3 +151,137 @@ components current, including the added npm and bundle checks. The
 rejected releases, a moved tag, integrity and provenance failures, network failure,
 contention, protected files, post-switch failure, an active process and
 inconsistent caches. There was no newer CodeGraph release for a live promotion.
+
+## Live compaction
+
+Backfill advanced from 20,672 of 105,631 eligible documents at 00:56 to
+48,576 of 105,683 at the write boundary. Pause indexing with the worker.
+Check recent task activity, tool events, processing status, parked sessions,
+spool, pending messages, sync state and the sole file holder. Hold the vendor
+spawn gate, verify worker exit and no open database handles. Keep the matching
+device settings, original files and a new SHA-256 checked `VACUUM INTO` snapshot.
+The earlier rehearsal image was never used for the live switch.
+
+The first preflight stopped before touching live data. The isolated rollback to
+an older fixture retained two higher [SQLite sequence counters](https://github.com/thedotmack/claude-mem/blob/v17.12.0/src/services/backup/restore-swap.ts#L199-L224).
+Check the higher counter on that rollback only. Resume production, drain again,
+take a new snapshot and repeat the offline worker and rollback trial. Enforce
+exact equality at the live boundary, including the counters.
+
+At 01:08, after rechecking the boundary, the pinned 17.12.0
+`stagePendingRestore` and `applyPendingRestore` functions returned a confirmed
+restore and a pre-restore copy. Every ordered row digest across 57 non-FTS
+tables agreed across source, snapshot, saved original and restored database.
+Full integrity and foreign key checks passed. The retained inventory included
+86,120 observations, 3,288 sessions, 5,839 summaries, 13,725 prompts,
+84,399 tool events, 65,729 observation/tool links, 105,078 file links and
+57,256 vector chunks. No semantic pruning or provider change.
+
+| Bytes | Before | After | Change |
+| --- | ---: | ---: | ---: |
+| Working SQLite before resuming writes | 23,571,783,680 | 758,714,368 | −22,813,069,312 (96.78%) |
+| Volume free at these boundaries | 66,570,076,160 | 65,785,323,520 | −784,752,640 |
+
+The retained original and backups still occupy space. APFS clones can share
+blocks and other disk activity affects the volume delta. Logical shrinkage
+does not imply free space gained. Preserve the pre-restore copy, settings
+and checksums privately. Reconcile all subsequent writes before any rollback.
+
+After restart, an online SQLite backup at 01:12 passed integrity, foreign keys,
+all four FTS external-content checks and bidirectional document ID comparisons.
+The eight record groups above had zero changed or missing original rows.
+On this offline copy, [native document rendering and counting](https://github.com/thedotmack/claude-mem/blob/v17.12.0/src/services/sqlite/search-vectors.ts)
+matched the independent SQL census. All 52,736 indexed documents had current
+text hashes and contiguous chunk numbers across 61,794 rows. At 01:14 all 19
+post-cut observations had both FTS entries and vectors.
+
+### Retrieval and continuity
+
+Use the same project, platform, observation type, one-hour local time window
+and top five on the original worker, isolated restore and restarted worker.
+After model warmup, compare IDs in order, vector presence, fallback and FTS
+matches. Only aggregate results are retained. The first topic marker is a
+limited relevance check.
+
+| Window | Paraphrase | Independent FTS term / count | First topic marker |
+| --- | --- | --- | --- |
+| Dec 16 20:00 | private extension distribution channel | marketplace / 51 | 1 |
+| Dec 16 23:00 | program comprehension dependency map | CodeGraph / 56 | 2 |
+| Dec 17 00:00 | reclaiming vacant pages | vacuum / 8 | 1 |
+| Dec 16 23:00 | penguin habitat in Antarctica | penguin / 0 | absent |
+
+Ranked IDs matched across the three runs. All 20 returned positions had
+vectors, no full query FTS match and no keyword fallback. The unrelated query
+still produced five neighbors. Coverage cannot establish retrieval precision.
+
+A fresh read-only Codex session with capture hooks disabled for that probe
+reported the V1 summary and project-scoped retrieval instruction. Its MCP events
+confirmed search, timeline and selective fetch. The session recovered the
+device identity requirement. Live observation processing continued separately.
+Both CLI and embedded app-server inventories retained Sol, `ultra`, default
+Standard, 256,000 per agent, memory enabled, 14 Personal Engineering skills,
+Claude-Mem search and the two OpenAI Docs tools. This probe did not wait for
+a new native consolidation.
+
+### Completed backfill
+
+The native indexer reached `ready`. At 01:45:35 the API and a read transaction
+agreed on **105,718 / 105,718** eligible documents (86,153 observations,
+5,839 summaries and 13,726 prompts), 118,480 chunks, zero remaining, failed,
+orphaned or malformed entries. One empty observation was ineligible. No
+pending messages, queued work, parked sessions, unprocessed spool files or
+consecutive observer failures. The live main file was 843,407,360 bytes with
+zero free pages. The logical database including WAL commits was 843,427,840
+bytes. FTS and vector objects occupied 121,364,480 and 117,104,640 bytes.
+
+The final online backup passed integrity, foreign keys, four FTS checks and
+document ID parity. Re-rendering every indexed document with 17.12.0 found
+zero stale hashes, zero chunk gaps and zero all-zero vectors. No original keys
+were missing. Only the active session's two completion timestamp fields had
+changed since the quiet boundary. All 34 new observations reached both FTS
+indexes and vector search.
+
+The four scoped probes above retained their ranking on the completed index.
+Three further Dec 16 probes also returned five vector hits each without
+keyword fallback or a full query FTS match.
+
+- At 21:00, “how much text fits before summarization” missed all 28 records
+  with context, compaction or window-size markers in title, subtitle or
+  narrative. FTS for `context` returned 52 hits across all indexed fields.
+- At 22:00, “divide responsibilities among specialized workers” had no role
+  marker in the top five. None existed in those three fields in that window,
+  despite one `roles` FTS hit. This case is inconclusive.
+- At 20:00, “cultivating saffron crocuses” returned unrelated neighbors
+  despite zero `saffron` FTS hits. Neither unrelated control abstained.
+
+These are field-level probes within one authorized project. Confirm a result
+against its source and try a precise term when the ranking misses a known fact.
+
+## Maintenance review checks
+
+Run `python3 -I -B tests/test_maintain.py -v`. On this Mac also set
+`HARNESS_TEST_NODE="$HOME/.local/opt/codegraph/1.6.7/node"` for the verified
+standalone Node sandbox test. Linux CI skips only that platform probe.
+
+- **M-01.** Rechecked the 1.6.7 archive digest, GitHub workflow attestation,
+  build commit and installed contents. A redirected old tag in the fixture
+  hid a migration from tag comparison. Comparing the recorded source rejected
+  it. A modified installed file also blocked promotion.
+- **M-02.** The installed CLI passed version and help under the profile.
+  The isolated probe wrote scratch data. Reads and writes to a sibling file
+  and TCP to a listening loopback socket were denied. Missing sandbox support
+  preserved the old link and produced no installation receipt.
+- **M-03.** Direct and Node invocations, activity arriving during download
+  or smoke, a subsequent idle retry, lock contention and failed post-switch
+  checks used fixtures. No process snapshot can exclude a later start.
+- **M-04.** Tested cache and MCP drift, launcher mismatch, an older worker,
+  mismatched PID, redirect and refused connection. The last three returned
+  `unknown`. After the live restore the passive probe found launcher protocol 8
+  and worker 17.12.0, matching the marketplace, both caches and MCP files.
+  Already loaded clients cannot be versioned by reading these files.
+- **M-05.** The CLI updater lacks an exact target. The memory updater can
+  proceed after a busy cycle and cannot coordinate this installation's caches,
+  backup and data checks. Both remain detection-only. The revised job ran
+  through the existing LaunchAgent by manual kick at 01:14, exited zero and
+  reported all six releases current via `--status`. Only the earlier job was
+  observed firing on the daily timer. No live release was promoted in this run.
