@@ -22,18 +22,27 @@ jobs:
           test -s instructions/global/AGENTS.override.md
       - name: Test global policy installation offline
         run: python3 -I tests/test_install_global.py -v
-      - name: Check runtime configuration scope
+      - name: Check managed runtime defaults and scope
         run: |
           python3 - <<'PY'
+          import json
           import tomllib
+
           with open("config/runtime.toml", "rb") as file:
               runtime = tomllib.load(file)
-          fields = {"model": str, "model_reasoning_effort": str, "service_tier": str,
-                    "model_context_window": int, "features": dict}
-          if {k: type(v) for k, v in runtime.items()} != fields:
-              raise SystemExit("Unexpected runtime fields or types")
-          flags = {"memories": bool, "prevent_idle_sleep": bool}
-          if {k: type(v) for k, v in runtime["features"].items()} != flags:
-              raise SystemExit("Unexpected feature flags or types")
+          expected = {
+              "model": "gpt-6.2-sol",
+              "model_reasoning_effort": "ultra",
+              "model_context_window": 256000,
+              "model_auto_compact_token_limit_scope": "total",
+              "agents": {
+                  "default_subagent_model": "gpt-6.2-sol",
+                  "default_subagent_reasoning_effort": "ultra",
+              },
+              "features": {"memories": True, "prevent_idle_sleep": True},
+          }
+          # Keep booleans, integers and floats distinct even when Python considers them equal.
+          if json.dumps(runtime, sort_keys=True) != json.dumps(expected, sort_keys=True):
+              raise SystemExit("Unexpected runtime keys, values or types")
           PY
       - run: git diff --check "$(git hash-object -t tree /dev/null)" HEAD
