@@ -1,4 +1,5 @@
 """Offline release, attestation, application and lock checks in disposable homes."""
+import base64
 import hashlib
 import importlib.util
 import io
@@ -88,6 +89,37 @@ class Maintenance(unittest.TestCase):
     def tearDown(self):
         self.assertEqual(self.data.read_bytes(), b"untouched")
         self.assertEqual(self.old.read_text(), "original")
+
+    def test_nmt_detection_only(self):
+        self.assertEqual(m.nmt(self.home), "inactive")
+        self.assertFalse(self.requests)
+        root = self.home / ".local/share/personal-harness/nmt"
+        commit, tree = "a" * 40, "b" * 40
+        release = root / "releases" / commit
+        release.mkdir(parents=True)
+        (root / "current").symlink_to(release)
+        receipt = json.dumps(dict(commit=commit, tree=tree, version="0.6.18"))
+        (release / "receipt.json").write_text(receipt)
+        head = dict(sha=commit, commit=dict(tree=dict(sha=tree)))
+        with patch.object(m, "api", return_value=head) as get:
+            self.assertIn("current", m.nmt(self.home))
+            get.assert_called_once()
+            head["commit"]["tree"]["sha"] = "c" * 40
+            with self.assertRaises(ValueError):
+                m.nmt(self.home)
+        head["sha"] = "d" * 40
+        for value in ("0.6.18", "0.6.19", "0.7.0-beta.1", "unknown"):
+            body = base64.b64encode(f"## Versioning\n## {value} — update\n## 0.6.17".encode()).decode()
+            with patch.object(m, "api", side_effect=[head, dict(encoding="base64", content=body)]) as get:
+                if value in ("0.6.18", "0.6.19"):
+                    self.assertIn("pending review " + value, m.nmt(self.home))
+                else:
+                    with self.assertRaises(ValueError):
+                        m.nmt(self.home)
+                self.assertTrue(get.call_args.args[0].endswith("CHANGELOG.md?ref=" + head["sha"]))
+        self.assertEqual((root / "current").resolve(), release)
+        self.assertEqual((release / "receipt.json").read_text(), receipt)
+        self.assertFalse(self.commands)
 
     def test_release_then_noop(self):
         self.assertEqual(m.graph(self.home), "1.6.7 updated 1.6.8")

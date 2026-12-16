@@ -1,0 +1,2813 @@
+{
+  "as_of": "2026-12-17",
+  "baseline": "14c9bf51a87bdde4879dc4b330b196254262bec4",
+  "scope": "Accepted Harness v1.0, local CLI and bundled app-server user scope, plus this separate hosted session. Excludes proposals, dormant caches, private project overlays and secrets.",
+  "clients": {
+    "cli": "0.178.0",
+    "bundled": "0.178.0-alpha.5",
+    "desktop": "26.1212.42035"
+  },
+  "runtime": {
+    "model": "gpt-6.2-sol",
+    "model_reasoning_effort": "ultra",
+    "model_context_window": 256000,
+    "model_auto_compact_token_limit_scope": "total",
+    "agents": {
+      "default_subagent_model": "gpt-6.2-sol",
+      "default_subagent_reasoning_effort": "ultra"
+    },
+    "features": {
+      "memories": true,
+      "prevent_idle_sleep": true
+    },
+    "service_tier": "Standard (unset)",
+    "hooks": true
+  },
+  "baseline_checks": {
+    "native_memory": "V1",
+    "claude_mem": "17.12.0",
+    "installed_policy_matches_baseline": true,
+    "role_files_match_baseline": true,
+    "installed_plugin_tree_matches_baseline": true,
+    "maintenance_script_matches_baseline": true,
+    "local_client_names_match": ["plugins", "skills", "hooks", "mcp_tools"],
+    "hosted_session_lists_personal_engineering": false
+  },
+  "inventory_sources": [
+    "config/read",
+    "skills/list",
+    "hooks/list",
+    "plugin/list",
+    "mcpServerStatus/list",
+    "experimentalFeature/list",
+    "codex features list",
+    "codex --help",
+    "app-server ClientRequest schema",
+    "session tool and skill declarations",
+    "installed manifests"
+  ],
+  "roles": [
+    "pe-architect",
+    "pe-diagnostician",
+    "pe-explorer",
+    "pe-implementer",
+    "pe-reviewer",
+    "pe-verifier"
+  ],
+  "marketplaces": [
+    "claude-mem-local",
+    "openai-bundled",
+    "openai-curated-remote",
+    "openai-primary-runtime",
+    "personal-harness"
+  ],
+  "plugins": [
+    {
+      "name": "documents",
+      "display": "documents",
+      "marketplace": "openai-primary-runtime",
+      "cache_version": "26.1216.10124",
+      "explicit_user_enable": true,
+      "installed": true,
+      "enabled": true
+    },
+    {
+      "name": "pdf",
+      "display": "pdf",
+      "marketplace": "openai-primary-runtime",
+      "cache_version": "26.1216.10124",
+      "explicit_user_enable": true,
+      "installed": true,
+      "enabled": true
+    },
+    {
+      "name": "spreadsheets",
+      "display": "spreadsheets",
+      "marketplace": "openai-primary-runtime",
+      "cache_version": "26.1216.10124",
+      "explicit_user_enable": true,
+      "installed": true,
+      "enabled": true
+    },
+    {
+      "name": "presentations",
+      "display": "presentations",
+      "marketplace": "openai-primary-runtime",
+      "cache_version": "26.1216.10124",
+      "explicit_user_enable": true,
+      "installed": true,
+      "enabled": true
+    },
+    {
+      "name": "template-creator",
+      "display": "template-creator",
+      "marketplace": "openai-primary-runtime",
+      "cache_version": "26.1216.10124",
+      "explicit_user_enable": true,
+      "installed": true,
+      "enabled": true
+    },
+    {
+      "name": "claude-mem",
+      "display": "claude-mem",
+      "marketplace": "claude-mem-local",
+      "cache_version": "17.12.0",
+      "explicit_user_enable": true,
+      "installed": true,
+      "enabled": true
+    },
+    {
+      "name": "codex-app-tools",
+      "display": "codex-app-tools",
+      "marketplace": "openai-bundled",
+      "cache_version": "26.1212.42035",
+      "explicit_user_enable": true,
+      "installed": true,
+      "enabled": true
+    },
+    {
+      "name": "browser",
+      "display": "browser",
+      "marketplace": "openai-bundled",
+      "cache_version": "26.1212.42035",
+      "explicit_user_enable": true,
+      "installed": true,
+      "enabled": true
+    },
+    {
+      "name": "unified-computer-use",
+      "display": "unified-computer-use",
+      "marketplace": "openai-bundled",
+      "cache_version": "26.1212.42035",
+      "explicit_user_enable": true,
+      "installed": true,
+      "enabled": true
+    },
+    {
+      "name": "computer-use",
+      "display": "computer-use",
+      "marketplace": "openai-bundled",
+      "cache_version": "1.0.1002552",
+      "explicit_user_enable": true,
+      "installed": true,
+      "enabled": true
+    },
+    {
+      "name": "visualize",
+      "display": "visualize",
+      "marketplace": "openai-bundled",
+      "cache_version": "1.0.132",
+      "explicit_user_enable": true,
+      "installed": true,
+      "enabled": true
+    },
+    {
+      "name": "personal-engineering",
+      "display": "personal-engineering",
+      "marketplace": "personal-harness",
+      "cache_version": "0.6.0",
+      "explicit_user_enable": true,
+      "installed": true,
+      "enabled": true
+    },
+    {
+      "name": "google-drive",
+      "display": "google-drive",
+      "marketplace": "openai-curated-remote",
+      "cache_version": "0.1.32",
+      "explicit_user_enable": false,
+      "installed": true,
+      "enabled": true
+    },
+    {
+      "name": "github",
+      "display": "github",
+      "marketplace": "openai-curated-remote",
+      "cache_version": "0.1.13-77c10e110b37",
+      "explicit_user_enable": false,
+      "installed": true,
+      "enabled": true
+    },
+    {
+      "name": "app-69949aa62bf48191be5e57a01202beca",
+      "display": "LinkedIn",
+      "marketplace": "openai-curated-remote",
+      "cache_version": "1.0.0",
+      "explicit_user_enable": false,
+      "installed": true,
+      "enabled": true
+    },
+    {
+      "name": "app-69ef18c674308191a2f952431f91ea61",
+      "display": "Context7",
+      "marketplace": "openai-curated-remote",
+      "cache_version": "1.0.0",
+      "explicit_user_enable": false,
+      "installed": true,
+      "enabled": true
+    },
+    {
+      "name": "cloud-environment",
+      "display": "cloud-environment",
+      "marketplace": "openai-curated-remote",
+      "cache_version": "0.2.12",
+      "explicit_user_enable": false,
+      "installed": true,
+      "enabled": true
+    },
+    {
+      "name": "app-6a438975e2488191923ab04c4fea893d",
+      "display": "Engram",
+      "marketplace": "openai-curated-remote",
+      "cache_version": "2.1.0",
+      "explicit_user_enable": false,
+      "installed": true,
+      "enabled": true
+    },
+    {
+      "name": "openai-templates",
+      "display": "openai-templates",
+      "marketplace": "openai-curated-remote",
+      "cache_version": "0.1.1",
+      "explicit_user_enable": false,
+      "installed": true,
+      "enabled": true
+    },
+    {
+      "name": "pages",
+      "display": "pages",
+      "marketplace": "openai-curated-remote",
+      "cache_version": "0.1.50",
+      "explicit_user_enable": false,
+      "installed": true,
+      "enabled": true
+    },
+    {
+      "name": "sites",
+      "display": "sites",
+      "marketplace": "openai-curated-remote",
+      "cache_version": "1.2.8",
+      "explicit_user_enable": false,
+      "installed": true,
+      "enabled": true
+    },
+    {
+      "name": "plugin-management",
+      "display": "plugin-management",
+      "marketplace": "openai-curated-remote",
+      "cache_version": "0.1.2-proactive.1",
+      "explicit_user_enable": false,
+      "installed": true,
+      "enabled": true
+    },
+    {
+      "name": "work-pets",
+      "display": "work-pets",
+      "marketplace": "openai-curated-remote",
+      "cache_version": "0.1.10",
+      "explicit_user_enable": false,
+      "installed": true,
+      "enabled": true
+    },
+    {
+      "name": "video-tool",
+      "display": "video-tool",
+      "marketplace": "openai-curated-remote",
+      "cache_version": "0.3.6",
+      "explicit_user_enable": false,
+      "installed": true,
+      "enabled": true
+    },
+    {
+      "name": "visualize",
+      "display": "visualize",
+      "marketplace": "openai-curated-remote",
+      "cache_version": "1.1.0",
+      "explicit_user_enable": false,
+      "installed": true,
+      "enabled": true
+    }
+  ],
+  "skills": {
+    "claude-mem@claude-mem-local": [
+      "claude-mem:2026",
+      "claude-mem:agent-cost-report",
+      "claude-mem:babysit",
+      "claude-mem:backup-setup",
+      "claude-mem:build",
+      "claude-mem:build-and-release",
+      "claude-mem:ccs-align",
+      "claude-mem:childhood",
+      "claude-mem:cloud-sync",
+      "claude-mem:codex-setup",
+      "claude-mem:design-is",
+      "claude-mem:do",
+      "claude-mem:gbrain",
+      "claude-mem:handoff",
+      "claude-mem:how-it-works",
+      "claude-mem:knowledge-agent",
+      "claude-mem:learn-codebase",
+      "claude-mem:make-plan",
+      "claude-mem:mem-search",
+      "claude-mem:mode-creator",
+      "claude-mem:oh-my-issues",
+      "claude-mem:owner-goals",
+      "claude-mem:pathfinder",
+      "claude-mem:release",
+      "claude-mem:request-progress",
+      "claude-mem:screenpipe",
+      "claude-mem:set-mode",
+      "claude-mem:smart-explore",
+      "claude-mem:standup",
+      "claude-mem:timeline-report",
+      "claude-mem:version-bump",
+      "claude-mem:weekly-digests",
+      "claude-mem:what-the",
+      "claude-mem:wowerpoint"
+    ],
+    "documents@openai-primary-runtime": [
+      "documents:documents"
+    ],
+    "pdf@openai-primary-runtime": [
+      "pdf:pdf"
+    ],
+    "personal-engineering@personal-harness": [
+      "personal-engineering:architect",
+      "personal-engineering:autonomous-run",
+      "personal-engineering:correct",
+      "personal-engineering:deliver",
+      "personal-engineering:diagnose",
+      "personal-engineering:eval",
+      "personal-engineering:harness-version",
+      "personal-engineering:implement",
+      "personal-engineering:investigate",
+      "personal-engineering:optimize",
+      "personal-engineering:refactor",
+      "personal-engineering:review",
+      "personal-engineering:specify",
+      "personal-engineering:verify"
+    ],
+    "presentations@openai-primary-runtime": [
+      "presentations:Presentations"
+    ],
+    "spreadsheets@openai-primary-runtime": [
+      "spreadsheets:Spreadsheets",
+      "spreadsheets:excel-live-control"
+    ],
+    "system": [
+      "create-statusline",
+      "imagegen",
+      "openai-docs",
+      "review-agent",
+      "skill-creator",
+      "skill-installer"
+    ],
+    "template-creator@openai-primary-runtime": [
+      "template-creator:template-creator"
+    ],
+    "visualize@openai-bundled": [
+      "visualize:visualize"
+    ]
+  },
+  "user_disabled_skills": [
+    "app-6a438975e2488191923ab04c4fea893d:recall-topic",
+    "app-6a438975e2488191923ab04c4fea893d:recent-memories",
+    "app-6a438975e2488191923ab04c4fea893d:remember-this",
+    "app-6a438975e2488191923ab04c4fea893d:vault-reference",
+    "google-drive:google-docs",
+    "google-drive:google-drive",
+    "google-drive:google-drive-comments",
+    "google-drive:google-sheets",
+    "google-drive:google-slides"
+  ],
+  "hooks": [
+    {
+      "event": "SessionStart",
+      "implementation": "claude-mem hook codex context",
+      "enabled": true,
+      "trust": "trusted",
+      "source": "user",
+      "matcher": "startup|resume|clear|compact|fork"
+    },
+    {
+      "event": "UserPromptSubmit",
+      "implementation": "claude-mem hook codex session-init",
+      "enabled": true,
+      "trust": "trusted",
+      "source": "user",
+      "matcher": null
+    },
+    {
+      "event": "PreToolUse",
+      "implementation": "claude-mem hook codex file-context",
+      "enabled": true,
+      "trust": "trusted",
+      "source": "user",
+      "matcher": "^Bash$|^mcp__.+__(read|view|cat)(_file|_files)?$|^Grep$|^Glob$|^memory_search$|^memory$|^mcp__.+__memory_search$"
+    },
+    {
+      "event": "PostToolUse",
+      "implementation": "claude-mem hook codex observation",
+      "enabled": true,
+      "trust": "trusted",
+      "source": "user",
+      "matcher": ".*"
+    },
+    {
+      "event": "Stop",
+      "implementation": "claude-mem hook codex summarize",
+      "enabled": true,
+      "trust": "trusted",
+      "source": "user",
+      "matcher": null
+    },
+    {
+      "event": "PostCompact",
+      "implementation": "claude-mem hook codex post-compact",
+      "enabled": true,
+      "trust": "trusted",
+      "source": "user",
+      "matcher": null
+    },
+    {
+      "event": "SubagentStart",
+      "implementation": "claude-mem hook codex subagent-context",
+      "enabled": true,
+      "trust": "trusted",
+      "source": "user",
+      "matcher": null
+    }
+  ],
+  "configured_mcp": {
+    "node_repl": true,
+    "computer-use": false,
+    "openaiDeveloperDocs": true
+  },
+  "mcp_tools": {
+    "codex_app": [],
+    "codex_apps": [
+      "automations.peek",
+      "automations.update",
+      "chatgpt_space.attach_automation_to_page",
+      "chatgpt_space.create_page",
+      "chatgpt_space.create_page_visualization",
+      "chatgpt_space.create_presentation",
+      "chatgpt_space.create_space",
+      "chatgpt_space.create_template",
+      "chatgpt_space.duplicate_page",
+      "chatgpt_space.edit_page",
+      "chatgpt_space.edit_page_metadata",
+      "chatgpt_space.execute_artifact_code",
+      "chatgpt_space.find_pages",
+      "chatgpt_space.get_artifact_execution_status",
+      "chatgpt_space.get_page_sharing",
+      "chatgpt_space.get_presentation_import_status",
+      "chatgpt_space.get_sharing_availability",
+      "chatgpt_space.get_space",
+      "chatgpt_space.get_space_sharing",
+      "chatgpt_space.inspect_artifact",
+      "chatgpt_space.inspect_page_reference",
+      "chatgpt_space.list_page_automations",
+      "chatgpt_space.list_page_comments",
+      "chatgpt_space.list_pages",
+      "chatgpt_space.list_spaces",
+      "chatgpt_space.manage_page_comment",
+      "chatgpt_space.move_page",
+      "chatgpt_space.patch_page",
+      "chatgpt_space.progress_update",
+      "chatgpt_space.read_page",
+      "chatgpt_space.read_page_changes",
+      "chatgpt_space.read_page_reference",
+      "chatgpt_space.read_page_transcript",
+      "chatgpt_space.reply_page_comment",
+      "chatgpt_space.search_page_file_references",
+      "chatgpt_space.search_sharing_recipients",
+      "chatgpt_space.search_templates",
+      "chatgpt_space.submit_presentation_import",
+      "chatgpt_space.trash_page",
+      "chatgpt_space.trash_space",
+      "chatgpt_space.update_page_sharing",
+      "chatgpt_space.update_space_sharing",
+      "chatgpt_space.upload_artifact_images",
+      "chatgpt_space.use_native_template",
+      "chatgpt_space.write_page_reference",
+      "codex_document_control.execute_document_command",
+      "codex_document_control.get_document_tool_schemas",
+      "codex_document_control.list_document_sessions",
+      "context7.query-docs",
+      "context7.resolve-library-id",
+      "engram.append_messages",
+      "engram.create_conversation",
+      "engram.delete_conversation",
+      "engram.get_conversation",
+      "engram.list_conversations",
+      "engram.memory_status",
+      "engram.search",
+      "engram.whoami",
+      "github.add_comment_to_issue",
+      "github.add_issue_assignees",
+      "github.add_issue_labels",
+      "github.add_reaction_to_issue_comment",
+      "github.add_reaction_to_pr",
+      "github.add_reaction_to_pr_review_comment",
+      "github.add_review_to_pr",
+      "github.compare_commits",
+      "github.convert_pull_request_to_draft",
+      "github.create_blob",
+      "github.create_branch",
+      "github.create_commit",
+      "github.create_file",
+      "github.create_issue",
+      "github.create_pull_request",
+      "github.create_tree",
+      "github.delete_file",
+      "github.dismiss_pull_request_review",
+      "github.download_user_content",
+      "github.download_workflow_artifact",
+      "github.enable_auto_merge",
+      "github.fetch",
+      "github.fetch_blob",
+      "github.fetch_commit",
+      "github.fetch_commit_workflow_runs",
+      "github.fetch_file",
+      "github.fetch_issue",
+      "github.fetch_issue_comments",
+      "github.fetch_pr",
+      "github.fetch_pr_comments",
+      "github.fetch_pr_file_patch",
+      "github.fetch_pr_patch",
+      "github.fetch_workflow_job_logs",
+      "github.fetch_workflow_job_steps",
+      "github.fetch_workflow_run_artifacts",
+      "github.fetch_workflow_run_jobs",
+      "github.get_commit_combined_status",
+      "github.get_issue_comment_reactions",
+      "github.get_pr_diff",
+      "github.get_pr_info",
+      "github.get_pr_mergeability",
+      "github.get_pr_reactions",
+      "github.get_pr_review_comment_reactions",
+      "github.get_pr_statuses",
+      "github.get_profile",
+      "github.get_repo",
+      "github.get_repo_collaborator_permission",
+      "github.get_user_login",
+      "github.get_users_recent_prs_in_repo",
+      "github.label_pr",
+      "github.list_installations",
+      "github.list_installed_accounts",
+      "github.list_pr_changed_filenames",
+      "github.list_pull_request_review_threads",
+      "github.list_pull_request_reviews",
+      "github.list_recent_issues",
+      "github.list_repositories",
+      "github.list_repositories_by_affiliation",
+      "github.list_repositories_by_installation",
+      "github.list_user_org_memberships",
+      "github.list_user_orgs",
+      "github.lock_issue_conversation",
+      "github.mark_pull_request_ready_for_review",
+      "github.merge_pull_request",
+      "github.remove_issue_assignees",
+      "github.remove_issue_label",
+      "github.remove_pull_request_reviewers",
+      "github.remove_reaction_from_issue_comment",
+      "github.remove_reaction_from_pr",
+      "github.remove_reaction_from_pr_review_comment",
+      "github.reply_to_review_comment",
+      "github.request_pull_request_reviewers",
+      "github.rerun_failed_workflow_run_jobs",
+      "github.rerun_workflow_job",
+      "github.resolve_review_thread",
+      "github.search",
+      "github.search_branches",
+      "github.search_commits",
+      "github.search_installed_repositories_streaming",
+      "github.search_installed_repositories_v2",
+      "github.search_issues",
+      "github.search_prs",
+      "github.search_repositories",
+      "github.unlock_issue_conversation",
+      "github.unresolve_review_thread",
+      "github.update_file",
+      "github.update_issue",
+      "github.update_issue_comment",
+      "github.update_pull_request",
+      "github.update_ref",
+      "github.update_review_comment",
+      "google_drive.batch_update_document",
+      "google_drive.batch_update_presentation",
+      "google_drive.batch_update_spreadsheet",
+      "google_drive.bulk_update_file_comments",
+      "google_drive.copy_file",
+      "google_drive.copy_sheet_to_spreadsheet",
+      "google_drive.create_file",
+      "google_drive.create_folder",
+      "google_drive.create_presentation_from_template",
+      "google_drive.delete_file",
+      "google_drive.duplicate_sheet_in_new_spreadsheet",
+      "google_drive.export_file",
+      "google_drive.fetch",
+      "google_drive.fetch_file_revision",
+      "google_drive.find_document_text_range",
+      "google_drive.get_document",
+      "google_drive.get_document_comments",
+      "google_drive.get_document_paragraph_range",
+      "google_drive.get_document_tables",
+      "google_drive.get_document_text",
+      "google_drive.get_file_comments",
+      "google_drive.get_file_metadata",
+      "google_drive.get_presentation",
+      "google_drive.get_presentation_comments",
+      "google_drive.get_presentation_outline",
+      "google_drive.get_presentation_tables",
+      "google_drive.get_presentation_text",
+      "google_drive.get_profile",
+      "google_drive.get_slide",
+      "google_drive.get_slide_thumbnail",
+      "google_drive.get_spreadsheet_cells",
+      "google_drive.get_spreadsheet_comments",
+      "google_drive.get_spreadsheet_metadata",
+      "google_drive.get_spreadsheet_range",
+      "google_drive.import_document",
+      "google_drive.import_presentation",
+      "google_drive.import_spreadsheet",
+      "google_drive.list_drives",
+      "google_drive.list_file_revisions",
+      "google_drive.list_folder",
+      "google_drive.list_folder_page",
+      "google_drive.recent_documents",
+      "google_drive.remove_public_link_access",
+      "google_drive.search",
+      "google_drive.search_spreadsheet_rows",
+      "google_drive.share_file",
+      "google_drive.trash_file",
+      "google_drive.update_file",
+      "google_drive.upload_file",
+      "hotline.get_local_hotline",
+      "linkedin.linkedin_search_people",
+      "pets.adopt",
+      "pets.create_pet",
+      "pets.delete_pet",
+      "pets.get_pet_download_link",
+      "pets.list_pets",
+      "pets.prepare_pet_upload",
+      "pets.select_pet",
+      "pets.share_pet",
+      "pets.unshare_pet",
+      "pets.update_pet",
+      "pets.validate_pet_spritesheet",
+      "plugin_management.get_app_permissions",
+      "plugin_management.get_plugin_dependencies",
+      "plugin_management.search_plugins",
+      "plugin_management.suggest_plugins",
+      "plugin_management.uninstall_app",
+      "plugin_management.update_app_permissions",
+      "safety_settings.get_family_info",
+      "safety_settings.get_parental_controls",
+      "safety_settings.get_trusted_contact",
+      "safety_settings.prepare_parental_control_update",
+      "safety_settings.update_parental_control",
+      "sites.add_custom_domain",
+      "sites.change_site_slug",
+      "sites.check_slug_availability",
+      "sites.create_schedule",
+      "sites.create_site",
+      "sites.create_source_repository_write_credential",
+      "sites.delete_site",
+      "sites.deploy_private_site_version",
+      "sites.deploy_site_version",
+      "sites.generate_siwc_bypass_token",
+      "sites.get_capabilities",
+      "sites.get_database_overview",
+      "sites.get_database_table_rows",
+      "sites.get_deployment_status",
+      "sites.get_environment",
+      "sites.get_environment_variables",
+      "sites.get_project",
+      "sites.get_site",
+      "sites.get_site_analytics_overview",
+      "sites.get_site_version",
+      "sites.get_site_worker_logs",
+      "sites.list_custom_domains",
+      "sites.list_projects",
+      "sites.list_site_analytics_events",
+      "sites.list_site_versions",
+      "sites.list_sites",
+      "sites.list_sites_creator_control_panel_projects",
+      "sites.query_site_analytics_event",
+      "sites.read_database_overview",
+      "sites.read_database_table_rows",
+      "sites.refresh_custom_domain_status",
+      "sites.remix_site",
+      "sites.remove_custom_domain",
+      "sites.save_site_version",
+      "sites.save_version_and_deploy_private",
+      "sites.update_access",
+      "sites.update_environment",
+      "sites.update_environment_variables",
+      "sites.update_site_access",
+      "sites.update_site_metadata",
+      "sites.validate_suggested_schedule",
+      "video_understanding.get_metadata",
+      "video_understanding.video_tool_info",
+      "video_understanding.video_tool_mock_media",
+      "video_understanding.video_view"
+    ],
+    "computer-use": [],
+    "cua_repl": [
+      "js",
+      "js_reset",
+      "turn_ended"
+    ],
+    "mcp-search": [
+      "build_corpus",
+      "dumb_search",
+      "get_observations",
+      "get_review_stack",
+      "get_tool_uses",
+      "get_transcript_segment",
+      "import_review_cards",
+      "important_workflow",
+      "list_corpora",
+      "prime_corpus",
+      "query_corpus",
+      "rebuild_corpus",
+      "reprime_corpus",
+      "save_memory",
+      "search",
+      "session_start_context",
+      "smart_outline",
+      "smart_search",
+      "smart_unfold",
+      "timeline",
+      "work_state_read",
+      "work_state_write"
+    ],
+    "node_repl": [
+      "js",
+      "js_add_node_module_dir",
+      "js_reset",
+      "turn_ended"
+    ],
+    "openaiDeveloperDocs": [
+      "fetch_openai_doc",
+      "search_openai_docs"
+    ]
+  },
+  "utilities": {
+    "git": "2.54.0",
+    "gh": "2.96.0",
+    "rg": "16.0.0",
+    "codegraph": "1.6.7"
+  },
+  "maintenance": {
+    "label": "local.personal-harness.maintenance",
+    "daily_local": "00:38",
+    "automatic_patches": [
+      "codegraph"
+    ],
+    "detection": [
+      "codex",
+      "claude-mem",
+      "node",
+      "bun",
+      "npm"
+    ]
+  },
+  "native_functions": {
+    "cli_commands": [
+      "agents",
+      "exec",
+      "review",
+      "login",
+      "logout",
+      "mcp",
+      "plugin",
+      "app-server",
+      "remote-control",
+      "app",
+      "completion",
+      "update",
+      "doctor",
+      "sandbox",
+      "debug",
+      "resume",
+      "queue",
+      "archive",
+      "delete",
+      "migrate-rollouts",
+      "migrate-nfs-db",
+      "unarchive",
+      "fork",
+      "exec-server",
+      "features",
+      "help"
+    ],
+    "app_server_requests": [
+      "account/gatewayOAuth/cancel",
+      "account/gatewayOAuth/login",
+      "account/gatewayOAuth/read",
+      "account/login/cancel",
+      "account/login/start",
+      "account/logout",
+      "account/rateLimitResetCredit/consume",
+      "account/rateLimits/read",
+      "account/read",
+      "account/securitySetup/read",
+      "account/sendAddCreditsNudgeEmail",
+      "account/usage/read",
+      "account/workspaceMessages/read",
+      "app/installed",
+      "app/list",
+      "app/read",
+      "command/exec",
+      "command/exec/resize",
+      "command/exec/terminate",
+      "command/exec/write",
+      "config/batchWrite",
+      "config/mcpServer/reload",
+      "config/read",
+      "config/value/write",
+      "configRequirements/read",
+      "experimentalFeature/enablement/set",
+      "experimentalFeature/list",
+      "externalAgentConfig/detect",
+      "externalAgentConfig/import",
+      "externalAgentConfig/import/readHistories",
+      "externalAgentConfig/import/recordHistory",
+      "feedback/save",
+      "feedback/upload",
+      "fs/copy",
+      "fs/createDirectory",
+      "fs/getMetadata",
+      "fs/readDirectory",
+      "fs/readFile",
+      "fs/remove",
+      "fs/unwatch",
+      "fs/watch",
+      "fs/writeFile",
+      "fuzzyFileSearch",
+      "hooks/list",
+      "initialize",
+      "marketplace/add",
+      "marketplace/remove",
+      "marketplace/upgrade",
+      "mcpServer/oauth/login",
+      "mcpServer/resource/read",
+      "mcpServer/tool/call",
+      "mcpServerStatus/list",
+      "model/list",
+      "modelProvider/capabilities/read",
+      "modelProvider/config/write",
+      "modelProvider/default/set",
+      "modelProvider/list",
+      "permissionProfile/list",
+      "plugin/install",
+      "plugin/installed",
+      "plugin/list",
+      "plugin/read",
+      "plugin/reconcile",
+      "plugin/share/checkout",
+      "plugin/share/delete",
+      "plugin/share/list",
+      "plugin/share/save",
+      "plugin/share/updateTargets",
+      "plugin/skill/read",
+      "plugin/uninstall",
+      "review/start",
+      "skills/config/write",
+      "skills/extraRoots/set",
+      "skills/list",
+      "thread/approveGuardianDeniedAction",
+      "thread/archive",
+      "thread/attachment/add",
+      "thread/attachment/list",
+      "thread/attachment/remove",
+      "thread/attachmentOwner/list",
+      "thread/compact/start",
+      "thread/delete",
+      "thread/fork",
+      "thread/goal/clear",
+      "thread/goal/get",
+      "thread/goal/set",
+      "thread/inject_items",
+      "thread/items/list",
+      "thread/list",
+      "thread/loaded/list",
+      "thread/metadata/update",
+      "thread/name/set",
+      "thread/read",
+      "thread/resume",
+      "thread/revert",
+      "thread/section/move",
+      "thread/shellCommand",
+      "thread/start",
+      "thread/turns/list",
+      "thread/unarchive",
+      "thread/unsubscribe",
+      "threadSection/create",
+      "threadSection/delete",
+      "threadSection/list",
+      "threadSection/update",
+      "turn/interrupt",
+      "turn/start",
+      "turn/steer",
+      "windowsSandbox/readiness",
+      "windowsSandbox/setupStart"
+    ],
+    "additional_experimental_requests": [
+      "account/bedrock/checkGovCloudRequirements",
+      "account/bedrock/discover",
+      "account/bedrock/setup",
+      "account/gcp/setup",
+      "account/voiceSettings/read",
+      "account/voiceSettings/write",
+      "accountSession/add",
+      "accountSession/list",
+      "accountSession/switch",
+      "collaborationMode/list",
+      "environment/add",
+      "environment/info",
+      "environment/status",
+      "fs/createUniqueDirectory",
+      "fuzzyFileSearch/sessionStart",
+      "fuzzyFileSearch/sessionStop",
+      "fuzzyFileSearch/sessionUpdate",
+      "mcpServer/event/stream/start",
+      "mcpServer/event/stream/stop",
+      "memory/reset",
+      "memory/status",
+      "mock/experimentalMethod",
+      "plugin/search",
+      "process/kill",
+      "process/resizePty",
+      "process/spawn",
+      "process/writeStdin",
+      "project/create",
+      "project/delete",
+      "project/import",
+      "project/list",
+      "project/move",
+      "project/read",
+      "project/update",
+      "remoteControl/client/list",
+      "remoteControl/client/revoke",
+      "remoteControl/disable",
+      "remoteControl/enable",
+      "remoteControl/pairing/start",
+      "remoteControl/pairing/status",
+      "remoteControl/status/read",
+      "rollout/compress",
+      "server/diagnostics",
+      "thread/backgroundTerminals/clean",
+      "thread/backgroundTerminals/list",
+      "thread/backgroundTerminals/terminate",
+      "thread/decrement_elicitation",
+      "thread/environment/attach",
+      "thread/guardianReview",
+      "thread/images/read",
+      "thread/increment_elicitation",
+      "thread/items/read",
+      "thread/memory/read",
+      "thread/memoryMode/set",
+      "thread/metadata/list",
+      "thread/prediction/request",
+      "thread/prepareApprovedPlan",
+      "thread/queue/add",
+      "thread/queue/delete",
+      "thread/queue/list",
+      "thread/queue/reorder",
+      "thread/queue/start",
+      "thread/queue/update",
+      "thread/readState/update",
+      "thread/realtime/appendAudio",
+      "thread/realtime/appendSpeech",
+      "thread/realtime/appendText",
+      "thread/realtime/list",
+      "thread/realtime/listVoices",
+      "thread/realtime/start",
+      "thread/realtime/stop",
+      "thread/sample",
+      "thread/sample/cancel",
+      "thread/search",
+      "thread/search/cancel",
+      "thread/search/stream",
+      "thread/search/stream/cancel",
+      "thread/searchOccurrences",
+      "thread/settings/update",
+      "thread/timeline/list",
+      "turn/settings/update",
+      "userVerification/cancel",
+      "userVerification/delete",
+      "userVerification/enroll",
+      "userVerification/status",
+      "userVerification/verify"
+    ]
+  },
+  "flag_columns": [
+    "stage",
+    "enabled",
+    "default_enabled"
+  ],
+  "cli_feature_flags": {
+    "agent_message_board": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "agent_message_board_mcp": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "analytics_plan_history": [
+      "beta",
+      false,
+      false
+    ],
+    "api_key_cyber_access_programs": [
+      "stable",
+      true,
+      true
+    ],
+    "api_key_model_discovery": [
+      "stable",
+      true,
+      true
+    ],
+    "app_server_websocket_compression": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "apply_patch_freeform": [
+      "removed",
+      false,
+      false
+    ],
+    "apply_patch_preserve_line_endings": [
+      "removed",
+      false,
+      false
+    ],
+    "apply_patch_streaming_events": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "apps": [
+      "stable",
+      true,
+      true
+    ],
+    "apps_early_resource_discovery": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "apps_mcp_path_override": [
+      "removed",
+      false,
+      false
+    ],
+    "artifact": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "async_compaction": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "async_compaction_root_only": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "auth_elicitation": [
+      "stable",
+      true,
+      true
+    ],
+    "background_paginated_rollout_migration": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "bedrock_setup_wizard": [
+      "stable",
+      true,
+      true
+    ],
+    "browser_annotation_api": [
+      "stable",
+      true,
+      true
+    ],
+    "browser_use": [
+      "stable",
+      true,
+      true
+    ],
+    "browser_use_external": [
+      "stable",
+      true,
+      true
+    ],
+    "browser_use_full_cdp_access": [
+      "stable",
+      true,
+      true
+    ],
+    "catalog_apps_instructions": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "chatgpt_account_switching": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "chronicle": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "cli_daybreak": [
+      "stable",
+      true,
+      true
+    ],
+    "cli_resume_account_check": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "code_mode": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "code_mode_all_tools_schema": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "code_mode_buffered_exec": [
+      "removed",
+      false,
+      false
+    ],
+    "code_mode_host": [
+      "stable",
+      true,
+      true
+    ],
+    "code_mode_host_grpc": [
+      "removed",
+      false,
+      false
+    ],
+    "code_mode_host_output_truncation": [
+      "stable",
+      true,
+      true
+    ],
+    "code_mode_interrupt": [
+      "stable",
+      true,
+      true
+    ],
+    "code_mode_mcp_result_dedup": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "code_mode_only": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "code_mode_only_strict_3p_tools": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "code_mode_prewarm": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "code_mode_schema_composition": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "code_mode_tool_description_first": [
+      "removed",
+      false,
+      false
+    ],
+    "code_mode_tool_search": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "codex_apps_mcp_2026_07_28": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "codex_git_commit": [
+      "removed",
+      false,
+      false
+    ],
+    "collaboration_modes": [
+      "removed",
+      true,
+      true
+    ],
+    "command_sessions_world_state": [
+      "stable",
+      true,
+      true
+    ],
+    "compact_filesystem_context": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "compaction_image_budget": [
+      "stable",
+      true,
+      true
+    ],
+    "compress_skill_paths": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "computer_use": [
+      "stable",
+      true,
+      true
+    ],
+    "concurrent_reasoning_summaries": [
+      "stable",
+      true,
+      true
+    ],
+    "config_tools": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "connector_tool_result_passthrough": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "content_item_kinds": [
+      "stable",
+      true,
+      true
+    ],
+    "context_management": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "credential_masking": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "critical_path_timing": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "current_time_reminder": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "cwd_relative_turn_diffs": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "daemon_auto_start": [
+      "stable",
+      true,
+      true
+    ],
+    "daemon_updates": [
+      "stable",
+      true,
+      true
+    ],
+    "daybreak_program_propagation": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "default_mode_request_user_input": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "defer_async_user_messaging": [
+      "stable",
+      true,
+      true
+    ],
+    "defer_current_time_tool": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "defer_environment_context": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "defer_goal_tools": [
+      "stable",
+      true,
+      true
+    ],
+    "defer_image_generation": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "defer_mailbox_preemption": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "deferred_executor": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "deferred_tool_world_state": [
+      "stable",
+      true,
+      true
+    ],
+    "elevated_windows_sandbox": [
+      "removed",
+      false,
+      false
+    ],
+    "enable_fanout": [
+      "removed",
+      false,
+      false
+    ],
+    "enable_mcp_apps": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "enable_request_compression": [
+      "stable",
+      true,
+      true
+    ],
+    "exec_permission_approvals": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "executed_tool_call_metadata": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "executor_capability_discovery": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "executor_capability_discovery_v2": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "experimental_windows_sandbox": [
+      "removed",
+      false,
+      false
+    ],
+    "external_agent_memory_import": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "external_migration": [
+      "removed",
+      false,
+      false
+    ],
+    "fast_mode": [
+      "stable",
+      true,
+      true
+    ],
+    "file_backed_tool_audio": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "gateway_setup_wizard": [
+      "stable",
+      true,
+      true
+    ],
+    "gcp_setup_wizard": [
+      "stable",
+      true,
+      true
+    ],
+    "goals": [
+      "stable",
+      true,
+      true
+    ],
+    "guardian_approval": [
+      "stable",
+      true,
+      true
+    ],
+    "guardian_audio_transcription": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "guardian_conversation_history_tools": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "guardian_denial_reconsideration": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "guardian_enhanced_node_repl_transcripts": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "guardian_ext": [
+      "removed",
+      false,
+      false
+    ],
+    "guardian_include_additional_context": [
+      "stable",
+      true,
+      true
+    ],
+    "guardian_native_action_framing": [
+      "removed",
+      false,
+      false
+    ],
+    "guardian_native_multi_agent_history": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "guardian_nested_approval_context": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "guardian_node_repl_transcript_images": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "guardian_recorded_items": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "guardian_reuse_parent_compaction": [
+      "stable",
+      true,
+      true
+    ],
+    "guardian_root_handoff_context": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "guardian_trust_orchestrator_connectors": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "guardianv2": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "guardianv2.thread_context": [
+      "removed",
+      false,
+      false
+    ],
+    "guardianv2_decisions_comparison": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "guardianv3": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "guardianv3.shadow_enabled": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "hide_model_catalog_in_context": [
+      "stable",
+      true,
+      true
+    ],
+    "hooks": [
+      "stable",
+      true,
+      true
+    ],
+    "host_skills_read": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "image_detail_original": [
+      "removed",
+      false,
+      false
+    ],
+    "image_generation": [
+      "stable",
+      true,
+      true
+    ],
+    "image_generation_animation": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "image_resize_notice": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "in_app_browser": [
+      "stable",
+      true,
+      true
+    ],
+    "in_app_chat": [
+      "stable",
+      true,
+      true
+    ],
+    "in_app_dictation": [
+      "stable",
+      true,
+      true
+    ],
+    "in_app_local_automation": [
+      "stable",
+      true,
+      true
+    ],
+    "in_app_updates": [
+      "stable",
+      true,
+      true
+    ],
+    "in_app_voice": [
+      "stable",
+      true,
+      true
+    ],
+    "incremental_exec_tools": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "incremental_tools": [
+      "stable",
+      true,
+      true
+    ],
+    "incremental_tools_legacy": [
+      "stable",
+      true,
+      true
+    ],
+    "incremental_tools_legacy_gcp": [
+      "stable",
+      true,
+      true
+    ],
+    "instant_interrupt": [
+      "underDevelopment",
+      true,
+      true
+    ],
+    "interrupt_on_cancel": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "item_ids": [
+      "removed",
+      true,
+      true
+    ],
+    "js_repl": [
+      "removed",
+      false,
+      false
+    ],
+    "js_repl_tools_only": [
+      "removed",
+      false,
+      false
+    ],
+    "local_thread_store_compression": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "local_thread_store_shared_compression": [
+      "removed",
+      false,
+      false
+    ],
+    "login_shell_package_path": [
+      "beta",
+      false,
+      false
+    ],
+    "mcp_2026_07_28": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "mcp_connection_sharing": [
+      "stable",
+      true,
+      true
+    ],
+    "mcp_lazy_stdio_startup": [
+      "stable",
+      true,
+      true
+    ],
+    "mcp_oauth_refresh_coordination": [
+      "stable",
+      true,
+      true
+    ],
+    "mcp_refresh_reason_telemetry": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "mcp_shared_repl_cwd": [
+      "stable",
+      true,
+      true
+    ],
+    "mcp_tool_list_changed": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "memories": [
+      "stable",
+      true,
+      false
+    ],
+    "mentions_v2": [
+      "stable",
+      true,
+      true
+    ],
+    "model_catalog_in_context": [
+      "stable",
+      true,
+      true
+    ],
+    "model_catalog_lookup": [
+      "stable",
+      true,
+      true
+    ],
+    "multi_agent": [
+      "deprecated",
+      true,
+      true
+    ],
+    "multi_agent_mode": [
+      "removed",
+      false,
+      false
+    ],
+    "multi_agent_v2": [
+      "stable",
+      false,
+      false
+    ],
+    "multi_agent_v2_dynamic_tools": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "multi_env_copy_file": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "multi_environment_mcp": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "network_proxy": [
+      "beta",
+      false,
+      false
+    ],
+    "non_prefixed_mcp_tool_names": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "nonfatal_clock_read_errors": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "omit_app_server_notification_media": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "omit_skill_descriptions": [
+      "stable",
+      true,
+      true
+    ],
+    "omit_tool_namespace_descriptions": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "output_token_replay": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "pathless_host_skills": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "per_environment_context": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "personality": [
+      "removed",
+      false,
+      false
+    ],
+    "pets": [
+      "stable",
+      true,
+      true
+    ],
+    "pets_creation": [
+      "stable",
+      true,
+      true
+    ],
+    "plugin_discovery_prefetch": [
+      "removed",
+      false,
+      false
+    ],
+    "plugin_hooks": [
+      "removed",
+      false,
+      false
+    ],
+    "plugin_sharing": [
+      "stable",
+      true,
+      true
+    ],
+    "plugins": [
+      "stable",
+      true,
+      true
+    ],
+    "powershell_shell_version": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "prediction_preserve_parent_tools": [
+      "stable",
+      true,
+      true
+    ],
+    "prefer_mxc": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "prefer_search_mcp": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "prevent_idle_sleep": [
+      "beta",
+      true,
+      false
+    ],
+    "psp": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "realtime_conversation": [
+      "removed",
+      true,
+      true
+    ],
+    "realtime_frames_local": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "reasoning_effort_override": [
+      "stable",
+      true,
+      true
+    ],
+    "recommended_plugins": [
+      "stable",
+      false,
+      false
+    ],
+    "remote_compaction_v2": [
+      "removed",
+      false,
+      false
+    ],
+    "remote_control": [
+      "removed",
+      false,
+      false
+    ],
+    "remote_models": [
+      "removed",
+      false,
+      false
+    ],
+    "remote_plugin": [
+      "stable",
+      true,
+      true
+    ],
+    "request_permissions_tool": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "request_rule": [
+      "removed",
+      false,
+      false
+    ],
+    "resize_all_images": [
+      "removed",
+      true,
+      true
+    ],
+    "respect_system_proxy": [
+      "beta",
+      false,
+      false
+    ],
+    "responses_websockets": [
+      "removed",
+      false,
+      false
+    ],
+    "responses_websockets_v2": [
+      "removed",
+      false,
+      false
+    ],
+    "restored_history_prewarm": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "retain_client_developer_messages": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "retain_client_tool_outputs": [
+      "stable",
+      true,
+      true
+    ],
+    "reuse_executor_config_for_mcp": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "rollout_budget": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "runtime_agent_instances": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "runtime_metrics": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "safe_image_decoder": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "search_tool": [
+      "removed",
+      false,
+      false
+    ],
+    "secret_auth_storage": [
+      "stable",
+      false,
+      false
+    ],
+    "send_async_message": [
+      "removed",
+      false,
+      false
+    ],
+    "send_message_to_user_async": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "shell_snapshot": [
+      "stable",
+      true,
+      true
+    ],
+    "shell_snapshot_v2": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "shell_tool": [
+      "stable",
+      true,
+      true
+    ],
+    "shell_zsh_fork": [
+      "removed",
+      false,
+      false
+    ],
+    "simplified_selection_hints": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "skill_catalog_deltas": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "skill_env_var_dependency_prompt": [
+      "removed",
+      false,
+      false
+    ],
+    "skill_mcp_dependency_install": [
+      "stable",
+      true,
+      true
+    ],
+    "skill_search": [
+      "removed",
+      false,
+      false
+    ],
+    "skip_host_skill_discovery": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "sleep_tool": [
+      "stable",
+      true,
+      true
+    ],
+    "sqlite": [
+      "removed",
+      true,
+      true
+    ],
+    "stable_environment_tools": [
+      "removed",
+      false,
+      false
+    ],
+    "standalone_web_search": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "statsig_gates": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "steer": [
+      "removed",
+      true,
+      true
+    ],
+    "step_model_switching": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "subagent_default_context_limits": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "subagent_thread_environments": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "suppress_model_change_announcements": [
+      "stable",
+      false,
+      false
+    ],
+    "system_proxy_fallback": [
+      "stable",
+      true,
+      true
+    ],
+    "terminal_resize_reflow": [
+      "removed",
+      true,
+      true
+    ],
+    "terminal_visualization_instructions": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "token_budget": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "tool_call_mcp_elicitation": [
+      "stable",
+      true,
+      true
+    ],
+    "tool_search": [
+      "removed",
+      false,
+      false
+    ],
+    "tool_search_always_defer_mcp_tools": [
+      "removed",
+      true,
+      true
+    ],
+    "tool_suggest": [
+      "stable",
+      true,
+      true
+    ],
+    "transcript_v2": [
+      "removed",
+      false,
+      false
+    ],
+    "tui_app_server": [
+      "removed",
+      true,
+      true
+    ],
+    "tui_dots": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "tui_extensions_statusline": [
+      "stable",
+      true,
+      true
+    ],
+    "tui_multi_backend": [
+      "stable",
+      true,
+      true
+    ],
+    "tui_workspace": [
+      "stable",
+      true,
+      true
+    ],
+    "ultrafast_mode": [
+      "stable",
+      true,
+      true
+    ],
+    "unavailable_dummy_tools": [
+      "removed",
+      false,
+      false
+    ],
+    "unbounded_connection_retries": [
+      "stable",
+      true,
+      true
+    ],
+    "undo": [
+      "removed",
+      false,
+      false
+    ],
+    "unified_exec": [
+      "stable",
+      true,
+      true
+    ],
+    "unified_exec_tty": [
+      "stable",
+      true,
+      true
+    ],
+    "unified_exec_zsh_fork": [
+      "removed",
+      false,
+      false
+    ],
+    "unified_image_budget": [
+      "stable",
+      true,
+      true
+    ],
+    "untrusted_as_tool_output": [
+      "stable",
+      true,
+      true
+    ],
+    "use_agent_identity": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "use_legacy_landlock": [
+      "deprecated",
+      false,
+      false
+    ],
+    "use_linux_sandbox_bwrap": [
+      "removed",
+      false,
+      false
+    ],
+    "use_xaa": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "utc_environment_date": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "view_image": [
+      "stable",
+      true,
+      true
+    ],
+    "wake_on_agent_messages": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "web_search_cached": [
+      "deprecated",
+      false,
+      false
+    ],
+    "web_search_indexed_default": [
+      "stable",
+      false,
+      false
+    ],
+    "web_search_request": [
+      "deprecated",
+      false,
+      false
+    ],
+    "windows_sandbox_service": [
+      "underDevelopment",
+      false,
+      false
+    ],
+    "workspace_dependencies": [
+      "stable",
+      true,
+      true
+    ],
+    "workspace_owner_usage_nudge": [
+      "removed",
+      false,
+      false
+    ],
+    "worktrees": [
+      "removed",
+      true,
+      true
+    ],
+    "write_stdin_approval": [
+      "stable",
+      true,
+      true
+    ]
+  },
+  "bundled_flag_overrides": {
+    "tui_multi_backend": [
+      "beta",
+      false,
+      false
+    ]
+  },
+  "session": {
+    "skills": [
+      "app-6a438975e2488191923ab04c4fea893d:recall-topic",
+      "app-6a438975e2488191923ab04c4fea893d:recent-memories",
+      "app-6a438975e2488191923ab04c4fea893d:remember-this",
+      "app-6a438975e2488191923ab04c4fea893d:vault-reference",
+      "claude-mem:2026",
+      "claude-mem:agent-cost-report",
+      "claude-mem:babysit",
+      "claude-mem:backup-setup",
+      "claude-mem:build",
+      "claude-mem:build-and-release",
+      "claude-mem:ccs-align",
+      "claude-mem:childhood",
+      "claude-mem:cloud-sync",
+      "claude-mem:codex-setup",
+      "claude-mem:design-is",
+      "claude-mem:do",
+      "claude-mem:gbrain",
+      "claude-mem:handoff",
+      "claude-mem:how-it-works",
+      "claude-mem:knowledge-agent",
+      "claude-mem:learn-codebase",
+      "claude-mem:make-plan",
+      "claude-mem:mem-search",
+      "claude-mem:mode-creator",
+      "claude-mem:oh-my-issues",
+      "claude-mem:owner-goals",
+      "claude-mem:pathfinder",
+      "claude-mem:release",
+      "claude-mem:request-progress",
+      "claude-mem:screenpipe",
+      "claude-mem:set-mode",
+      "claude-mem:smart-explore",
+      "claude-mem:standup",
+      "claude-mem:timeline-report",
+      "claude-mem:version-bump",
+      "claude-mem:weekly-digests",
+      "claude-mem:what-the",
+      "claude-mem:wowerpoint",
+      "cloud-environment:cloud-desktop",
+      "cloud-environment:cloud-environment-runtime",
+      "documents:documents",
+      "google-drive:google-docs",
+      "google-drive:google-drive",
+      "google-drive:google-drive-comments",
+      "google-drive:google-sheets",
+      "google-drive:google-slides",
+      "imagegen",
+      "openai-docs",
+      "pages:maintain-space",
+      "pages:manage-schedules",
+      "pages:page-comments",
+      "pages:write-page",
+      "pdf:pdf",
+      "plugin-management:plugin-management",
+      "presentations:Presentations",
+      "sites:sites",
+      "sites:sites-remix",
+      "skill-creator",
+      "skill-installer",
+      "spreadsheets:Spreadsheets",
+      "spreadsheets:excel-live-control",
+      "template-creator:template-creator",
+      "video-tool:video-understanding",
+      "visualize:visualize",
+      "work-pets:pets",
+      "work-pets:update-pet"
+    ],
+    "advertised_agent_types": [
+      "a11y-architect",
+      "architect",
+      "build-error-resolver",
+      "chief-of-staff",
+      "code-architect",
+      "code-explorer",
+      "code-reviewer",
+      "code-simplifier",
+      "comment-analyzer",
+      "conversation-analyzer",
+      "cpp-build-resolver",
+      "cpp-reviewer",
+      "csharp-reviewer",
+      "dart-build-resolver",
+      "database-reviewer",
+      "default",
+      "django-build-resolver",
+      "django-reviewer",
+      "docs-lookup",
+      "e2e-runner",
+      "explorer",
+      "fastapi-reviewer",
+      "flutter-reviewer",
+      "fsharp-reviewer",
+      "gan-evaluator",
+      "gan-generator",
+      "gan-planner",
+      "go-build-resolver",
+      "go-reviewer",
+      "harmonyos-app-resolver",
+      "harness-optimizer",
+      "healthcare-reviewer",
+      "homelab-architect",
+      "java-build-resolver",
+      "java-reviewer",
+      "kotlin-build-resolver",
+      "kotlin-reviewer",
+      "loop-operator",
+      "mle-reviewer",
+      "network-architect",
+      "network-config-reviewer",
+      "network-troubleshooter",
+      "opensource-forker",
+      "opensource-packager",
+      "opensource-sanitizer",
+      "performance-optimizer",
+      "planner",
+      "pr-test-analyzer",
+      "python-reviewer",
+      "pytorch-build-resolver",
+      "refactor-cleaner",
+      "rust-build-resolver",
+      "rust-reviewer",
+      "security-reviewer",
+      "seo-specialist",
+      "silent-failure-hunter",
+      "swift-build-resolver",
+      "swift-reviewer",
+      "tdd-guide",
+      "type-design-analyzer",
+      "typescript-reviewer",
+      "worker"
+    ],
+    "direct_tools": [
+      "functions.exec",
+      "functions.wait",
+      "functions.list_agent_models",
+      "functions.request_user_input_async",
+      "functions.send_message_to_user_async",
+      "clock.sleep",
+      "mcp__cua_repl.js",
+      "mcp__cua_repl.js_reset",
+      "collaboration.send_message",
+      "collaboration.followup_task",
+      "collaboration.interrupt_agent",
+      "collaboration.list_agents",
+      "collaboration.spawn_agent",
+      "collaboration.wait_agent"
+    ],
+    "tool_directory": {
+      "chrome_devtools": [
+        "mcp__chrome_devtools__click",
+        "mcp__chrome_devtools__close_page",
+        "mcp__chrome_devtools__drag",
+        "mcp__chrome_devtools__emulate",
+        "mcp__chrome_devtools__evaluate_script",
+        "mcp__chrome_devtools__fill",
+        "mcp__chrome_devtools__fill_form",
+        "mcp__chrome_devtools__get_console_message",
+        "mcp__chrome_devtools__get_network_request",
+        "mcp__chrome_devtools__handle_dialog",
+        "mcp__chrome_devtools__hover",
+        "mcp__chrome_devtools__lighthouse_audit",
+        "mcp__chrome_devtools__list_console_messages",
+        "mcp__chrome_devtools__list_network_requests",
+        "mcp__chrome_devtools__list_pages",
+        "mcp__chrome_devtools__navigate_page",
+        "mcp__chrome_devtools__new_page",
+        "mcp__chrome_devtools__performance_analyze_insight",
+        "mcp__chrome_devtools__performance_start_trace",
+        "mcp__chrome_devtools__performance_stop_trace",
+        "mcp__chrome_devtools__press_key",
+        "mcp__chrome_devtools__resize_page",
+        "mcp__chrome_devtools__select_page",
+        "mcp__chrome_devtools__take_heapsnapshot",
+        "mcp__chrome_devtools__take_screenshot",
+        "mcp__chrome_devtools__take_snapshot",
+        "mcp__chrome_devtools__type_text",
+        "mcp__chrome_devtools__upload_file",
+        "mcp__chrome_devtools__wait_for"
+      ],
+      "codex_apps": [
+        "mcp__codex_apps__automations_peek",
+        "mcp__codex_apps__automations_update",
+        "mcp__codex_apps__chatgpt_space_attach_automation_to_page",
+        "mcp__codex_apps__chatgpt_space_create_page",
+        "mcp__codex_apps__chatgpt_space_create_page_visualization",
+        "mcp__codex_apps__chatgpt_space_create_presentation",
+        "mcp__codex_apps__chatgpt_space_create_space",
+        "mcp__codex_apps__chatgpt_space_create_template",
+        "mcp__codex_apps__chatgpt_space_duplicate_page",
+        "mcp__codex_apps__chatgpt_space_edit_page",
+        "mcp__codex_apps__chatgpt_space_edit_page_metadata",
+        "mcp__codex_apps__chatgpt_space_execute_artifact_code",
+        "mcp__codex_apps__chatgpt_space_find_pages",
+        "mcp__codex_apps__chatgpt_space_get_artifact_execution_status",
+        "mcp__codex_apps__chatgpt_space_get_page_sharing",
+        "mcp__codex_apps__chatgpt_space_get_presentation_import_status",
+        "mcp__codex_apps__chatgpt_space_get_sharing_availability",
+        "mcp__codex_apps__chatgpt_space_get_space",
+        "mcp__codex_apps__chatgpt_space_get_space_sharing",
+        "mcp__codex_apps__chatgpt_space_inspect_artifact",
+        "mcp__codex_apps__chatgpt_space_inspect_page_reference",
+        "mcp__codex_apps__chatgpt_space_list_page_automations",
+        "mcp__codex_apps__chatgpt_space_list_page_comments",
+        "mcp__codex_apps__chatgpt_space_list_pages",
+        "mcp__codex_apps__chatgpt_space_list_spaces",
+        "mcp__codex_apps__chatgpt_space_manage_page_comment",
+        "mcp__codex_apps__chatgpt_space_move_page",
+        "mcp__codex_apps__chatgpt_space_patch_page",
+        "mcp__codex_apps__chatgpt_space_progress_update",
+        "mcp__codex_apps__chatgpt_space_read_page",
+        "mcp__codex_apps__chatgpt_space_read_page_changes",
+        "mcp__codex_apps__chatgpt_space_read_page_reference",
+        "mcp__codex_apps__chatgpt_space_read_page_transcript",
+        "mcp__codex_apps__chatgpt_space_reply_page_comment",
+        "mcp__codex_apps__chatgpt_space_search_page_file_references",
+        "mcp__codex_apps__chatgpt_space_search_sharing_recipients",
+        "mcp__codex_apps__chatgpt_space_search_templates",
+        "mcp__codex_apps__chatgpt_space_submit_presentation_import",
+        "mcp__codex_apps__chatgpt_space_trash_page",
+        "mcp__codex_apps__chatgpt_space_trash_space",
+        "mcp__codex_apps__chatgpt_space_update_page_sharing",
+        "mcp__codex_apps__chatgpt_space_update_space_sharing",
+        "mcp__codex_apps__chatgpt_space_upload_artifact_images",
+        "mcp__codex_apps__chatgpt_space_use_native_template",
+        "mcp__codex_apps__chatgpt_space_write_page_reference",
+        "mcp__codex_apps__codex_document_control_execute_document_command",
+        "mcp__codex_apps__codex_document_control_get_document_tool_schemas",
+        "mcp__codex_apps__codex_document_control_list_document_sessions",
+        "mcp__codex_apps__context7_query_docs",
+        "mcp__codex_apps__context7_resolve_library_id",
+        "mcp__codex_apps__engram_append_messages",
+        "mcp__codex_apps__engram_create_conversation",
+        "mcp__codex_apps__engram_delete_conversation",
+        "mcp__codex_apps__engram_get_conversation",
+        "mcp__codex_apps__engram_list_conversations",
+        "mcp__codex_apps__engram_memory_status",
+        "mcp__codex_apps__engram_search",
+        "mcp__codex_apps__engram_whoami",
+        "mcp__codex_apps__github_add_comment_to_issue",
+        "mcp__codex_apps__github_add_issue_assignees",
+        "mcp__codex_apps__github_add_issue_labels",
+        "mcp__codex_apps__github_add_reaction_to_issue_comment",
+        "mcp__codex_apps__github_add_reaction_to_pr",
+        "mcp__codex_apps__github_add_reaction_to_pr_review_comment",
+        "mcp__codex_apps__github_add_review_to_pr",
+        "mcp__codex_apps__github_compare_commits",
+        "mcp__codex_apps__github_convert_pull_request_to_draft",
+        "mcp__codex_apps__github_create_blob",
+        "mcp__codex_apps__github_create_branch",
+        "mcp__codex_apps__github_create_commit",
+        "mcp__codex_apps__github_create_file",
+        "mcp__codex_apps__github_create_issue",
+        "mcp__codex_apps__github_create_pull_request",
+        "mcp__codex_apps__github_create_tree",
+        "mcp__codex_apps__github_delete_file",
+        "mcp__codex_apps__github_dismiss_pull_request_review",
+        "mcp__codex_apps__github_download_user_content",
+        "mcp__codex_apps__github_download_workflow_artifact",
+        "mcp__codex_apps__github_enable_auto_merge",
+        "mcp__codex_apps__github_fetch",
+        "mcp__codex_apps__github_fetch_blob",
+        "mcp__codex_apps__github_fetch_commit",
+        "mcp__codex_apps__github_fetch_commit_workflow_runs",
+        "mcp__codex_apps__github_fetch_file",
+        "mcp__codex_apps__github_fetch_issue",
+        "mcp__codex_apps__github_fetch_issue_comments",
+        "mcp__codex_apps__github_fetch_pr",
+        "mcp__codex_apps__github_fetch_pr_comments",
+        "mcp__codex_apps__github_fetch_pr_file_patch",
+        "mcp__codex_apps__github_fetch_pr_patch",
+        "mcp__codex_apps__github_fetch_workflow_job_logs",
+        "mcp__codex_apps__github_fetch_workflow_job_steps",
+        "mcp__codex_apps__github_fetch_workflow_run_artifacts",
+        "mcp__codex_apps__github_fetch_workflow_run_jobs",
+        "mcp__codex_apps__github_get_commit_combined_status",
+        "mcp__codex_apps__github_get_issue_comment_reactions",
+        "mcp__codex_apps__github_get_pr_diff",
+        "mcp__codex_apps__github_get_pr_info",
+        "mcp__codex_apps__github_get_pr_reactions",
+        "mcp__codex_apps__github_get_pr_review_comment_reactions",
+        "mcp__codex_apps__github_get_profile",
+        "mcp__codex_apps__github_get_repo",
+        "mcp__codex_apps__github_get_repo_collaborator_permission",
+        "mcp__codex_apps__github_get_user_login",
+        "mcp__codex_apps__github_get_users_recent_prs_in_repo",
+        "mcp__codex_apps__github_label_pr",
+        "mcp__codex_apps__github_list_installations",
+        "mcp__codex_apps__github_list_installed_accounts",
+        "mcp__codex_apps__github_list_pr_changed_filenames",
+        "mcp__codex_apps__github_list_pull_request_review_threads",
+        "mcp__codex_apps__github_list_pull_request_reviews",
+        "mcp__codex_apps__github_list_recent_issues",
+        "mcp__codex_apps__github_list_repositories",
+        "mcp__codex_apps__github_list_repositories_by_affiliation",
+        "mcp__codex_apps__github_list_repositories_by_installation",
+        "mcp__codex_apps__github_list_user_org_memberships",
+        "mcp__codex_apps__github_list_user_orgs",
+        "mcp__codex_apps__github_lock_issue_conversation",
+        "mcp__codex_apps__github_mark_pull_request_ready_for_review",
+        "mcp__codex_apps__github_merge_pull_request",
+        "mcp__codex_apps__github_remove_issue_assignees",
+        "mcp__codex_apps__github_remove_issue_label",
+        "mcp__codex_apps__github_remove_pull_request_reviewers",
+        "mcp__codex_apps__github_remove_reaction_from_issue_comment",
+        "mcp__codex_apps__github_remove_reaction_from_pr",
+        "mcp__codex_apps__github_remove_reaction_from_pr_review_comment",
+        "mcp__codex_apps__github_reply_to_review_comment",
+        "mcp__codex_apps__github_request_pull_request_reviewers",
+        "mcp__codex_apps__github_rerun_failed_workflow_run_jobs",
+        "mcp__codex_apps__github_rerun_workflow_job",
+        "mcp__codex_apps__github_resolve_review_thread",
+        "mcp__codex_apps__github_search",
+        "mcp__codex_apps__github_search_branches",
+        "mcp__codex_apps__github_search_commits",
+        "mcp__codex_apps__github_search_installed_repositories_streaming",
+        "mcp__codex_apps__github_search_installed_repositories_v2",
+        "mcp__codex_apps__github_search_issues",
+        "mcp__codex_apps__github_search_prs",
+        "mcp__codex_apps__github_search_repositories",
+        "mcp__codex_apps__github_unlock_issue_conversation",
+        "mcp__codex_apps__github_unresolve_review_thread",
+        "mcp__codex_apps__github_update_file",
+        "mcp__codex_apps__github_update_issue",
+        "mcp__codex_apps__github_update_issue_comment",
+        "mcp__codex_apps__github_update_pull_request",
+        "mcp__codex_apps__github_update_ref",
+        "mcp__codex_apps__github_update_review_comment",
+        "mcp__codex_apps__google_drive_batch_update_document",
+        "mcp__codex_apps__google_drive_batch_update_presentation",
+        "mcp__codex_apps__google_drive_batch_update_spreadsheet",
+        "mcp__codex_apps__google_drive_bulk_update_file_comments",
+        "mcp__codex_apps__google_drive_copy_file",
+        "mcp__codex_apps__google_drive_copy_sheet_to_spreadsheet",
+        "mcp__codex_apps__google_drive_create_file",
+        "mcp__codex_apps__google_drive_create_folder",
+        "mcp__codex_apps__google_drive_create_presentation_from_template",
+        "mcp__codex_apps__google_drive_delete_file",
+        "mcp__codex_apps__google_drive_duplicate_sheet_in_new_spreadsheet",
+        "mcp__codex_apps__google_drive_export_file",
+        "mcp__codex_apps__google_drive_fetch",
+        "mcp__codex_apps__google_drive_fetch_file_revision",
+        "mcp__codex_apps__google_drive_find_document_text_range",
+        "mcp__codex_apps__google_drive_get_document",
+        "mcp__codex_apps__google_drive_get_document_comments",
+        "mcp__codex_apps__google_drive_get_document_paragraph_range",
+        "mcp__codex_apps__google_drive_get_document_tables",
+        "mcp__codex_apps__google_drive_get_document_text",
+        "mcp__codex_apps__google_drive_get_file_comments",
+        "mcp__codex_apps__google_drive_get_file_metadata",
+        "mcp__codex_apps__google_drive_get_presentation",
+        "mcp__codex_apps__google_drive_get_presentation_comments",
+        "mcp__codex_apps__google_drive_get_presentation_outline",
+        "mcp__codex_apps__google_drive_get_presentation_tables",
+        "mcp__codex_apps__google_drive_get_presentation_text",
+        "mcp__codex_apps__google_drive_get_profile",
+        "mcp__codex_apps__google_drive_get_slide",
+        "mcp__codex_apps__google_drive_get_slide_thumbnail",
+        "mcp__codex_apps__google_drive_get_spreadsheet_cells",
+        "mcp__codex_apps__google_drive_get_spreadsheet_comments",
+        "mcp__codex_apps__google_drive_get_spreadsheet_metadata",
+        "mcp__codex_apps__google_drive_get_spreadsheet_range",
+        "mcp__codex_apps__google_drive_import_document",
+        "mcp__codex_apps__google_drive_import_presentation",
+        "mcp__codex_apps__google_drive_import_spreadsheet",
+        "mcp__codex_apps__google_drive_list_drives",
+        "mcp__codex_apps__google_drive_list_file_revisions",
+        "mcp__codex_apps__google_drive_list_folder",
+        "mcp__codex_apps__google_drive_list_folder_page",
+        "mcp__codex_apps__google_drive_recent_documents",
+        "mcp__codex_apps__google_drive_remove_public_link_access",
+        "mcp__codex_apps__google_drive_search",
+        "mcp__codex_apps__google_drive_search_spreadsheet_rows",
+        "mcp__codex_apps__google_drive_share_file",
+        "mcp__codex_apps__google_drive_trash_file",
+        "mcp__codex_apps__google_drive_update_file",
+        "mcp__codex_apps__google_drive_upload_file",
+        "mcp__codex_apps__hotline_get_local_hotline",
+        "mcp__codex_apps__linkedin_linkedin_search_people",
+        "mcp__codex_apps__pets_adopt",
+        "mcp__codex_apps__pets_create_pet",
+        "mcp__codex_apps__pets_delete_pet",
+        "mcp__codex_apps__pets_get_pet_download_link",
+        "mcp__codex_apps__pets_list_pets",
+        "mcp__codex_apps__pets_prepare_pet_upload",
+        "mcp__codex_apps__pets_select_pet",
+        "mcp__codex_apps__pets_share_pet",
+        "mcp__codex_apps__pets_unshare_pet",
+        "mcp__codex_apps__pets_update_pet",
+        "mcp__codex_apps__pets_validate_pet_spritesheet",
+        "mcp__codex_apps__plugin_management_get_app_permissions",
+        "mcp__codex_apps__plugin_management_get_plugin_dependencies",
+        "mcp__codex_apps__plugin_management_search_plugins",
+        "mcp__codex_apps__plugin_management_suggest_plugins",
+        "mcp__codex_apps__plugin_management_uninstall_app",
+        "mcp__codex_apps__plugin_management_update_app_permissions",
+        "mcp__codex_apps__safety_settings_get_family_info",
+        "mcp__codex_apps__safety_settings_get_parental_controls",
+        "mcp__codex_apps__safety_settings_get_trusted_contact",
+        "mcp__codex_apps__safety_settings_prepare_parental_control_update",
+        "mcp__codex_apps__safety_settings_update_parental_control",
+        "mcp__codex_apps__sites_add_custom_domain",
+        "mcp__codex_apps__sites_change_site_slug",
+        "mcp__codex_apps__sites_create_schedule",
+        "mcp__codex_apps__sites_create_site",
+        "mcp__codex_apps__sites_create_source_repository_write_credential",
+        "mcp__codex_apps__sites_deploy_private_site_version",
+        "mcp__codex_apps__sites_deploy_site_version",
+        "mcp__codex_apps__sites_generate_siwc_bypass_token",
+        "mcp__codex_apps__sites_get_capabilities",
+        "mcp__codex_apps__sites_get_deployment_status",
+        "mcp__codex_apps__sites_get_environment_variables",
+        "mcp__codex_apps__sites_get_site",
+        "mcp__codex_apps__sites_get_site_version",
+        "mcp__codex_apps__sites_get_site_worker_logs",
+        "mcp__codex_apps__sites_list_custom_domains",
+        "mcp__codex_apps__sites_list_site_versions",
+        "mcp__codex_apps__sites_list_sites",
+        "mcp__codex_apps__sites_read_database_overview",
+        "mcp__codex_apps__sites_read_database_table_rows",
+        "mcp__codex_apps__sites_refresh_custom_domain_status",
+        "mcp__codex_apps__sites_remix_site",
+        "mcp__codex_apps__sites_remove_custom_domain",
+        "mcp__codex_apps__sites_save_site_version",
+        "mcp__codex_apps__sites_save_version_and_deploy_private",
+        "mcp__codex_apps__sites_update_environment_variables",
+        "mcp__codex_apps__sites_update_site_access",
+        "mcp__codex_apps__sites_update_site_metadata",
+        "mcp__codex_apps__video_understanding_get_metadata",
+        "mcp__codex_apps__video_understanding_video_tool_info",
+        "mcp__codex_apps__video_understanding_video_tool_mock_media",
+        "mcp__codex_apps__video_understanding_video_view"
+      ],
+      "codex_tui": [
+        "mcp__codex_tui__create_thread",
+        "mcp__codex_tui__create_worktree",
+        "mcp__codex_tui__fork_thread",
+        "mcp__codex_tui__get_worktree_creation_status",
+        "mcp__codex_tui__list_archived_threads",
+        "mcp__codex_tui__list_threads",
+        "mcp__codex_tui__list_worktrees",
+        "mcp__codex_tui__open_in_codex",
+        "mcp__codex_tui__read_thread",
+        "mcp__codex_tui__send_message_to_thread",
+        "mcp__codex_tui__set_thread_archived",
+        "mcp__codex_tui__set_thread_title",
+        "mcp__codex_tui__wait_threads"
+      ],
+      "context7": [
+        "mcp__context7__query_docs",
+        "mcp__context7__resolve_library_id"
+      ],
+      "gitnexus": [
+        "mcp__gitnexus__api_impact",
+        "mcp__gitnexus__check",
+        "mcp__gitnexus__context",
+        "mcp__gitnexus__cypher",
+        "mcp__gitnexus__detect_changes",
+        "mcp__gitnexus__explain",
+        "mcp__gitnexus__group_list",
+        "mcp__gitnexus__group_sync",
+        "mcp__gitnexus__impact",
+        "mcp__gitnexus__list_repos",
+        "mcp__gitnexus__pdg_query",
+        "mcp__gitnexus__query",
+        "mcp__gitnexus__rename",
+        "mcp__gitnexus__route_map",
+        "mcp__gitnexus__shape_check",
+        "mcp__gitnexus__tool_map",
+        "mcp__gitnexus__trace"
+      ],
+      "mcp_search": [
+        "mcp__mcp_search__build_corpus",
+        "mcp__mcp_search__dumb_search",
+        "mcp__mcp_search__get_observations",
+        "mcp__mcp_search__get_review_stack",
+        "mcp__mcp_search__get_tool_uses",
+        "mcp__mcp_search__get_transcript_segment",
+        "mcp__mcp_search__import_review_cards",
+        "mcp__mcp_search__important_workflow",
+        "mcp__mcp_search__list_corpora",
+        "mcp__mcp_search__prime_corpus",
+        "mcp__mcp_search__query_corpus",
+        "mcp__mcp_search__rebuild_corpus",
+        "mcp__mcp_search__reprime_corpus",
+        "mcp__mcp_search__save_memory",
+        "mcp__mcp_search__search",
+        "mcp__mcp_search__session_start_context",
+        "mcp__mcp_search__smart_outline",
+        "mcp__mcp_search__smart_search",
+        "mcp__mcp_search__smart_unfold",
+        "mcp__mcp_search__timeline",
+        "mcp__mcp_search__work_state_read",
+        "mcp__mcp_search__work_state_write"
+      ],
+      "native": [
+        "apply_patch",
+        "clock__curr_time",
+        "exec_command",
+        "goals__create_goal",
+        "goals__get_goal",
+        "goals__update_goal",
+        "image_gen__imagegen",
+        "list_available_plugins_to_install",
+        "list_mcp_resource_templates",
+        "list_mcp_resources",
+        "message_user__request_user_input",
+        "read_mcp_resource",
+        "request_plugin_install",
+        "view_image",
+        "web__run",
+        "write_stdin"
+      ],
+      "node_repl": [
+        "mcp__node_repl__js",
+        "mcp__node_repl__js_add_node_module_dir",
+        "mcp__node_repl__js_reset"
+      ]
+    }
+  }
+}

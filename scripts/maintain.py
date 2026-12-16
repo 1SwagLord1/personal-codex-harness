@@ -1,4 +1,5 @@
 """Daily user job on Apple silicon. Only the standalone CodeGraph link can advance."""
+import base64
 import fcntl
 import hashlib
 import http.client
@@ -291,6 +292,41 @@ def memory_version():
     return "release=" + report(v, stable("thedotmack/claude-mem")[0]) + " " + " ".join(labels)
 
 
+def nmt(home):
+    """Detect changes to an explicitly activated public canon. Never fetch an installer."""
+    root = home / ".local/share/personal-harness/nmt"
+    active = root / "current"
+    if not active.is_symlink() and not active.exists():
+        return "inactive"
+    target = active.resolve(strict=True)
+    if target.parent != (root / "releases").resolve() or not re.fullmatch("[a-f0-9]{40}", target.name):
+        raise ValueError("unexpected NMT release")
+    receipt = json.loads((target / "receipt.json").read_text())
+    current = receipt["version"]
+    version(current)
+    if receipt["commit"] != target.name:
+        raise ValueError("unexpected NMT receipt")
+    repo = "zamesin/Next-Move-Theory-Canon-and-Skills"
+    head = api(repo + "/commits/main")
+    sha = head["sha"]
+    if not re.fullmatch("[a-f0-9]{40}", sha):
+        raise ValueError("invalid upstream revision")
+    if sha == target.name:
+        if head["commit"]["tree"]["sha"] != receipt["tree"]:
+            raise ValueError("unexpected NMT tree")
+        return f"{current} current {sha[:12]}"
+    change = api(f"{repo}/contents/CHANGELOG.md?ref={sha}")
+    if change["encoding"] != "base64":
+        raise ValueError("unknown changelog encoding")
+    body = base64.b64decode("".join(change["content"].split()), validate=True).decode()
+    heading = re.search(r"^##[ \t]+(?!Versioning\s*$)(\S+)", body, re.M)
+    if not heading:
+        raise ValueError("missing NMT version")
+    latest = heading[1]
+    version(latest)
+    return f"{current} pending review {latest} {sha[:12]}"
+
+
 def status(state):
     latest = json.loads((state / "history.jsonl").read_text().splitlines()[-1])
     print(time.strftime("%Y-%m-%d %H:%M:%S %Z", time.localtime(latest["at"])))
@@ -337,6 +373,7 @@ if __name__ == "__main__":
         "codex": lambda: report(run("/opt/homebrew/bin/codex", "--version").split()[-1],
                                 stable("openai/codex", "rust-v")[0]),
         "claude-mem": memory_version,
+        "nmt": lambda: nmt(HOME),
         "bun": lambda: report(run(HOME / ".bun/bin/bun", "--version"), stable("oven-sh/bun", "bun-v")[0]),
         "node": lambda: report(run("/opt/homebrew/bin/node", "--version").removeprefix("v"),
                                metadata("https://formulae.brew.sh/api/formula/node.json")["versions"]["stable"]),
