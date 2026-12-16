@@ -20,6 +20,8 @@ select the working tree's repo marketplace.
 | What would prevent this class of mistakes from recurring? | `$personal-engineering:correct` |
 | Does this change meet its requirements and what could break? | `$personal-engineering:review` |
 | What remains to reach the authorized delivery target? | `$personal-engineering:deliver` |
+| How should work continue as dependencies, evidence and available resources change? | `$personal-engineering:autonomous-run` |
+| Does an experiment justify adopting a candidate over the baseline? | `$personal-engineering:eval` |
 | Which version is installed? | `$personal-engineering:harness-version` |
 
 Use each independently. A compact Codex catalog may show only names and paths.
@@ -27,7 +29,7 @@ Name the skill explicitly when the distinction matters. A straightforward fix
 with a known cause usually needs only its direct check.
 See the design notes and cases for [discovery and design](evals/discovery-design.md),
 [development](evals/development.md), [quality](evals/quality-skills.md)
-and [delivery](evals/delivery.md).
+[delivery](evals/delivery.md) and [advanced skills](evals/advanced.md).
 
 ## Install
 
