@@ -28,10 +28,58 @@ Use each independently. A compact Codex catalog may show only names and paths.
 Name the skill explicitly when the distinction matters. A straightforward fix
 with a known cause usually needs only its direct check.
 See the design notes and cases for [discovery and design](evals/discovery-design.md),
-[development](evals/development.md), [quality](evals/quality-skills.md)
+[development](evals/development.md), [quality](evals/quality-skills.md),
 [delivery](evals/delivery.md) and [advanced skills](evals/advanced.md).
 
-## Install
+## Delegate a bounded task
+
+The six [native custom agents](https://developers.openai.com/codex/subagents/)
+are optional. A role assigns responsibility. Skills supply methods as needed.
+Simple local work can stay with the main agent.
+
+| Role | Useful return |
+| --- | --- |
+| [pe-explorer](agents/pe-explorer.toml) | Execution path, dependencies and the sources that establish them |
+| [pe-architect](agents/pe-architect.toml) | Contract, state owner, tradeoffs and the assumption most likely to fail |
+| [pe-implementer](agents/pe-implementer.toml) | Bounded changes, checks and remaining effects |
+| [pe-diagnostician](agents/pe-diagnostician.toml) | Discriminating evidence for a cause and the limits of the diagnosis |
+| [pe-reviewer](agents/pe-reviewer.toml) | Material counterexamples and their consequences at this revision |
+| [pe-verifier](agents/pe-verifier.toml) | Which acceptance claims the evidence establishes, refutes or leaves open |
+
+The main agent stays responsible for user interaction, the critical path and
+integration. Give a worker the outcome, scope, revision, allowed actions,
+exclusive resources, acceptance criteria and stopping condition. For independent
+judgment, start with fresh context and supply the contract and primary evidence.
+Workers follow the project rules and return their own contribution, revision,
+evidence, limits and pending effects to the parent. A relay grants no authority.
+Check the result before advancing or reassigning work. If contact or ownership
+is uncertain, reconcile the destination and the previous writer's ability to
+act before assigning a replacement. Continue independent work where useful.
+
+The definitions inherit runtime settings. Role instructions express behavior.
+Use actual permission controls and separate resources when isolation matters.
+See [native trials and limitations](evals/agents.md).
+
+### Install accepted roles
+
+The plugin updater leaves roles alone. From a reviewed checkout matching the
+accepted GitHub `main`, use Bash, authenticated `gh` and Python 3.11 or newer.
+Set `ACCEPTED_MAIN_SHA` to the exact accepted main commit after approval.
+
+```sh
+bash scripts/install-agents.sh "$ACCEPTED_MAIN_SHA"
+```
+
+The script checks live `main`, downloads the six files by commit and validates
+them before replacing anything under `$CODEX_HOME/agents` (default
+`~/.codex/agents`). It skips identical files, backs up replacements under
+`$CODEX_HOME/backups/agents.*` and leaves other filenames alone. Check for
+duplicate role names in other definitions. Start a new session after changes.
+Moves are per file. After an interruption inspect the directory and rerun
+against the same accepted head if still current. To roll back, restore the
+saved files and move only newly added roles out of the discovery directory.
+
+## Install the plugin
 
 With authenticated Git access and Codex CLI 0.177.4, run once from your home directory.
 
@@ -79,3 +127,5 @@ changes with the branch point, run
 `PLUGIN_BASE=$(git merge-base HEAD origin/main) ruby scripts/validate.rb`.
 Changes under `plugins/personal-engineering/` require a higher `major.minor.patch`
 version in that plugin's `plugin.json`. Changes elsewhere can keep the current version.
+Run `python3 -I scripts/validate-agents.py agents` for the standalone roles and
+`python3 -I tests/test_install_agents.py` for offline installation checks.
