@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "personal-engineering",
-  "version": "0.5.0",
-  "description": "Independent engineering skills for discovery, design, development, quality, code review and delivery."
+  "version": "0.6.0",
+  "description": "Independent engineering skills for discovery, design, development, quality, review, delivery, autonomous execution and evaluation."
 }
