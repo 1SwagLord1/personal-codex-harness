@@ -9,6 +9,9 @@ select the working tree's repo marketplace.
 
 | Question | Skill |
 | --- | --- |
+| Which facts would change the decision? | `$personal-engineering:investigate` |
+| What outcome should users observe and how can we tell? | `$personal-engineering:specify` |
+| What contract should callers depend on and who owns the state? | `$personal-engineering:architect` |
 | What causes this unexplained or intermittent failure? | `$personal-engineering:diagnose` |
 | Do the checks actually establish the claimed outcome? | `$personal-engineering:verify` |
 | What would prevent this class of mistakes from recurring? | `$personal-engineering:correct` |
@@ -17,7 +20,8 @@ select the working tree's repo marketplace.
 Use each independently. A compact Codex catalog may show only names and paths.
 Name the skill explicitly when the distinction matters. A straightforward fix
 with a known cause usually needs only its direct check.
-See the [design choices and cases](evals/quality-skills.md).
+See the design notes and cases for [discovery and design](evals/discovery-design.md)
+and [quality](evals/quality-skills.md).
 
 ## Install
 
