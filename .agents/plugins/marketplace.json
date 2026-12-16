@@ -1,0 +1,12 @@
+{
+  "name": "personal-harness",
+  "interface": { "displayName": "Personal Harness" },
+  "plugins": [
+    {
+      "name": "personal-engineering",
+      "source": { "source": "local", "path": "./plugins/personal-engineering" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}
