@@ -15,6 +15,11 @@ jobs:
         env:
           PLUGIN_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
       - run: bash -n scripts/verify-install.sh
+      - name: Check global policy source and discovery guard
+        run: |
+          bash -n scripts/install-global.sh
+          test -s instructions/global/AGENTS.md
+          test -s instructions/global/AGENTS.override.md
       - name: Check runtime configuration scope
         run: |
           python3 - <<'PY'

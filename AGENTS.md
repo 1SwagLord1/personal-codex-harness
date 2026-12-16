@@ -14,8 +14,9 @@ More specific instructions apply within their subtree.
 
 - This file covers the harness project. Each other repository owns its own
   project rules in its root `AGENTS.md`.
-- `instructions/global/AGENTS.md` is reserved for the future canonical global
-  policy. Editing it here does not install it. Leave the live global file intact.
+- `instructions/global/AGENTS.md` is the canonical global policy source.
+  Keep its adjacent discovery override in the repository. Editing or merging
+  the source does not install it. Installation requires separate authorization.
 - Add nested `AGENTS.md` files only for rules specific to a subsystem.
 - Put reusable engineering methods in `plugins/personal-engineering/skills/`.
   Put delegable roles and specializations in `agents/`.
