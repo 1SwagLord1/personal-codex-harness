@@ -16,7 +16,7 @@ support selective retrieval. They do not establish a general productivity gain.
 | What tends to work here? | Use relevant Native Memory guidance and locate the underlying evidence when the distinction matters. |
 | Why was that approach rejected? | Retrieve the project experiment, incident or decision in Claude-Mem. Check the original artifact, result and date. |
 
-The proposed [global policy](../instructions/global/AGENTS.md) adds the trigger.
+The [global policy](../instructions/global/AGENTS.md) defines when to retrieve history.
 Reuse the installed `mem-search` skill. No additional routing, store, sync or plugin change.
 
 - On resumption, investigation of a familiar system, a consequential design decision,
@@ -41,6 +41,8 @@ The [local Codex controls](https://developers.openai.com/codex/memories/) and
 [configuration reference](https://developers.openai.com/codex/config-reference/) describe
 the surface. Checked the [CLI 0.177.4 source][cli] and [running app-server 0.178.0 source][app].
 Paths below are relative to `codex-rs`. These findings are version specific.
+The [recovery checks](../evals/recovery.md) cover CLI 0.178.0, Desktop and a
+fresh worker. Keep the existing V1 store and its generation and read settings.
 
 - **Configuration.** `features.memories` is enabled. The existing `memories/` directory
   selects V1. A fresh home can select V2. The [selector][selector] and [defaults][defaults]
@@ -76,11 +78,12 @@ Paths below are relative to `codex-rs`. These findings are version specific.
   in the active instructions. Never edit generated artifacts as policy. Excluding
   a thread going forward cannot retract prior copies or suppress a separate observer.
 
-## Claude-Mem 17.9.0
+## Claude-Mem 17.12.0
 
-Checked the [upstream tag][cm], installed bundles, hook registrations, worker settings,
-local counters and synthetic events. Keep the existing installation. No upgrade or
-provider change is required for the retrieval policy.
+The lifecycle analysis below describes the [17.9.0 baseline][cm]. The
+[17.12.0 release](https://github.com/thedotmack/claude-mem/releases/tag/v17.12.0)
+retains the provider, SQLite schema and local MCP registration. The launcher
+now uses protocol 8. See [maintenance](maintenance.md) before updating or restoring.
 
 - **Ingress.** SessionStart supplies project context. UserPromptSubmit initializes
   the session. PreToolUse targets file context. PostToolUse sends eligible observations.
@@ -108,9 +111,14 @@ provider change is required for the retrieval policy.
   worktrees and identical directory names. Few observations carry a commit. Session
   context is configured for 20 observations, zero expanded observations, three sessions
   and last-summary display. Content depends on filters and available history.
-  Full-text and substring search work. Local semantic search currently falls back to
-  keywords. Its configured implicit 90-day window applies to undated semantic queries.
-  Legacy Chroma files do not establish current coverage.
+  Full-text and substring search work. The [local embedder](https://github.com/thedotmack/claude-mem/blob/v17.12.0/src/services/vector/models.ts)
+  uses a pinned multilingual Granite model. SQLite holds quantized vectors by
+  document kind, ID and chunk. The [coverage counter](https://github.com/thedotmack/claude-mem/blob/v17.12.0/src/services/sqlite/search-vectors.ts)
+  counts eligible documents with a vector. It can trail writes. A successful
+  semantic query can still miss history during backfill or return unrelated
+  neighbors. Check fallback and dates, use literal search for known identifiers
+  and verify the selected record. The implicit 90-day window applies to undated
+  semantic queries. Legacy Chroma files do not establish current coverage.
 - **Interface.** [MCP][mcp] advertised 22 tools. In addition to the three retrieval calls,
   it exposes session context, tool and transcript retrieval, smart and literal code lookup,
   review and corpus operations, work state and explicit saves. Raw tool search is disabled.

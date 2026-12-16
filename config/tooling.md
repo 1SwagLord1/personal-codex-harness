@@ -1,7 +1,8 @@
 # Tool catalog
 
 Use the narrowest interface that answers the question. The [local comparison](../evals/tooling.md)
-explains the choices and what the tests missed.
+explains the choices and what the tests missed. [Maintenance](maintenance.md)
+records each update owner and the [tested versions](../evals/recovery.md).
 
 | Task | Default and setup | Limits |
 | --- | --- | --- |
@@ -78,8 +79,9 @@ Check the returned definition. A file filter with no match can fall back to all 
   or CDP with an isolated test profile. The [Chrome DevTools CLI and MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/chrome-devtools-mcp-v1.16.0/README.md)
   add browser control and profiling. No current gap justifies global access,
   usage statistics or trace URL lookups. Never attach a personal browser profile.
-- Preserve native memory and Claude-Mem. The local 17.9.0 worker exposes health at
+- Preserve native memory and Claude-Mem. The local 17.12.0 worker exposes health at
   `/api/health`. The plugin's `mcp-search` offers `search`, `timeline` and
   `get_observations` for selective recall, plus separate work-state and write tools.
   Existing session and tool hooks manage lifecycle events. Tool discovery and worker
-  readiness alone cannot establish capture or retrieval quality.
+  readiness alone cannot establish capture or retrieval quality. Inspect
+  `/api/search/status`, fallback metadata, coverage and a known relevant hit.

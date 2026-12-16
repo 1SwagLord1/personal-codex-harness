@@ -1,8 +1,11 @@
 # Native Codex runtime
 
 [runtime.toml](runtime.toml) contains the settings this harness manages.
-Tested on macOS with Codex CLI 0.177.4 and the bundled app server
-0.174.0-alpha.17. Both selected Sol and `ultra` without a service tier override.
+Rechecked the effective settings on macOS with CLI and daemon 0.178.0 and
+Desktop 26.1212.42035. Its vendor-bundled server identifies as 0.178.0-alpha.5.
+Both client paths retained Sol and `ultra` without a service tier override.
+The original model and context experiments below used CLI 0.177.4 and the
+0.174.0-alpha.17 bundled server. See the [update checks](../evals/recovery.md).
 Check the [configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference)
 and the active account's model catalog when changing versions.
 
