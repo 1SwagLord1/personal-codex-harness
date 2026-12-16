@@ -7,6 +7,9 @@ select the working tree's repo marketplace.
 
 See the [tool catalog](config/tooling.md) for the managed configuration,
 verified installation and limits of code intelligence and documentation tools.
+See [memory and retrieval](config/memory.md) for the boundary between the two
+memory systems, the [read-only census](evals/memory-baseline.md) for capacity
+and quality, and the [isolated trials](evals/memory.md) for evidence and limits.
 
 ## Choose a skill
 
