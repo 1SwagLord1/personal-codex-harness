@@ -15,4 +15,18 @@ jobs:
         env:
           PLUGIN_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
       - run: bash -n scripts/verify-install.sh
+      - name: Check runtime configuration scope
+        run: |
+          python3 - <<'PY'
+          import tomllib
+          with open("config/runtime.toml", "rb") as file:
+              runtime = tomllib.load(file)
+          fields = {"model": str, "model_reasoning_effort": str, "service_tier": str,
+                    "model_context_window": int, "features": dict}
+          if {k: type(v) for k, v in runtime.items()} != fields:
+              raise SystemExit("Unexpected runtime fields or types")
+          flags = {"memories": bool, "prevent_idle_sleep": bool}
+          if {k: type(v) for k, v in runtime["features"].items()} != flags:
+              raise SystemExit("Unexpected feature flags or types")
+          PY
       - run: git diff --check "$(git hash-object -t tree /dev/null)" HEAD
