@@ -5,6 +5,9 @@ The `personal-harness` marketplace ships `personal-engineering` from accepted
 directory outside this checkout for installation and testing so Codex cannot
 select the working tree's repo marketplace.
 
+See the [tool catalog](config/tooling.md) for the managed configuration,
+verified installation and limits of code intelligence and documentation tools.
+
 ## Choose a skill
 
 | Question | Skill |

@@ -1,0 +1,7 @@
+[shell_environment_policy.set]
+CODEGRAPH_TELEMETRY = "0"
+CODEGRAPH_NO_UPDATE_CHECK = "1"
+
+[mcp_servers.openaiDeveloperDocs]
+url = "https://developers.openai.com/mcp"
+enabled_tools = ["search_openai_docs", "fetch_openai_doc"]
