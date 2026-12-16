@@ -42,11 +42,12 @@ It ignores development changes in this checkout.
 
 ## Develop
 
-Add skills under `plugins/personal-engineering/skills/`. Bump the root
-`plugin.json` version in that plugin when its contents change. Run
-`ruby scripts/validate.rb` before publishing. The validator uses Ruby's
-standard JSON and YAML libraries.
+See [AGENTS.md](AGENTS.md) for instruction scope and development rules.
+The [future global policy](instructions/global/AGENTS.md) is a placeholder.
+The plugin does not install global instructions or settings.
 
-`instructions/`, `agents/`, `policies/`, `config/` and `evals/` are empty
-placeholders. No global instructions, settings, credentials or memory are
-distributed by the plugin.
+Run `ruby scripts/validate.rb` to validate the checkout. To compare committed
+changes with the branch point, run
+`PLUGIN_BASE=$(git merge-base HEAD origin/main) ruby scripts/validate.rb`.
+Changes under `plugins/personal-engineering/` require a higher `major.minor.patch`
+version in that plugin's `plugin.json`. Changes elsewhere can keep the current version.
