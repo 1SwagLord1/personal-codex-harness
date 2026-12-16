@@ -1,0 +1,8 @@
+model = "gpt-6.3-astra"
+model_reasoning_effort = "ultra"
+service_tier = "fast"
+model_context_window = 872000
+
+[features]
+memories = true
+prevent_idle_sleep = true
