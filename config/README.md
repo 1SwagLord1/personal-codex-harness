@@ -1,8 +1,8 @@
 # Native Codex runtime
 
 [runtime.toml](runtime.toml) contains the settings this harness manages.
-Tested with Codex CLI 0.177.4 on macOS. The bundled 0.174.0-alpha.17
-app server also loaded the settings and selected the same model, effort and tier.
+Tested on macOS with Codex CLI 0.177.4 and the bundled app server
+0.174.0-alpha.17. Both selected Sol and `ultra` without a service tier override.
 Check the [configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference)
 and the active account's model catalog when changing versions.
 
@@ -10,40 +10,46 @@ and the active account's model catalog when changing versions.
 
 | Setting | Observed default | Choice and rationale |
 | --- | --- | --- |
-| Model | `gpt-6.3-astra` | Pin it because the effort mapping and maximum window below depend on this model. |
-| Reasoning | `medium` | `ultra` enables proactive delegation. The tested catalog maps it to `xhigh` for inference. |
-| Service tier | No preference | `fast` requests `priority`. It can consume more quota. |
-| Context | 272,000 | 872,000 is the catalog maximum. A short turn reported 828,400 usable tokens after the 5% reserve. |
+| Primary model | The catalog prefers `gpt-6.3-astra` | Use `gpt-6.2-sol` by default. Astra remains available for explicit selection. |
+| Reasoning | `low` on Sol | Select `ultra` for proactive native delegation. Sol resolves it to `xhigh` for ordinary inference. |
+| Subagents | Follow the parent on the tested path | Set Sol and `ultra` explicitly so choosing Astra for a thread still gives it Sol workers. |
+| Service tier | No preference | Keep Standard by omitting `service_tier`. Both clients reported a null tier. |
+| Context per agent | 500,000 on Sol | Set 256,000. Both clients reported 243,200 usable tokens for each parent and worker after the 5% reserve. |
 | Native memory | Off in the CLI feature registry | Keep it enabled for continuity between sessions. |
 | Idle sleep | Off | The experimental switch held a macOS idle-sleep assertion during an active terminal turn and released it afterward. |
 
-Keep the model's automatic compaction and tool limits. The base compaction
-threshold is 90% of the window (784,800 tokens, total scope). The catalog
-allows 10,000 tokens per tool result in history. A larger window can delay
-compaction. The smoke test did not measure long-context accuracy or latency.
+Keep the native compaction threshold. With no numeric override, the calculated
+trigger is 90% of the configured window (256,000 × 0.9 = 230,400 tokens).
+The explicit `total` scope counts the entire active context of each agent
+independently. The harness sets no shared token budget. Short tests verified
+the usable window without triggering compaction. Sol retains its catalog
+limit of 10,000 tokens per tool result in history.
 
-The model selects native multi-agent V2 with four slots including the primary.
-A worker inherited the same model at `xhigh`. Keep those defaults and native
-Goals. Use a regular thread for Goals. Ephemeral threads lack persistent history
-for goal storage and full-history forks. Idle-sleep prevention cannot recover
-an interrupted process or a closed laptop.
+Sol selects native multi-agent V2 without a feature override. In both clients
+a new thread selected Sol and `ultra`, delegated a calculation and used the
+result. The spawn event reported Sol and the resolved effort `xhigh`. A separate
+CLI test with an Astra parent also produced a Sol worker. Leave concurrency,
+depth and Goals at their native defaults. Use a regular thread for Goals.
+Idle-sleep prevention cannot recover an interrupted process or a closed laptop.
 
 ## Apply
 
-1. Check `codex --version` and `codex debug models`. Confirm the model, effort,
-   tier and maximum window are available to the account.
+1. Check `codex --version` and `codex debug models`. Confirm that the account
+   supports Sol, `ultra` and the requested window without a default priority tier.
 2. Back up `$CODEX_HOME/config.toml` (normally `~/.codex/config.toml`).
-   Merge the four top-level keys before the first table. Merge the two flags
-   into the existing `[features]` table, creating it only if absent. Preserve
+   Merge the four top-level keys before the first table. Remove any previous
+   top-level `service_tier` and `model_auto_compact_token_limit`. Merge the
+   `[agents]` and `[features]` entries into their respective tables. Preserve
    all unrelated keys, especially permissions, project trust and hooks.
-3. Check `codex features list` and open a fresh terminal session with
-   `codex --strict-config`. The catalog can select V2 even when the explicit
-   `multi_agent_v2` flag is off. Check `/status`, then delegate a small calculation
-   and confirm the result. To roll back, restore the saved values and restart
-   the session.
+3. Open a fresh session with `codex --strict-config`. Check `/status`, delegate
+   a small calculation and confirm the result. Check active profiles and client
+   selections for overrides if the defaults differ. A resumed thread can retain
+   its previous selection. To roll back, restore the saved values and start
+   a new session.
 
 The plugin updater only manages the installed plugin. Runtime changes are manual.
 
 Source for CLI 0.177.4 covers [effort resolution](https://github.com/openai/codex/blob/rust-v0.177.4/codex-rs/protocol/src/openai_models/reasoning_effort.rs),
-[context accounting](https://github.com/openai/codex/blob/rust-v0.177.4/codex-rs/protocol/src/openai_models.rs#L577-L599)
-and [multi-agent defaults](https://github.com/openai/codex/blob/rust-v0.177.4/codex-rs/core/src/config/mod.rs#L2998-L3011).
+[context accounting](https://github.com/openai/codex/blob/rust-v0.177.4/codex-rs/protocol/src/openai_models.rs#L577-L599),
+[worker settings](https://github.com/openai/codex/blob/rust-v0.177.4/codex-rs/core/src/agent/child_config.rs#L137-L176)
+and [delegation mode](https://github.com/openai/codex/blob/rust-v0.177.4/codex-rs/core/src/session/multi_agents.rs#L101-L136).

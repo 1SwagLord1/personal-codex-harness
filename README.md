@@ -44,7 +44,8 @@ It ignores development changes in this checkout.
 
 See [Native Codex runtime](config/README.md) to apply the optional runtime settings.
 See [AGENTS.md](AGENTS.md) for instruction scope and development rules.
-The [future global policy](instructions/global/AGENTS.md) is a placeholder.
+The [global policy](instructions/global/AGENTS.md) has a separate
+[decision map and manual installation procedure](instructions/README.md).
 The plugin does not install global instructions or settings.
 
 Run `ruby scripts/validate.rb` to validate the checkout. To compare committed

@@ -1,7 +1,11 @@
-model = "gpt-6.3-astra"
+model = "gpt-6.2-sol"
 model_reasoning_effort = "ultra"
-service_tier = "fast"
-model_context_window = 872000
+model_context_window = 256000
+model_auto_compact_token_limit_scope = "total"
+
+[agents]
+default_subagent_model = "gpt-6.2-sol"
+default_subagent_reasoning_effort = "ultra"
 
 [features]
 memories = true
