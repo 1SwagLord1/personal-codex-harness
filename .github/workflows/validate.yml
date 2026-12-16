@@ -27,7 +27,7 @@ jobs:
           python3 -I scripts/validate-agents.py agents
           bash -n scripts/install-agents.sh
           python3 -I tests/test_install_agents.py -v
-      - name: Check managed runtime defaults and scope
+      - name: Check managed runtime and tool settings
         run: |
           python3 - <<'PY'
           import json
@@ -49,5 +49,18 @@ jobs:
           # Keep booleans, integers and floats distinct even when Python considers them equal.
           if json.dumps(runtime, sort_keys=True) != json.dumps(expected, sort_keys=True):
               raise SystemExit("Unexpected runtime keys, values or types")
+
+          with open("config/tooling.toml", "rb") as file:
+              tools = tomllib.load(file)
+          if tools != {
+              "shell_environment_policy": {"set": {
+                  "CODEGRAPH_TELEMETRY": "0", "CODEGRAPH_NO_UPDATE_CHECK": "1",
+              }},
+              "mcp_servers": {"openaiDeveloperDocs": {
+                  "url": "https://developers.openai.com/mcp",
+                  "enabled_tools": ["search_openai_docs", "fetch_openai_doc"],
+              }},
+          }:
+              raise SystemExit("Unexpected tool configuration or scope")
           PY
       - run: git diff --check "$(git hash-object -t tree /dev/null)" HEAD

@@ -76,7 +76,9 @@ Tie approval to the reviewed revision and scope. Reopen the affected decision if
 Keep context focused on what can change the decision. Preserve material evidence.
 Reuse established facts without reloading their sources unless freshness or missing detail matters.
 Start with the exact error, symbol, path or decision. Expand to callers and dependencies as the evidence warrants.
-Prefer an available native tool with access to the relevant source. Verify what it actually returned.
+Prefer a suitable programmatic interface such as a native tool, CLI, SDK, API or MCP. Verify what it returned.
+For reproducible browser tests and diagnostics, prefer Playwright, CDP or a focused testing tool.
+Use Browser Use or Computer Use only when visual or GUI interaction is needed or no suitable programmatic option exists.
 Treat search rankings, indexes and prior findings as leads. Check freshness and scope against the owning source.
 Keep diagnostics focused. Preserve exit status and recover missing evidence from truncated output.
 Keep private material within its authorized context. Share only what the recipient needs.
