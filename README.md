@@ -5,6 +5,20 @@ The `personal-harness` marketplace ships `personal-engineering` from accepted
 directory outside this checkout for installation and testing so Codex cannot
 select the working tree's repo marketplace.
 
+## Choose a skill
+
+| Question | Skill |
+| --- | --- |
+| What causes this unexplained or intermittent failure? | `$personal-engineering:diagnose` |
+| Do the checks actually establish the claimed outcome? | `$personal-engineering:verify` |
+| What would prevent this class of mistakes from recurring? | `$personal-engineering:correct` |
+| Which version is installed? | `$personal-engineering:harness-version` |
+
+Use each independently. A compact Codex catalog may show only names and paths.
+Name the skill explicitly when the distinction matters. A straightforward fix
+with a known cause usually needs only its direct check.
+See the [design choices and cases](evals/quality-skills.md).
+
 ## Install
 
 With authenticated Git access and Codex CLI 0.177.4, run once from your home directory.
