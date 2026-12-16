@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "personal-engineering",
-  "version": "0.3.0",
-  "description": "Investigate decisions, specify behavior, design interfaces, diagnose defects, verify outcomes and prevent recurring mistakes."
+  "version": "0.4.0",
+  "description": "Independent skills for investigation, specification, architecture, implementation, refactoring, optimization, diagnosis, verification and prevention of recurring mistakes."
 }
