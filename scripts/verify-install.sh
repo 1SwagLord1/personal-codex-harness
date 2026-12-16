@@ -28,6 +28,7 @@ fi
 
 git -C "$root" archive "$main" "$plugin" .agents/plugins/marketplace.json | tar -xf -
 git diff --no-index --stat -- .agents/plugins/marketplace.json "$root/.agents/plugins/marketplace.json"
+git diff --no-index --stat -- "$plugin" "$source_dir"
 git diff --no-index --stat -- "$plugin" "$cache"
 jq -e --arg version "$version" '.name == "personal-engineering" and .version == $version' "$cache/plugin.json" >/dev/null
 echo "personal-engineering@personal-harness $version matches main $main"

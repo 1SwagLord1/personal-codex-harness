@@ -20,22 +20,25 @@ the reported manifest lives in the Codex plugin cache.
 ## Update and verify
 
 Codex CLI 0.177.4 checks configured Git marketplaces in the background on
-app-server startup. A running client can start a thread before the refresh
-finishes. For a deterministic refresh, run these commands from the repository.
+app-server startup. The Git snapshot can advance before the installed skill
+changes. A new thread can still see the previous version during this window.
+To update on demand, run the following from the repository.
 
 ```sh
-codex plugin marketplace upgrade personal-harness
-bash scripts/verify-install.sh
+(cd "$HOME" && codex plugin marketplace upgrade personal-harness &&
+  codex plugin add personal-engineering@personal-harness) &&
+  bash scripts/verify-install.sh
 ```
 
-The native upgrade refreshes configured plugin files when the Git snapshot
-changes. The verifier uses Git, Bash, jq and tar to compare the marketplace
-commit, catalog, enabled plugin version and installed files with GitHub
-`refs/heads/main`. It ignores local development changes. If the snapshot is
-current but the installed files differ, run
-`codex plugin add personal-engineering@personal-harness` from your home
-directory and verify again. Open a fresh session after the update to run
-the diagnostic.
+The upgrade refreshes configured plugins when the Git snapshot changes.
+Repeating `add` repairs a stale cache even when an interrupted update already
+advanced the snapshot. Open a fresh session after verification and run the
+diagnostic.
+
+Run `bash scripts/verify-install.sh` alone for a read-only check. It uses
+Git, Bash, jq and tar to compare the marketplace commit, catalog, plugin
+source, enabled version and installed files with GitHub `refs/heads/main`.
+It ignores development changes in this checkout.
 
 ## Develop
 

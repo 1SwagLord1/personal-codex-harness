@@ -4,7 +4,7 @@ description: Report the installed Personal Engineering plugin version and path t
 ---
 
 Read `../../plugin.json` relative to the directory containing this SKILL.md.
-Report its `name`, `version` and absolute manifest path. Include the SHA-256
-of this installed SKILL.md so the caller can identify its exact contents.
-If either file is missing or invalid, report the error. Never infer the
-version from the working tree.
+Report the manifest's `name`, `version`, absolute path and the SHA-256 of
+this SKILL.md. Flag a mismatch if the cache directory version differs from
+the manifest. If either file is missing or invalid, report the error.
+Never infer the installed version from a working tree or marketplace snapshot.
