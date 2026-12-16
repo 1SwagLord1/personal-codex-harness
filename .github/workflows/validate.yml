@@ -11,4 +11,5 @@ jobs:
         with:
           persist-credentials: false
       - run: ruby scripts/validate.rb
+      - run: bash -n scripts/verify-install.sh
       - run: git diff --check "$(git hash-object -t tree /dev/null)" HEAD
