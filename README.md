@@ -12,9 +12,11 @@ memory systems, the [read-only census](evals/memory-baseline.md) for capacity
 and quality, and the [isolated trials](evals/memory.md) for evidence and limits.
 See [maintenance](config/maintenance.md) for stable updates, recovery gates and
 the [restore drill](evals/recovery.md) for measured coverage and remaining work.
-See the pre-activation [inventory](INVENTORY.md) ([JSON](INVENTORY.json)),
+See the [installed inventory](INVENTORY.md) ([JSON](INVENTORY.json)),
 [capability gaps](CAPABILITY_GAPS.md) and [public NMT integration](config/nmt.md).
 The separately licensed product pack stays outside the plugin.
+The [security proposal](config/security.md), [synthetic checks](evals/security.md)
+and [Claude-Mem skill choices](config/claude-mem-skills.md) are for review.
 
 ## Choose a skill
 

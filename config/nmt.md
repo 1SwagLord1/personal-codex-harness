@@ -1,12 +1,14 @@
 # Public Next Move Theory for Codex
 
-**Prepared for review. Inactive by default.** This is Ivan Zamesin's [public distribution][source], package [0.6.18][changes]. The author labels NMT 0.6 as under development and Advanced JTBD 3.4 as stable. The private methodology and the full mechanics catalog are outside this distribution. No NMT source files are vendored here.
+**Active by explicit invocation for authorized noncommercial use.** This is Ivan Zamesin's [public distribution][source], package [0.6.18][changes]. The author labels NMT 0.6 as under development and Advanced JTBD 3.4 as stable. The private methodology and the full mechanics catalog are outside this distribution. No NMT source files are vendored here.
 
 ## Rights boundary
 
 The [license][license] covers the canon and skill material. [CC BY-NC-SA 4.0, sections 1–3][terms] grants reproduction and adaptation rights for noncommercial purposes. The [purpose of the use][nc] matters even on a personal machine. Keep author, original link, license, attribution notices and change history with the files. Apply the same license when sharing an adaptation. Do not copy the pack into a commercial repository, paid course, product or paywalled library.
 
 The [author's explanation][author] explicitly welcomes applying the ideas and running skills internally on one's own product, including in a for-profit company. It describes the author's reading of the license. A license to distribute or commercially adapt the text cannot be inferred from that example. The reviewed public materials did not establish a separate commercial license or purchase terms for this adapted distribution. No author contact was made.
+
+For an internal decision about the company's own product, the published example supports using the original, unchanged public pack directly. Keep the upstream notices and the exact source revision. Verify where prompts, project data and any quoted material would go. That example does not settle client services, embedding the files in another tool, redistribution or use of the local adaptations for commercial work. No separate commercial installation was made.
 
 For this integration, use the adapted pack only in a clearly noncommercial, authorized context. If the purpose is commercial or unclear, leave it unused until the rights for the intended copying, adaptation, execution and any distribution are confirmed. Distinguish general methods from protected expression. Explicit invocation and instructions reduce accidental use. They do not enforce legal or data isolation.
 
@@ -58,14 +60,16 @@ Local chat answers can include absolute links to the verified chapters. Keep the
 
 ## Activation and update boundary
 
-After independent acceptance and an appropriate use decision:
+On 17 December 2026 both local clients discovered seven user entries and no `nmt-update` after activation from accepted main. Each link resolved to the reviewed release. A fresh read-only CLI exercise invoked `nmt-chat` through the installed links from a disposable home. It used the public Job Graph chapter for a volunteer lending library. The event trace showed a local chapter read and no update operation. This check covers the selected path. The prepared files exclude the check in all seven entries. No global instruction or runtime setting changed.
+
+To activate an accepted revision within the authorized scope, follow these steps.
 
 1. Check for name collisions in the destination and the target clients, including project shadows. Leave unrelated files and links untouched. Use a single writer while no consumers are changing releases.
 2. Repeat preparation with `$HOME/.local/share/personal-harness/nmt` as the private output root. Validate that exact directory in a disposable discovery home using the [trial procedure](../evals/product-writing.md). Inspect the receipt, license, transformed files and all seven resolved paths before switching.
 3. In that root, create a temporary symlink to `releases/<approved-commit>` and rename it atomically to `current` on the same filesystem. Refuse an unexpected existing target. Retain the previous target. On first activation, create only the seven named user links `~/.agents/skills/<name>` → `<root>/current/codex/<name>`. Check each link and stop on collisions. If creation fails, undo only links just created and restore the prior pointer. The first seven link creations are separate operations.
 4. Start a fresh session with the opt-out. Recheck discovery and one local chapter from another directory. To roll back, atomically restore the previous verified pointer, or unlink only the matching managed entries and pointer for a first activation. Keep releases available to in-flight readers. No global or project instruction edit is required.
 
-Once the [existing maintenance job](maintenance.md) has the reviewed detection code, it skips NMT without a pointer. Otherwise it compares the receipt to GitHub `main`. A changed commit triggers review even at the same version. The changelog lookup is pinned to the observed commit. Unknown formats fail closed. Detection checks identity metadata only. It never switches releases, executes upstream code or adds a scheduler. Review the diff, licensing, data flows, new references and operating instructions before changing any pins. Repeat staging, byte comparison and trials for the proposed version. Keep the current release if any check is inconclusive.
+The [existing maintenance job](maintenance.md) skips NMT without a pointer. Otherwise it compares the receipt to GitHub `main`. A changed commit triggers review even at the same version. The changelog lookup is pinned to the observed commit. Unknown formats fail closed. Detection checks identity metadata only. It never switches releases, executes upstream code or adds a scheduler. Review the diff, licensing, data flows, new references and operating instructions before changing any pins. Repeat staging, byte comparison and trials for the proposed version. Keep the current release if any check is inconclusive.
 
 [source]: https://github.com/zamesin/Next-Move-Theory-Canon-and-Skills/tree/f8e87d10255b48d381ebc7fa65172960eb6d483f
 [skills]: https://github.com/zamesin/Next-Move-Theory-Canon-and-Skills/tree/f8e87d10255b48d381ebc7fa65172960eb6d483f/Skills/codex
