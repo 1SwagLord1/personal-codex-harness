@@ -12,6 +12,9 @@ memory systems, the [read-only census](evals/memory-baseline.md) for capacity
 and quality, and the [isolated trials](evals/memory.md) for evidence and limits.
 See [maintenance](config/maintenance.md) for stable updates, recovery gates and
 the [restore drill](evals/recovery.md) for measured coverage and remaining work.
+See the pre-activation [inventory](INVENTORY.md) ([JSON](INVENTORY.json)),
+[capability gaps](CAPABILITY_GAPS.md) and [public NMT integration](config/nmt.md).
+The separately licensed product pack stays outside the plugin.
 
 ## Choose a skill
 
@@ -30,6 +33,9 @@ the [restore drill](evals/recovery.md) for measured coverage and remaining work.
 | What remains to reach the authorized delivery target? | `$personal-engineering:deliver` |
 | How should work continue as dependencies, evidence and available resources change? | `$personal-engineering:autonomous-run` |
 | Does an experiment justify adopting a candidate over the baseline? | `$personal-engineering:eval` |
+| How do I draft a message or article for this reader and channel? | `$personal-engineering:write` |
+| How should I document this requirement, decision, procedure or result? | `$personal-engineering:technical-writing` |
+| What would make this draft clearer without changing the author's meaning? | `$personal-engineering:edit` |
 | Which version is installed? | `$personal-engineering:harness-version` |
 
 Use each independently. A compact Codex catalog may show only names and paths.
@@ -37,7 +43,8 @@ Name the skill explicitly when the distinction matters. A straightforward fix
 with a known cause usually needs only its direct check.
 See the design notes and cases for [discovery and design](evals/discovery-design.md),
 [development](evals/development.md), [quality](evals/quality-skills.md),
-[delivery](evals/delivery.md) and [advanced skills](evals/advanced.md).
+[delivery](evals/delivery.md), [advanced skills](evals/advanced.md)
+and [product and writing](evals/product-writing.md).
 
 ## Delegate a bounded task
 

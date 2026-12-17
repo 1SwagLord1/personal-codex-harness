@@ -29,6 +29,8 @@ jobs:
           python3 -I tests/test_install_agents.py -v
       - name: Test release selection and rollback offline
         run: python3 -I -B tests/test_maintain.py -v
+      - name: Test inactive product pack preparation offline
+        run: python3 -I -B tests/test_nmt.py -v
       - name: Check managed runtime and tool settings
         run: |
           python3 - <<'PY'
