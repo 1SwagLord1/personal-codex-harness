@@ -1,7 +1,7 @@
 {
   "as_of": "2026-12-17",
-  "baseline": "8d0f8abc6c3d4a8ac3675d85dc857c04da981ffa",
-  "scope": "Accepted Product and Writing on Harness v1.0. Local CLI and bundled app-server user scope and Harness root. Separate hosted session catalog. Excludes private overlays, inactive caches and credentials.",
+  "baseline": "5df7f3cf6f57af9813fffccf90c9a93abbed51d9",
+  "scope": "Harness v1.1 qualification against accepted PR #14 with local security activation and discovery changes. Local CLI and bundled app-server user scope and Harness root. Separate hosted session catalog. Excludes private overlays, inactive caches and credentials.",
   "clients": {
     "cli": "0.178.0",
     "bundled": "0.178.0-alpha.5",
@@ -29,9 +29,15 @@
     "installed_policy_matches_baseline": true,
     "role_files_match_baseline": true,
     "installed_plugin_tree_matches_baseline": true,
-    "maintenance_script_matches_baseline": true,
-    "local_client_names_match": ["plugins", "skills", "hooks", "mcp_tools"],
-    "hosted_session_lists_personal_engineering": false
+    "local_client_names_match": [
+      "plugins",
+      "skills",
+      "hooks",
+      "mcp_tools"
+    ],
+    "hosted_session_lists_personal_engineering": false,
+    "maintenance_script_matches_qualification_source": true,
+    "maintenance_sha256": "54d97a39d042ff4772549f6d671d4c31754b45af8b674a24a66304a81665181f"
   },
   "inventory_sources": [
     "config/read",
@@ -295,40 +301,10 @@
   ],
   "skills": {
     "claude-mem@claude-mem-local": [
-      "claude-mem:2026",
-      "claude-mem:agent-cost-report",
-      "claude-mem:babysit",
       "claude-mem:backup-setup",
-      "claude-mem:build",
-      "claude-mem:build-and-release",
-      "claude-mem:ccs-align",
-      "claude-mem:childhood",
-      "claude-mem:cloud-sync",
       "claude-mem:codex-setup",
-      "claude-mem:design-is",
-      "claude-mem:do",
-      "claude-mem:gbrain",
-      "claude-mem:handoff",
       "claude-mem:how-it-works",
-      "claude-mem:knowledge-agent",
-      "claude-mem:learn-codebase",
-      "claude-mem:make-plan",
-      "claude-mem:mem-search",
-      "claude-mem:mode-creator",
-      "claude-mem:oh-my-issues",
-      "claude-mem:owner-goals",
-      "claude-mem:pathfinder",
-      "claude-mem:release",
-      "claude-mem:request-progress",
-      "claude-mem:screenpipe",
-      "claude-mem:set-mode",
-      "claude-mem:smart-explore",
-      "claude-mem:standup",
-      "claude-mem:timeline-report",
-      "claude-mem:version-bump",
-      "claude-mem:weekly-digests",
-      "claude-mem:what-the",
-      "claude-mem:wowerpoint"
+      "claude-mem:mem-search"
     ],
     "documents@openai-primary-runtime": [
       "documents:documents"
@@ -395,7 +371,37 @@
     "google-drive:google-drive",
     "google-drive:google-drive-comments",
     "google-drive:google-sheets",
-    "google-drive:google-slides"
+    "google-drive:google-slides",
+    "claude-mem:2026",
+    "claude-mem:agent-cost-report",
+    "claude-mem:babysit",
+    "claude-mem:build",
+    "claude-mem:build-and-release",
+    "claude-mem:ccs-align",
+    "claude-mem:childhood",
+    "claude-mem:cloud-sync",
+    "claude-mem:design-is",
+    "claude-mem:do",
+    "claude-mem:gbrain",
+    "claude-mem:handoff",
+    "claude-mem:knowledge-agent",
+    "claude-mem:learn-codebase",
+    "claude-mem:make-plan",
+    "claude-mem:mode-creator",
+    "claude-mem:oh-my-issues",
+    "claude-mem:owner-goals",
+    "claude-mem:pathfinder",
+    "claude-mem:release",
+    "claude-mem:request-progress",
+    "claude-mem:screenpipe",
+    "claude-mem:set-mode",
+    "claude-mem:smart-explore",
+    "claude-mem:standup",
+    "claude-mem:timeline-report",
+    "claude-mem:version-bump",
+    "claude-mem:weekly-digests",
+    "claude-mem:what-the",
+    "claude-mem:wowerpoint"
   ],
   "hooks": [
     {
@@ -776,7 +782,9 @@
     "git": "2.54.0",
     "gh": "2.96.0",
     "rg": "16.0.0",
-    "codegraph": "1.6.7"
+    "codegraph": "1.6.7",
+    "gitleaks": "8.30.1",
+    "osv-scanner": "2.8.0"
   },
   "maintenance": {
     "label": "local.personal-harness.maintenance",
@@ -790,8 +798,16 @@
       "node",
       "bun",
       "npm",
-      "nmt"
-    ]
+      "nmt",
+      "gitleaks",
+      "osv-scanner"
+    ],
+    "manual_public_data": [
+      "OSV ecosystem archives"
+    ],
+    "pending_at_probe": {
+      "claude-mem": "17.13.0"
+    }
   },
   "native_functions": {
     "cli_commands": [
@@ -2867,15 +2883,16 @@
     "same_root_runtime_and_skill_names": true
   },
   "access_evidence": {
-    "Codex": "ChatGPT login. Fresh ephemeral task completed.",
+    "Codex": "ChatGPT login. Fresh ordinary session with a delegated pe-explorer task.",
     "GitHub": "Authorized gh integration and connector file read on this repository. No generic connector write test.",
-    "Google Drive": "Read and write grants listed. Elevated app permission. No files accessed.",
+    "Google Drive": "One connection. Allow all actions overrides the app default. No data or write probes.",
     "Sites, LinkedIn, ChatGPT Space": "Default low-risk app permission. No resource access tested.",
     "Context7, Engram": "Local name discovery. Hosted permission lookup returned not installed. No session or data access inferred.",
-    "OpenAI Docs": "Direct public MCP search and fetch returned content.",
-    "Claude-Mem": "Scoped history retrieval succeeded. No test writes.",
+    "OpenAI Docs": "Both tools discovered. Startup pending in one turn. Direct MCP search and fetch succeeded.",
+    "Claude-Mem": "Scoped MCP retrieval in a fresh worker. New working observations indexed. No manual writes.",
     "Plugin Management": "Directory search and selected permission metadata reads succeeded.",
-    "Other entries": "Discovery only unless a check is recorded."
+    "Other entries": "Discovery only unless a check is recorded.",
+    "Codex Security": "Isolated 0.14.1 CLI only. OpenAI rejected the Standard request. No active plugin or finding coverage."
   },
   "mcp_auth_status": {
     "codex_app": "unsupported",
@@ -3400,8 +3417,8 @@
         "swift": true
       },
       "defense": {
-        "gitleaks": false,
-        "osv-scanner": false,
+        "gitleaks": true,
+        "osv-scanner": true,
         "semgrep": false,
         "slither": true,
         "trivy": false,
@@ -3489,7 +3506,9 @@
       "rustup": "1.29.3",
       "bundle": "1.17.2",
       "gem": "3.0.3",
-      "pip3": "25.3"
+      "pip3": "25.3",
+      "gitleaks": "8.30.1",
+      "osv-scanner": "2.8.0"
     },
     "server_read": {
       "docker": "29.10.1"
@@ -3498,5 +3517,96 @@
       "xcodebuild",
       "xctrace"
     ]
-  }
+  },
+  "drive_grants": {
+    "oauth_scope_suffixes": [
+      "openid",
+      "userinfo.email",
+      "userinfo.profile",
+      "drive",
+      "drive.file",
+      "drive.readonly",
+      "documents",
+      "documents.readonly",
+      "spreadsheets",
+      "spreadsheets.readonly",
+      "presentations",
+      "presentations.readonly"
+    ],
+    "app_permission": "Allow all actions",
+    "effective_file_access": "untested"
+  },
+  "memory_snapshot": {
+    "utc": "2026-12-17T07:58:11Z",
+    "model": "granite-embedding-97m-multilingual-r2",
+    "eligible": 106079,
+    "indexed": 106079,
+    "vector_chunks": 118850,
+    "failures": 0,
+    "orphan_chunks": 0,
+    "processing": true,
+    "queue_depth": 1,
+    "parked_sessions": 0,
+    "pending_message_rows": 0,
+    "recent_project_observations": 48,
+    "with_both_fts_and_vector": 48
+  },
+  "osv_databases": [
+    {
+      "ecosystem": "GitHub Actions",
+      "bytes": 120392,
+      "count": 65,
+      "sha256": "cf3748f4ccdda7e4f9587c274b0d3bb5e8ef37e3e977ae710b0703094d0c8a86",
+      "modified": "Thu, 03 Dec 2026 01:33:39 GMT",
+      "generation": "1796261619430885"
+    },
+    {
+      "ecosystem": "NuGet",
+      "bytes": 2930735,
+      "count": 2079,
+      "sha256": "bdfe9d41ece2ae279787725763e9069bcea7d803c7419e0f94c4ceb59da7d14e",
+      "modified": "Sat, 12 Dec 2026 00:33:30 GMT",
+      "generation": "1797035610042850"
+    },
+    {
+      "ecosystem": "PyPI",
+      "bytes": 38732103,
+      "count": 27292,
+      "sha256": "df4f07c52d2c963f1d3abdec90e8a3d85e1a26ab86ae34bd23bcc7610569373b",
+      "modified": "Thu, 17 Dec 2026 05:48:38 GMT",
+      "generation": "1797486518773148"
+    },
+    {
+      "ecosystem": "RubyGems",
+      "bytes": 5482744,
+      "count": 5619,
+      "sha256": "97bc7041a816673c7ab5727b4e8efa693ff1da0a5f40a8b1f4264509f83939db",
+      "modified": "Sat, 12 Dec 2026 08:33:28 GMT",
+      "generation": "1797064408545174"
+    },
+    {
+      "ecosystem": "SwiftURL",
+      "bytes": 121877,
+      "count": 68,
+      "sha256": "947be9a01172f9f361bdb9e8ea9e037341a098ce39a5230ea39fc3ba5ecf516b",
+      "modified": "Tue, 15 Dec 2026 19:33:34 GMT",
+      "generation": "1797363214063652"
+    },
+    {
+      "ecosystem": "crates.io",
+      "bytes": 4132107,
+      "count": 3319,
+      "sha256": "ea63aef7f6f3e3d35b101a94f0e6ab45e8463b513e615a4aae5412ed23ecc7ee",
+      "modified": "Wed, 16 Dec 2026 23:33:39 GMT",
+      "generation": "1797464019230467"
+    },
+    {
+      "ecosystem": "npm",
+      "bytes": 224537454,
+      "count": 234507,
+      "sha256": "a4b378931b8515c8899f37afc6b17e107b3416edb240286f107a9ba6b54dcf70",
+      "modified": "Thu, 17 Dec 2026 07:33:39 GMT",
+      "generation": "1797492819374279"
+    }
+  ]
 }

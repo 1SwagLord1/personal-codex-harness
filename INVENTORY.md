@@ -1,8 +1,8 @@
-# Personal Codex Harness v1.0 inventory
+# Personal Codex Harness v1.1 qualification inventory
 
-17 December 2026 · [Accepted baseline](https://github.com/1SwagLord1/personal-codex-harness/commit/8d0f8abc6c3d4a8ac3675d85dc857c04da981ffa) · [Machine-readable inventory](INVENTORY.json) · [Capability gaps](CAPABILITY_GAPS.md)
+17 December 2026 · [Accepted baseline](https://github.com/1SwagLord1/personal-codex-harness/commit/5df7f3cf6f57af9813fffccf90c9a93abbed51d9) · [Machine-readable inventory](INVENTORY.json) · [Capability gaps](CAPABILITY_GAPS.md)
 
-This snapshot includes the accepted Personal Engineering 0.7.0 and seven explicit public NMT entries. Security candidates remain outside the working configuration. The CLI and bundled app-server returned identical plugin, skill, hook and MCP name lists at user scope. The separate hosted session had a different catalog. Listed tools indicate discovery only. No account access or successful invocation is inferred from a name.
+This snapshot includes the accepted Personal Engineering 0.7.0 and seven explicit public NMT entries. The local additions are two [security CLIs](config/security.md) and 30 native discovery exclusions. Codex Security remains disconnected. The CLI and bundled app-server returned identical plugin, skill, hook and MCP name lists at user scope. The separate hosted session had a different catalog. Listed tools indicate discovery only. No account access or successful invocation is inferred from a name.
 
 Reproduce the local view with `config/read`, `skills/list`, `hooks/list`, `plugin/list`, `mcpServerStatus/list`, `experimentalFeature/list` on each client, then compare the CLI feature listing and installed manifests. No private paths, workspace names, command arguments from users, credential values, memory records, session identifiers or project trust entries are included. Only the authorized Harness root was compared with the user scope. Other project overlays and inactive caches remain outside this snapshot.
 
@@ -12,9 +12,9 @@ CLI 0.178.0, Desktop 26.1212.42035, bundled server 0.178.0-alpha.5. Parent and d
 
 User roles — `pe-architect`, `pe-diagnostician`, `pe-explorer`, `pe-implementer`, `pe-reviewer`, `pe-verifier`.
 
-Programmatic tools — `git 2.54.0`, `gh 2.96.0`, `rg 16.0.0`, `codegraph 1.6.7`. CodeGraph uses the CLI. Its telemetry and independent update check are disabled.
+Programmatic tools — `git 2.54.0`, `gh 2.96.0`, `rg 16.0.0`, `codegraph 1.6.7`, `gitleaks 8.30.1`, `osv-scanner 2.8.0`. CodeGraph uses the CLI. Its telemetry and independent update check are disabled. OSV has seven [offline archives](config/security.md#offline-data) totaling 276,057,412 bytes. The JSON inventory records each generation and digest.
 
-The single daily Harness job `local.personal-harness.maintenance` runs at 00:38 local. Its installed script matches the baseline. It detects changes for `codex`, `claude-mem`, `node`, `bun`, `npm` and `nmt`. Only eligible CodeGraph patches can be applied automatically. A direct check of the installed NMT detector reported 0.6.18 current. The next scheduled run of this revision was not observed. Desktop and the hosted documentation service follow vendor controls. Personal Engineering follows accepted main. See [maintenance](config/maintenance.md).
+The single daily Harness job `local.personal-harness.maintenance` runs at 00:38 local. The installed script matches this qualification source. It detects changes for `codex`, `claude-mem`, `node`, `bun`, `npm`, `nmt`, `gitleaks`, `osv-scanner`. Only eligible CodeGraph patches can be applied automatically. Direct probes reported both security CLIs and NMT current, Claude-Mem 17.13.0 pending. The next scheduled run of this revision was not observed. Desktop and hosted OpenAI Docs follow vendor controls. Personal Engineering follows accepted main. See [maintenance](config/maintenance.md).
 
 ## Scope and access
 
@@ -25,8 +25,8 @@ At the Harness root, `config/read` reported the same user and system layers and 
 | Evidence | Access actually established |
 | --- | --- |
 | Codex and GitHub | Existing ChatGPT sign-in completed a fresh task. GitHub CLI performed the authorized integration. A separate connector read matched the accepted inventory blob. Neither result grants access elsewhere. |
-| Claude-Mem and OpenAI Docs | Scoped historical retrieval succeeded. Public Docs MCP search and document fetch returned content. No memory writes were tested. |
-| Hosted permissions | Directory search and named permission checks succeeded. GitHub, Sites, LinkedIn and ChatGPT Space follow the low-risk default. Drive lists read and write grants and allows all actions at the app layer. No Drive file or other third-party resource was opened to test them. |
+| Claude-Mem and OpenAI Docs | Scoped retrieval succeeded from a fresh worker. Native summaries were present in parent and worker. Docs startup was pending on one turn. Both public MCP calls succeeded separately. |
+| Hosted permissions | GitHub, Sites, LinkedIn and ChatGPT Space follow the low-risk default. One Google Drive connection has an explicit “Allow all actions” override. The 12 listed scopes cover identity, full Drive, file and read-only access plus Docs, Sheets and Slides read/write and read-only access. The 49 Drive operations include 30 read and 19 write-capable hints. Actual access depends on resource permissions. No Drive file or setting was touched. |
 | Conflicting surfaces | Local entries exist for Context7 and Engram. Hosted permission lookup returned “not installed” by name and ID. Treat effective access as unconfirmed. Disabled skill names do not disable MCP tools. |
 
 ## Local command probes
@@ -37,7 +37,7 @@ Versions come from client output. Other hits establish PATH resolution only. A m
 | --- | --- | --- | --- |
 | containers | `docker 29.10.1`, `kubectl 1.36.1`, `helm 4.2.3` | — | `podman`, `colima`, `orbctl`, `nerdctl`, `k3d`, `minikube` |
 | tests | `pytest 9.0.2`, `npm 12.2.3`, `cargo 1.93.0`, `forge 1.5.1`, `anvil 1.5.1`, `cast 1.5.1`, `solc 0.8.37`, `swift 6.4.2` | `uvx`, `npx`, `xcodebuild` | `tox`, `jest`, `vitest`, `playwright`, `dotnet`, `go` |
-| defense | `slither 0.11.5`, `shellcheck 0.11.0`, `openssl 3.3.6` | `codesign`, `spctl`, `sandbox-exec` | `gitleaks`, `osv-scanner`, `semgrep`, `trivy`, `snyk`, `grype`, `syft`, `cosign`, `pip-audit`, `govulncheck`, `cargo-audit`, `actionlint`, `bandit`, `detect-secrets`, `trufflehog` |
+| defense | `gitleaks 8.30.1`, `osv-scanner 2.8.0`, `slither 0.11.5`, `shellcheck 0.11.0`, `openssl 3.3.6` | `codesign`, `spctl`, `sandbox-exec` | `semgrep`, `trivy`, `snyk`, `grype`, `syft`, `cosign`, `pip-audit`, `govulncheck`, `cargo-audit`, `actionlint`, `bandit`, `detect-secrets`, `trufflehog` |
 | profiling | — | `sample`, `xctrace`, `xcrun`, `time`, `leaks`, `vmmap` | `instruments`, `hyperfine`, `perf`, `py-spy`, `memray` |
 | packages | `brew 6.0.15`, `npm 12.2.3`, `pnpm 10.26.0`, `bun 1.4.5`, `node 26.15.0`, `pip3 25.3`, `uv 0.9.15`, `gem 3.0.3`, `bundle 1.17.2`, `rustup 1.29.3`, `gh 2.96.0`, `git 2.54.0`, `python3 3.13.11`, `ruby 2.6.10p210` | `jq` | `yarn`, `corepack`, `deno`, `pipx`, `poetry`, `conda`, `composer`, `mvn`, `gradle` |
 
@@ -75,9 +75,9 @@ The 25 rows below were installed and enabled in both plugin lists. Twelve also h
 
 ## Local skill discovery
 
-Both clients returned 71 enabled entries each at user scope and the Harness root. [Claude-Mem selection](config/claude-mem-skills.md) is a proposal. All 34 remain enabled. The source group separates the two visualization packages.
+Both clients returned 41 enabled names each at user scope and the Harness root, down from 71. These include 17 Personal Engineering, seven explicit-only NMT, four Claude-Mem and 13 platform entries. [Qualified exclusions](config/claude-mem-skills.md) control discovery only.
 
-**claude-mem@claude-mem-local** — `claude-mem:2026`, `claude-mem:agent-cost-report`, `claude-mem:babysit`, `claude-mem:backup-setup`, `claude-mem:build`, `claude-mem:build-and-release`, `claude-mem:ccs-align`, `claude-mem:childhood`, `claude-mem:cloud-sync`, `claude-mem:codex-setup`, `claude-mem:design-is`, `claude-mem:do`, `claude-mem:gbrain`, `claude-mem:handoff`, `claude-mem:how-it-works`, `claude-mem:knowledge-agent`, `claude-mem:learn-codebase`, `claude-mem:make-plan`, `claude-mem:mem-search`, `claude-mem:mode-creator`, `claude-mem:oh-my-issues`, `claude-mem:owner-goals`, `claude-mem:pathfinder`, `claude-mem:release`, `claude-mem:request-progress`, `claude-mem:screenpipe`, `claude-mem:set-mode`, `claude-mem:smart-explore`, `claude-mem:standup`, `claude-mem:timeline-report`, `claude-mem:version-bump`, `claude-mem:weekly-digests`, `claude-mem:what-the`, `claude-mem:wowerpoint`.
+**claude-mem@claude-mem-local** — `claude-mem:backup-setup`, `claude-mem:codex-setup`, `claude-mem:how-it-works`, `claude-mem:mem-search`.
 
 **documents@openai-primary-runtime** — `documents:documents`.
 
@@ -97,11 +97,13 @@ Both clients returned 71 enabled entries each at user scope and the Harness root
 
 **User skills, explicit only** — `nmt-analyze-interviews`, `nmt-chat`, `nmt-craft-go-to-market`, `nmt-craft-value-proposition`, `nmt-diagnose`, `nmt-market-research`, `nmt-product-requirements`. The [NMT 0.6.18 pack](config/nmt.md) is limited to authorized noncommercial scenarios. No updater entry or embedded version request is active.
 
-**User-disabled names** — `app-6a438975e2488191923ab04c4fea893d:recall-topic`, `app-6a438975e2488191923ab04c4fea893d:recent-memories`, `app-6a438975e2488191923ab04c4fea893d:remember-this`, `app-6a438975e2488191923ab04c4fea893d:vault-reference`, `google-drive:google-docs`, `google-drive:google-drive`, `google-drive:google-drive-comments`, `google-drive:google-sheets`, `google-drive:google-slides`. A hosted selector can still describe a name absent in these local lists.
+**Pre-existing user exclusions** — `app-6a438975e2488191923ab04c4fea893d:recall-topic`, `app-6a438975e2488191923ab04c4fea893d:recent-memories`, `app-6a438975e2488191923ab04c4fea893d:remember-this`, `app-6a438975e2488191923ab04c4fea893d:vault-reference`, `google-drive:google-docs`, `google-drive:google-drive`, `google-drive:google-drive-comments`, `google-drive:google-sheets`, `google-drive:google-slides`. These names were outside the local discovery list.
+
+**Disabled Claude-Mem names** — `claude-mem:2026`, `claude-mem:agent-cost-report`, `claude-mem:babysit`, `claude-mem:build`, `claude-mem:build-and-release`, `claude-mem:ccs-align`, `claude-mem:childhood`, `claude-mem:cloud-sync`, `claude-mem:design-is`, `claude-mem:do`, `claude-mem:gbrain`, `claude-mem:handoff`, `claude-mem:knowledge-agent`, `claude-mem:learn-codebase`, `claude-mem:make-plan`, `claude-mem:mode-creator`, `claude-mem:oh-my-issues`, `claude-mem:owner-goals`, `claude-mem:pathfinder`, `claude-mem:release`, `claude-mem:request-progress`, `claude-mem:screenpipe`, `claude-mem:set-mode`, `claude-mem:smart-explore`, `claude-mem:standup`, `claude-mem:timeline-report`, `claude-mem:version-bump`, `claude-mem:weekly-digests`, `claude-mem:what-the`, `claude-mem:wowerpoint`.
 
 ## Active hooks
 
-These seven trusted user commands come from the native hook inventory. A plugin’s sample hook manifest alone cannot establish activation.
+These seven commands remain enabled and trusted on both clients. [Observed capture and search](evals/security.md#memory-and-discovery) show 106,079 of 106,079 eligible documents indexed at 07:58:11 UTC, 118,850 vector chunks, no failed or orphan vectors, queue depth one with processing active and no parked sessions. Registration does not prove every event fired.
 
 | Event | Handler | Matcher |
 | --- | --- | --- |
@@ -588,7 +590,7 @@ All 254 registry entries, including disabled, deprecated and removed names. Both
 
 ## Separate hosted session
 
-The session catalog below is independently advertised. It includes platform connectors, aliases and roles absent from local user configuration. Do not add these counts to the local totals. Personal Engineering was readable on disk and discoverable in both local clients, but absent from this session’s advertised skill list. GitNexus and Chrome DevTools appear on this surface only. No local reinstallation was inferred.
+The existing hosted session still advertises 66 skills including the original 34 Claude-Mem entries. This catalog is independent of fresh local discovery. Its snapshot predates the selector change. It includes platform connectors, aliases and roles absent from local user configuration. Do not add these counts to the local totals. Personal Engineering was readable on disk and discoverable in both local clients, but absent from this session’s advertised skill list. GitNexus and Chrome DevTools appear on this surface only. No local reinstallation was inferred.
 
 ### Skills
 

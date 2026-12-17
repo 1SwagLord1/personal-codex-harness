@@ -1,6 +1,6 @@
 # Claude-Mem skill selection
 
-**Proposal only.** Both local clients still list all 34 skills from Claude-Mem 17.12.0. The evidence is the installed skill text and native discovery. No operational workflow below was invoked to test removal. [Complete qualified names](../INVENTORY.md#local-skill-discovery) use the `claude-mem:` prefix.
+Both local clients expose four of 34 skills from Claude-Mem 17.12.0. The [managed selectors](claude-mem-skills.toml) affect discovery. All vendor files remain intact. See the [complete qualified names](../INVENTORY.md#local-skill-discovery) and [post-change checks](../evals/security.md#activation-checks).
 
 ## Keep four entries
 
@@ -13,7 +13,7 @@
 
 Only `mem-search` is part of the ordinary retrieval path. The other three support maintenance. Capture, injection and indexing use the worker, hooks, MCP and underlying stores independently of the size of the skill menu.
 
-## Propose hiding these 30 entries
+## Hidden entries
 
 | Skills | Reason |
 | --- | --- |
@@ -43,4 +43,11 @@ enabled = false
 
 CLI 0.178.0 and bundled app-server 0.178.0-alpha.5 both reported `fixture:visible` enabled and `fixture:quiet` disabled. Refreshing the local plugin with `codex plugin add` from manifest 1.0.1 to 1.0.2 preserved that outcome. A local directory marketplace has no Git upgrade operation. This tests selector persistence across a cache refresh. The Claude-Mem updater itself was untouched.
 
-If approved later, back up user configuration, inspect existing selectors, change only the reviewed names and restart. Compare enabled names after updates and check worker health, hook registration, MCP and one authorized retrieval. Revert only those entries if discovery or retrieval regresses. Keep vendor files and the normal update path intact.
+Back up the active config privately and inspect both name and path selectors for collisions.
+Merge the 30 objects into the existing `skills.config` list, skipping identical entries.
+Appending table headers to a config with an inline array can produce invalid TOML.
+Parse before replacement and confirm the only change is the intended list delta.
+The installed edit preserved all nine unrelated selectors. Restart the affected client
+and check new sessions. Recheck discovery after vendor updates, including newly added names.
+For rollback, remove only the added entries or restore the backup if there were no intervening edits.
+Recheck the worker, hooks, MCP and a scoped retrieval.

@@ -229,6 +229,28 @@ def report(current, latest):
                       " pending " + latest if order[0] < order[1] else " ahead")
 
 
+# Accepted standalone Darwin arm64 executables. Check installed bytes without running them.
+SECURITY_CLI = {
+    "gitleaks": ("gitleaks/gitleaks", "8.30.1",
+                 "ba52fb1bfabbcde42f032afad3d6e0b19dff8ed105229a16e7caa338bbc0e84f"),
+    "osv-scanner": ("google/osv-scanner", "2.8.0",
+                    "43dae2cfd45e3ccddeef50218a098a89b35e6f72aad500b94095cea58fad3ee8"),
+}
+
+
+def security_cli(home, name):
+    repo, current, expected = SECURITY_CLI[name]
+    link = home / ".local/bin" / name
+    target = home / ".local/opt" / name / current / "bin" / name
+    if not link.is_symlink() and not link.exists():
+        return "inactive"
+    if (not link.is_symlink() or link.readlink() != target or target.is_symlink()
+            or not target.is_file() or not os.access(target, os.X_OK)
+            or hashlib.sha256(target.read_bytes()).hexdigest() != expected):
+        return "unknown installation, check required"
+    return report(current, stable(repo)[0])
+
+
 def metadata(url):
     with urllib.request.urlopen(url, timeout=30) as r:
         return json.load(r)
@@ -374,6 +396,8 @@ if __name__ == "__main__":
                                 stable("openai/codex", "rust-v")[0]),
         "claude-mem": memory_version,
         "nmt": lambda: nmt(HOME),
+        "gitleaks": lambda: security_cli(HOME, "gitleaks"),
+        "osv-scanner": lambda: security_cli(HOME, "osv-scanner"),
         "bun": lambda: report(run(HOME / ".bun/bin/bun", "--version"), stable("oven-sh/bun", "bun-v")[0]),
         "node": lambda: report(run("/opt/homebrew/bin/node", "--version").removeprefix("v"),
                                metadata("https://formulae.brew.sh/api/formula/node.json")["versions"]["stable"]),

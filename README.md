@@ -15,8 +15,9 @@ the [restore drill](evals/recovery.md) for measured coverage and remaining work.
 See the [installed inventory](INVENTORY.md) ([JSON](INVENTORY.json)),
 [capability gaps](CAPABILITY_GAPS.md) and [public NMT integration](config/nmt.md).
 The separately licensed product pack stays outside the plugin.
-The [security proposal](config/security.md), [synthetic checks](evals/security.md)
-and [Claude-Mem skill choices](config/claude-mem-skills.md) are for review.
+Harness v1.1 qualification covers [local security tools and restricted execution](config/security.md),
+[observed results](evals/security.md#activation-checks) and [Claude-Mem discovery](config/claude-mem-skills.md).
+Codex Security remains disconnected. Personal Engineering stays at 0.7.0.
 
 ## Choose a skill
 

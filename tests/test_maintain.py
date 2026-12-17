@@ -44,6 +44,34 @@ class Maintenance(unittest.TestCase):
         self.mock("run", side_effect=self.run_tool)
         self.mock("api", side_effect=self.api)
 
+    def test_security_cli_detects_only_verified_installations(self):
+        with patch.object(m, "stable") as latest:
+            for name, (repo, current, _) in m.SECURITY_CLI.items():
+                with self.subTest(name=name):
+                    latest.reset_mock()
+                    link = self.link.parent / name
+                    exe = self.home / ".local/opt" / name / current / "bin" / name
+                    self.assertEqual(m.security_cli(self.home, name), "inactive")
+                    link.symlink_to(exe)
+                    self.assertIn("unknown", m.security_cli(self.home, name))
+                    exe.parent.mkdir(parents=True)
+                    exe.write_bytes(b"fixture")
+                    exe.chmod(0o700)
+                    self.assertIn("unknown", m.security_cli(self.home, name))
+                    latest.assert_not_called()
+                    fixture = repo, current, hashlib.sha256(b"fixture").hexdigest()
+                    with patch.dict(m.SECURITY_CLI, {name: fixture}):
+                        latest.return_value = current, {}
+                        self.assertEqual(m.security_cli(self.home, name), current + " current")
+                        latest.assert_called_once_with(repo)
+                        latest.return_value = "99.0.0", {}
+                        self.assertEqual(m.security_cli(self.home, name), current + " pending 99.0.0")
+                        self.assertEqual(link.readlink(), exe)
+                        self.assertEqual(exe.read_bytes(), b"fixture")
+                        exe.chmod(0o600)
+                        self.assertIn("unknown", m.security_cli(self.home, name))
+            self.assertFalse(self.commands)
+
     def mock(self, name, **kwargs):
         p = patch.object(m, name, **kwargs)
         self.addCleanup(p.stop)
