@@ -1,10 +1,10 @@
 # Personal Codex Harness v1.0 inventory
 
-17 December 2026 · [Accepted baseline](https://github.com/1SwagLord1/personal-codex-harness/commit/14c9bf51a87bdde4879dc4b330b196254262bec4) · [Machine-readable inventory](INVENTORY.json) · [Capability gaps](CAPABILITY_GAPS.md)
+17 December 2026 · [Accepted baseline](https://github.com/1SwagLord1/personal-codex-harness/commit/8d0f8abc6c3d4a8ac3675d85dc857c04da981ffa) · [Machine-readable inventory](INVENTORY.json) · [Capability gaps](CAPABILITY_GAPS.md)
 
-This is a pre-activation snapshot. It excludes the ORDER-018 candidates. The CLI and bundled app-server returned identical plugin, skill, hook and MCP name lists at user scope. The separate hosted session had a different catalog. Listed tools indicate discovery only. No account access or successful invocation is inferred from a name.
+This snapshot includes the accepted Personal Engineering 0.7.0 and seven explicit public NMT entries. Security candidates remain outside the working configuration. The CLI and bundled app-server returned identical plugin, skill, hook and MCP name lists at user scope. The separate hosted session had a different catalog. Listed tools indicate discovery only. No account access or successful invocation is inferred from a name.
 
-Reproduce the local view with `config/read`, `skills/list`, `hooks/list`, `plugin/list`, `mcpServerStatus/list`, `experimentalFeature/list` on each client, then compare the CLI feature listing and installed manifests. No private paths, workspace names, command arguments from users, credential values, memory records, session identifiers or project trust entries are included. Project-specific overlays and inactive caches are outside this user-level snapshot.
+Reproduce the local view with `config/read`, `skills/list`, `hooks/list`, `plugin/list`, `mcpServerStatus/list`, `experimentalFeature/list` on each client, then compare the CLI feature listing and installed manifests. No private paths, workspace names, command arguments from users, credential values, memory records, session identifiers or project trust entries are included. Only the authorized Harness root was compared with the user scope. Other project overlays and inactive caches remain outside this snapshot.
 
 ## Runtime and local ownership
 
@@ -14,7 +14,32 @@ User roles — `pe-architect`, `pe-diagnostician`, `pe-explorer`, `pe-implemente
 
 Programmatic tools — `git 2.54.0`, `gh 2.96.0`, `rg 16.0.0`, `codegraph 1.6.7`. CodeGraph uses the CLI. Its telemetry and independent update check are disabled.
 
-The single daily Harness job `local.personal-harness.maintenance` runs at 00:38 local. Its installed script matches the baseline. It detects changes for `codex`, `claude-mem`, `node`, `bun`, `npm` and can apply eligible CodeGraph patches. Desktop and the hosted documentation service follow vendor controls. Personal Engineering follows accepted main. See [maintenance](config/maintenance.md).
+The single daily Harness job `local.personal-harness.maintenance` runs at 00:38 local. Its installed script matches the baseline. It detects changes for `codex`, `claude-mem`, `node`, `bun`, `npm` and `nmt`. Only eligible CodeGraph patches can be applied automatically. A direct check of the installed NMT detector reported 0.6.18 current. The next scheduled run of this revision was not observed. Desktop and the hosted documentation service follow vendor controls. Personal Engineering follows accepted main. See [maintenance](config/maintenance.md).
+
+## Scope and access
+
+Both app-servers returned `danger-full-access`, `approval_policy = "never"` and `approvals_reviewer = "user"`. These settings provide no general filesystem containment or approval prompt. The reviewer field alone adds no gate. A human grant, app permissions, account policies, destination scope and actual credential validity remain separate. Existing settings were left intact.
+
+At the Harness root, `config/read` reported the same user and system layers and selected runtime values as the user probe. `AGENTS.md` and the marketplace declaration apply. No root `AGENTS.override.md`, `.codex/config.toml`, `.codex/hooks.json`, `.codex/agents` or `.agents/skills` was present. Nested instructions apply only in their subtrees. No other working project was inspected.
+
+| Evidence | Access actually established |
+| --- | --- |
+| Codex and GitHub | Existing ChatGPT sign-in completed a fresh task. GitHub CLI performed the authorized integration. A separate connector read matched the accepted inventory blob. Neither result grants access elsewhere. |
+| Claude-Mem and OpenAI Docs | Scoped historical retrieval succeeded. Public Docs MCP search and document fetch returned content. No memory writes were tested. |
+| Hosted permissions | Directory search and named permission checks succeeded. GitHub, Sites, LinkedIn and ChatGPT Space follow the low-risk default. Drive lists read and write grants and allows all actions at the app layer. No Drive file or other third-party resource was opened to test them. |
+| Conflicting surfaces | Local entries exist for Context7 and Engram. Hosted permission lookup returned “not installed” by name and ID. Treat effective access as unconfirmed. Disabled skill names do not disable MCP tools. |
+
+## Local command probes
+
+Versions come from client output. Other hits establish PATH resolution only. A miss does not exclude project-local packages. No containers, clusters or real project tests were started. The local Docker server returned 29.10.1. Kubernetes and Helm checks covered clients only. `xcodebuild` and `xctrace` resolved to launchers but require full Xcode with the active toolchain.
+
+| Area | Reported versions | Other PATH hits | Absent from PATH |
+| --- | --- | --- | --- |
+| containers | `docker 29.10.1`, `kubectl 1.36.1`, `helm 4.2.3` | — | `podman`, `colima`, `orbctl`, `nerdctl`, `k3d`, `minikube` |
+| tests | `pytest 9.0.2`, `npm 12.2.3`, `cargo 1.93.0`, `forge 1.5.1`, `anvil 1.5.1`, `cast 1.5.1`, `solc 0.8.37`, `swift 6.4.2` | `uvx`, `npx`, `xcodebuild` | `tox`, `jest`, `vitest`, `playwright`, `dotnet`, `go` |
+| defense | `slither 0.11.5`, `shellcheck 0.11.0`, `openssl 3.3.6` | `codesign`, `spctl`, `sandbox-exec` | `gitleaks`, `osv-scanner`, `semgrep`, `trivy`, `snyk`, `grype`, `syft`, `cosign`, `pip-audit`, `govulncheck`, `cargo-audit`, `actionlint`, `bandit`, `detect-secrets`, `trufflehog` |
+| profiling | — | `sample`, `xctrace`, `xcrun`, `time`, `leaks`, `vmmap` | `instruments`, `hyperfine`, `perf`, `py-spy`, `memray` |
+| packages | `brew 6.0.15`, `npm 12.2.3`, `pnpm 10.26.0`, `bun 1.4.5`, `node 26.15.0`, `pip3 25.3`, `uv 0.9.15`, `gem 3.0.3`, `bundle 1.17.2`, `rustup 1.29.3`, `gh 2.96.0`, `git 2.54.0`, `python3 3.13.11`, `ruby 2.6.10p210` | `jq` | `yarn`, `corepack`, `deno`, `pipx`, `poetry`, `conda`, `composer`, `mvn`, `gradle` |
 
 ## Marketplaces and plugins
 
@@ -33,7 +58,7 @@ The 25 rows below were installed and enabled in both plugin lists. Twelve also h
 | openai-bundled | unified-computer-use | unified-computer-use | 26.1212.42035 | yes |
 | openai-bundled | computer-use | computer-use | 1.0.1002552 | yes |
 | openai-bundled | visualize | visualize | 1.0.132 | yes |
-| personal-harness | personal-engineering | personal-engineering | 0.6.0 | yes |
+| personal-harness | personal-engineering | personal-engineering | 0.7.0 | yes |
 | openai-curated-remote | google-drive | google-drive | 0.1.32 | platform |
 | openai-curated-remote | github | github | 0.1.13-77c10e110b37 | platform |
 | openai-curated-remote | app-69949aa62bf48191be5e57a01202beca | LinkedIn | 1.0.0 | platform |
@@ -50,7 +75,7 @@ The 25 rows below were installed and enabled in both plugin lists. Twelve also h
 
 ## Local skill discovery
 
-Both clients returned 61 enabled entries. The source group separates the two visualization packages.
+Both clients returned 71 enabled entries each at user scope and the Harness root. [Claude-Mem selection](config/claude-mem-skills.md) is a proposal. All 34 remain enabled. The source group separates the two visualization packages.
 
 **claude-mem@claude-mem-local** — `claude-mem:2026`, `claude-mem:agent-cost-report`, `claude-mem:babysit`, `claude-mem:backup-setup`, `claude-mem:build`, `claude-mem:build-and-release`, `claude-mem:ccs-align`, `claude-mem:childhood`, `claude-mem:cloud-sync`, `claude-mem:codex-setup`, `claude-mem:design-is`, `claude-mem:do`, `claude-mem:gbrain`, `claude-mem:handoff`, `claude-mem:how-it-works`, `claude-mem:knowledge-agent`, `claude-mem:learn-codebase`, `claude-mem:make-plan`, `claude-mem:mem-search`, `claude-mem:mode-creator`, `claude-mem:oh-my-issues`, `claude-mem:owner-goals`, `claude-mem:pathfinder`, `claude-mem:release`, `claude-mem:request-progress`, `claude-mem:screenpipe`, `claude-mem:set-mode`, `claude-mem:smart-explore`, `claude-mem:standup`, `claude-mem:timeline-report`, `claude-mem:version-bump`, `claude-mem:weekly-digests`, `claude-mem:what-the`, `claude-mem:wowerpoint`.
 
@@ -58,7 +83,7 @@ Both clients returned 61 enabled entries. The source group separates the two vis
 
 **pdf@openai-primary-runtime** — `pdf:pdf`.
 
-**personal-engineering@personal-harness** — `personal-engineering:architect`, `personal-engineering:autonomous-run`, `personal-engineering:correct`, `personal-engineering:deliver`, `personal-engineering:diagnose`, `personal-engineering:eval`, `personal-engineering:harness-version`, `personal-engineering:implement`, `personal-engineering:investigate`, `personal-engineering:optimize`, `personal-engineering:refactor`, `personal-engineering:review`, `personal-engineering:specify`, `personal-engineering:verify`.
+**personal-engineering@personal-harness** — `personal-engineering:architect`, `personal-engineering:autonomous-run`, `personal-engineering:correct`, `personal-engineering:deliver`, `personal-engineering:diagnose`, `personal-engineering:edit`, `personal-engineering:eval`, `personal-engineering:harness-version`, `personal-engineering:implement`, `personal-engineering:investigate`, `personal-engineering:optimize`, `personal-engineering:refactor`, `personal-engineering:review`, `personal-engineering:specify`, `personal-engineering:technical-writing`, `personal-engineering:verify`, `personal-engineering:write`.
 
 **presentations@openai-primary-runtime** — `presentations:Presentations`.
 
@@ -69,6 +94,8 @@ Both clients returned 61 enabled entries. The source group separates the two vis
 **template-creator@openai-primary-runtime** — `template-creator:template-creator`.
 
 **visualize@openai-bundled** — `visualize:visualize`.
+
+**User skills, explicit only** — `nmt-analyze-interviews`, `nmt-chat`, `nmt-craft-go-to-market`, `nmt-craft-value-proposition`, `nmt-diagnose`, `nmt-market-research`, `nmt-product-requirements`. The [NMT 0.6.18 pack](config/nmt.md) is limited to authorized noncommercial scenarios. No updater entry or embedded version request is active.
 
 **User-disabled names** — `app-6a438975e2488191923ab04c4fea893d:recall-topic`, `app-6a438975e2488191923ab04c4fea893d:recent-memories`, `app-6a438975e2488191923ab04c4fea893d:remember-this`, `app-6a438975e2488191923ab04c4fea893d:vault-reference`, `google-drive:google-docs`, `google-drive:google-drive`, `google-drive:google-drive-comments`, `google-drive:google-sheets`, `google-drive:google-slides`. A hosted selector can still describe a name absent in these local lists.
 
@@ -89,6 +116,18 @@ These seven trusted user commands come from the native hook inventory. A plugin�
 ## MCP servers and advertised tools
 
 User configuration enables node_repl and openaiDeveloperDocs and disables the computer-use server entry. Platform bridges have their own registration. Both status lists returned seven names and 298 tool entries, including zero-tool statuses. Tool discovery does not confirm that an integration is signed in, active as a memory store, or permitted for a particular operation.
+
+### Operation boundaries
+
+`mcpServerStatus/list` returned `bearerToken` for `codex_apps` and `unsupported` for the other six. The latter is a protocol status, with no conclusion about access. See `mcp_hints` in [JSON](INVENTORY.json) for the exact operation names in each read-only class, unknowns, destructive and open-world flags. Hints describe the server contract. Inspect arguments and downstream actions before use.
+
+| Surface | Read examples | Possible effects or limits |
+| --- | --- | --- |
+| `codex_apps` | 149 tools marked read-only, including GitHub fetch, Drive get, Sites status, Space read and plugin search | 118 marked non-read-only, including 55 destructive hints. File, comment, permission, scheduling, PR, deployment, settings and memory changes. Document commands depend on their payload. |
+| `mcp-search` | 14 read hints including timeline, observation and work-state reads | Import is marked non-read-only. Seven missing hints include memory save, work-state writes and corpus operations. Check effects before use. |
+| `openaiDeveloperDocs` | Search and fetch only | Requests send terms or URLs to a hosted endpoint. Use public inputs. |
+| `node_repl` and `cua_repl` | Inspection depends on supplied code | JavaScript, process state and GUI actions can change files or external state even when the wrapper carries a read hint. |
+| `codex_app` and `computer-use` | No methods advertised | Other bridges can operate independently. |
 
 ### codex_app (0)
 
