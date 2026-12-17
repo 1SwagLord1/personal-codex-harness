@@ -1,0 +1,121 @@
+# Native discovery overrides for Claude-Mem 17.12.0. Preserve other user selectors.
+
+[[skills.config]]
+name = "claude-mem:2026"
+enabled = false
+
+[[skills.config]]
+name = "claude-mem:agent-cost-report"
+enabled = false
+
+[[skills.config]]
+name = "claude-mem:babysit"
+enabled = false
+
+[[skills.config]]
+name = "claude-mem:build"
+enabled = false
+
+[[skills.config]]
+name = "claude-mem:build-and-release"
+enabled = false
+
+[[skills.config]]
+name = "claude-mem:ccs-align"
+enabled = false
+
+[[skills.config]]
+name = "claude-mem:childhood"
+enabled = false
+
+[[skills.config]]
+name = "claude-mem:cloud-sync"
+enabled = false
+
+[[skills.config]]
+name = "claude-mem:design-is"
+enabled = false
+
+[[skills.config]]
+name = "claude-mem:do"
+enabled = false
+
+[[skills.config]]
+name = "claude-mem:gbrain"
+enabled = false
+
+[[skills.config]]
+name = "claude-mem:handoff"
+enabled = false
+
+[[skills.config]]
+name = "claude-mem:knowledge-agent"
+enabled = false
+
+[[skills.config]]
+name = "claude-mem:learn-codebase"
+enabled = false
+
+[[skills.config]]
+name = "claude-mem:make-plan"
+enabled = false
+
+[[skills.config]]
+name = "claude-mem:mode-creator"
+enabled = false
+
+[[skills.config]]
+name = "claude-mem:oh-my-issues"
+enabled = false
+
+[[skills.config]]
+name = "claude-mem:owner-goals"
+enabled = false
+
+[[skills.config]]
+name = "claude-mem:pathfinder"
+enabled = false
+
+[[skills.config]]
+name = "claude-mem:release"
+enabled = false
+
+[[skills.config]]
+name = "claude-mem:request-progress"
+enabled = false
+
+[[skills.config]]
+name = "claude-mem:screenpipe"
+enabled = false
+
+[[skills.config]]
+name = "claude-mem:set-mode"
+enabled = false
+
+[[skills.config]]
+name = "claude-mem:smart-explore"
+enabled = false
+
+[[skills.config]]
+name = "claude-mem:standup"
+enabled = false
+
+[[skills.config]]
+name = "claude-mem:timeline-report"
+enabled = false
+
+[[skills.config]]
+name = "claude-mem:version-bump"
+enabled = false
+
+[[skills.config]]
+name = "claude-mem:weekly-digests"
+enabled = false
+
+[[skills.config]]
+name = "claude-mem:what-the"
+enabled = false
+
+[[skills.config]]
+name = "claude-mem:wowerpoint"
+enabled = false

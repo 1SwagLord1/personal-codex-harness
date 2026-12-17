@@ -1,0 +1,3 @@
+# Use only the default rules compiled into the verified Gitleaks release.
+[extend]
+useDefault = true

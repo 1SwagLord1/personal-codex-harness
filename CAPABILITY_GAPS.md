@@ -2,7 +2,7 @@
 
 [Named baseline](INVENTORY.md) · [Data](INVENTORY.json) · [Product and writing trials](evals/product-writing.md)
 
-The reference is the accepted Product and Writing integration on Harness v1.0. The columns distinguish what is installed from proposals requiring review. The inventory covers user-level discovery in two local clients and the separate session surface. Only the authorized Harness root and selected account permissions were checked. See [access and scope](INVENTORY.md#scope-and-access) for limits.
+The reference is Harness v1.1 qualification after the accepted security selection. The columns distinguish what is installed from proposals requiring review. The inventory covers user-level discovery in two local clients and the separate session surface. Only the authorized Harness root and selected account permissions were checked. See [access and scope](INVENTORY.md#scope-and-access) for limits.
 
 | Area | Baseline evidence | Gap and smallest useful action |
 | --- | --- | --- |
@@ -12,7 +12,8 @@ The reference is the accepted Product and Writing integration on Harness v1.0. T
 | Distribution | Twelve explicit enables, 25 enabled plugin entries in each local client. The single daily job has component-specific boundaries. | Client and hosted catalogs differ. Use marketplace plus plugin identity and distinguish user choices from platform defaults. Keep the public product pack out of the private plugin distribution. |
 | Product Engineering | [Seven NMT entries](config/nmt.md) active for explicit noncommercial use. The single daily job detects upstream changes. | Keep activation separate from detection. The author addresses internal use of the unmodified pack on a company’s own product. Commercial use of local adaptations remains out of scope. |
 | Writing & Documentation | All three entries in Personal Engineering 0.7.0 are visible to both local clients. | Draft for a reader with `write`, document an agreed technical contract with `technical-writing` or preserve a supplied author's meaning with `edit`. No routing layer or new communication permission. |
-| Security Engineering | Existing policy, permission checks, provenance controls, review, verification and recovery exercises cover parts of the field. | Review [two CLI candidates and project choices](config/security.md). [Eight synthetic checks](evals/security.md) establish limited sensitivity. No global activation. |
+| Security Engineering | [Gitleaks 8.30.1 and OSV-Scanner 2.8.0](config/security.md) installed locally. Seven offline archives. [Controlled results](evals/security.md#activation-checks) include a missed Git read and a coverage control. | Check actual input coverage and database freshness. Codex Security reached OpenAI but the provider rejected the request. Threat modeling, live diff and fix checks remain unqualified. Keep the plugin disconnected. |
+| Restricted work | A disposable local profile denied sibling access, writes and loopback on a synthetic fixture. | The ordinary session retains broad filesystem access. Drive has an app-level override and broad read/write grants. Isolate inputs before review. No access settings changed. |
 
 ## Choosing who owns the decision
 
@@ -39,7 +40,7 @@ No new integration is proposed for activation. Versions below identify the [offi
 | Data Engineering | Python, local dependency tools and spreadsheet capabilities support bounded analysis. | Prefer project-owned SDKs and local datasets. Reconsider a remote Hub or data service only with defined data classes and an account boundary. |
 | Observability | Use supplied diagnostics, authorized CI logs and existing local tools. Full Xcode profiling was unavailable. | Sentry 0.1.2 uses a hosted MCP with authentication on install. Issue and trace access adds value for a connected project but can expose production data. No production query was made. |
 
-[Claude-Mem selection](config/claude-mem-skills.md) recommends retaining four entries and hiding 30 after review. All 34 remain enabled. The native name selector survived a synthetic local plugin refresh in both clients.
+[Claude-Mem selection](config/claude-mem-skills.md) now exposes four names locally. The 30 exclusions leave vendor files and MCP access intact. Recheck new names and memory quality after vendor updates. The running hosted session retained its earlier catalog.
 
 ## Security Engineering priorities
 

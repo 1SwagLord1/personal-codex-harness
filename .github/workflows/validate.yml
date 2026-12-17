@@ -66,5 +66,25 @@ jobs:
               }},
           }:
               raise SystemExit("Unexpected tool configuration or scope")
+
+          with open("config/gitleaks.toml", "rb") as file:
+              rules = tomllib.load(file)
+          if json.dumps(rules) != json.dumps({"extend": {"useDefault": True}}):
+              raise SystemExit("Expected only the verified built-in rules")
+
+          with open("INVENTORY.json") as file:
+              inventory = json.load(file)
+          retained = {"claude-mem:" + name for name in
+                      ("mem-search", "how-it-works", "backup-setup", "codex-setup")}
+          hidden = [name for name in inventory["user_disabled_skills"] if name.startswith("claude-mem:")]
+          active = inventory["skills"]["claude-mem@claude-mem-local"]
+          if (len(set(hidden)) != 30 or len(hidden) != 30 or retained.intersection(hidden)
+                  or sorted(retained) != sorted(active)):
+              raise SystemExit("Unexpected Claude-Mem inventory")
+          with open("config/claude-mem-skills.toml", "rb") as file:
+              selectors = tomllib.load(file)
+          expected = {"skills": {"config": [{"name": name, "enabled": False} for name in hidden]}}
+          if json.dumps(selectors, sort_keys=True) != json.dumps(expected, sort_keys=True):
+              raise SystemExit("Expected only qualified Claude-Mem discovery exclusions")
           PY
       - run: git diff --check "$(git hash-object -t tree /dev/null)" HEAD

@@ -9,6 +9,8 @@ records each update owner and the [tested versions](../evals/recovery.md).
 | Source and history | Git 2.54.0 and ripgrep 16.0.0 from the existing developer tools and Codex path. Use `git grep` if `rg` is absent. | Check untracked files separately with Git. Include config, registration and generated entry points where relevant. |
 | GitHub | [GitHub CLI](https://cli.github.com/) 2.96.0 with existing account access, plus Git for transport. | Check identity, destination and revision before writing. No additional GitHub MCP registration. |
 | Symbols and cross-module impact | [CodeGraph](https://github.com/colbymchenry/codegraph/releases/tag/v1.6.7) 1.6.7 CLI, installed below. | Local, opt-in per worktree. Confirm consequential edges and missing consumers in source. |
+| Secret hygiene | [Gitleaks 8.30.1](security.md#local-installation) standalone, trusted built-in rules and full redaction. | Separate file and Git history coverage. Withhold raw output, including metadata. |
+| Dependency inventory | [OSV-Scanner 2.8.0](security.md#local-installation) standalone, seven public ecosystem archives. | Private work uses `--offline`. Refresh archives separately. A version match leaves reachability open. |
 | OpenAI product and API references | [OpenAI Docs MCP](https://developers.openai.com/learn/docs-mcp/) via the native fragment below. Hosted service reported 1.0.0 and can change. | Public queries only. Use anchors to limit output. Check applicability to the installed version. Fall back to official pages if startup or search misses. |
 
 ## Install the verified CLI on Apple silicon
