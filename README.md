@@ -131,7 +131,7 @@ advanced the snapshot. Open a fresh session after verification and run the
 diagnostic.
 
 Run `bash scripts/verify-install.sh` alone for a read-only check. It uses
-Git, Bash, jq and tar to compare the marketplace commit, catalog, plugin
+Git, Bash, Python 3 and tar to compare the marketplace commit, catalog, plugin
 source, enabled version and installed files with GitHub `refs/heads/main`.
 It ignores development changes in this checkout.
 
