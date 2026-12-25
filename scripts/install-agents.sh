@@ -51,5 +51,23 @@ if [[ $# == 0 ]]; then
 fi
 if [[ ! -d "$target_dir" ]]; then mkdir "$target_dir"; fi
 [[ ! -L "$target_dir" ]] || fail "Unsafe target directory: $target_dir"
-mv "$@" "$target_dir/"
+mv "$@" "$target_dir/" || {
+  status=$?
+  # A failed batch move can still publish any subset of its operands.
+  published=
+  for source in "$@"; do
+    name=${source##*/}
+    target="$target_dir/$name"
+    if [[ ! -e "$source" && -f "$target" && ! -L "$target" ]]; then
+      published="${published:+$published }$name"
+    fi
+  done
+  {
+    echo "Role publication failed at $target_dir."
+    echo "Published roles: ${published:-none}"
+    echo "Backup: ${backup:-none}"
+    echo "Resolve the move error and rerun the installer with $main if still accepted main."
+  } >&2
+  exit "$status"
+}
 echo "Installed $main at $target_dir. Start a new Codex session."

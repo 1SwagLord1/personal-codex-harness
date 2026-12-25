@@ -57,7 +57,9 @@ class InstallAgents(unittest.TestCase):
         self.assertEqual(list(self.home.glob(".agents.*")), [])
         if error is not None:
             self.assertNotEqual(result.returncode, 0)
+            self.assertNotIn("installed", (result.stdout + result.stderr).lower())
             self.assertIn(error, result.stderr)
+            return result.stderr
         else:
             self.assertEqual(result.returncode, 0, result.stderr)
             for source in self.remote.glob("*.toml"):
@@ -92,6 +94,67 @@ class InstallAgents(unittest.TestCase):
         self.assertEqual(unrelated.read_bytes(), b"untouched")
         backup, = (self.home / "backups").glob("agents.*")
         self.assertEqual({p.name: p.read_bytes() for p in backup.iterdir()}, replaced)
+
+    def check_partial_install(self, replaced):
+        def contents(directory):
+            return {p.name: p.read_bytes() for p in directory.iterdir()}
+
+        approved = {p.name: p.read_bytes() for p in self.remote.glob("*.toml")}
+        self.assertEqual(len(approved), 6)
+        before = {}
+        if replaced:
+            self.install(MAIN)
+            for name, old in replaced.items():
+                (self.target / name).write_bytes(old)
+            (self.target / "other.toml").write_bytes(b"untouched")
+            before = contents(self.target)
+
+        # Publish the last operand to exercise a non-prefix subset.
+        move = self.root / "bin" / "mv"
+        real = move.resolve()
+        move.unlink()
+        move.write_text("""#!/bin/bash
+set -eu
+"$REAL_MV" "${@: -2:1}" "${!#}"
+echo "injected move failure" >&2
+exit 23
+""")
+        move.chmod(0o700)
+        self.env["REAL_MV"] = str(real)
+        self.env["LC_ALL"] = "C"
+        error = self.install(MAIN, error="injected move failure")
+        published = max(replaced or approved)
+        before[published] = approved[published]
+        self.assertEqual(contents(self.target), before)
+        self.assertIn(f"Published roles: {published}\n", error)
+        backups = self.home / "backups"
+        if replaced:
+            backup, = backups.glob("agents.*")
+            self.assertEqual(contents(backup), replaced)
+            self.assertIn(f"Backup: {backup}\n", error)
+        else:
+            self.assertFalse(backups.exists())
+            self.assertIn("Backup: none\n", error)
+
+        unchanged = {p: p.stat().st_ino for p in self.target.iterdir()
+                     if p.name not in replaced or p.name == published}
+        move.unlink()
+        move.symlink_to(real)
+        self.install(MAIN)
+        self.assertEqual(unchanged, {p: p.stat().st_ino for p in unchanged})
+        self.assertEqual(contents(self.target), {**before, **approved})
+        if replaced:
+            self.assertEqual(contents(backup), replaced)
+            retry, = set(backups.glob("agents.*")) - {backup}
+            self.assertEqual(contents(retry), {k: v for k, v in replaced.items() if k != published})
+        else:
+            self.assertFalse(backups.exists())
+
+    def test_partial_replacement_and_retry(self):
+        self.check_partial_install({"pe-explorer.toml": b"old", "pe-reviewer.toml": b"custom"})
+
+    def test_partial_fresh_install_and_retry(self):
+        self.check_partial_install({})
 
     def test_late_download_failure_preserves_targets(self):
         self.target.mkdir()
