@@ -315,6 +315,43 @@ runpy.run_path(sys.argv[0], run_name='__main__')
                     self.assertEqual(result.stdout, "")
                     self.assertRegex(result.stderr, r"^Maintenance status unavailable[^\n]{1,140}\n$")
 
+    def test_daily_rotates_damaged_history_and_publishes_status(self):
+        state = self.home / "Library/Application Support/Personal Codex Harness/Updates"
+        state.mkdir(parents=True)
+        history = state / "history.jsonl"
+        retained = b"".join(str(i).encode() + b"\n" for i in range(26))
+        retained += b"\xff\rbroken\r\n\nlast\xe2\x80\xa8part"
+        for ending in (b"", b"\n"):
+            with self.subTest(ending=ending):
+                history.write_bytes(b"older\nold\n" + retained + ending)
+                with patch.object(m.time, "time", return_value=1704067200):
+                    self.assertEqual(m.daily(state, {"one": lambda: "current"}), 0)
+                latest = b'{"at": 1704067200, "results": {"one": "current"}}\n'
+                self.assertEqual(history.read_bytes(), retained + b"\n" + latest)
+                result = self.read_status()
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(result.stdout, "2024-01-01 00:00:00 UTC\none current\n")
+
+    def test_daily_records_failed_check_after_unterminated_record(self):
+        state = self.home / "Library/Application Support/Personal Codex Harness/Updates"
+        state.mkdir(parents=True)
+        history = state / "history.jsonl"
+        previous = b'{"at":1,"results":{"one":"old"}}'
+        history.write_bytes(previous)
+        self.assertEqual(m.daily(state, {"one": lambda: 1 / 0}), 1)
+        self.assertTrue(history.read_bytes().startswith(previous + b"\n"))
+        result = self.read_status()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout.splitlines()[1:], ["one error ZeroDivisionError"])
+
+    def test_daily_write_failure_preserves_history(self):
+        history = self.home / "history.jsonl"
+        history.write_bytes(b"old\n")
+        (self.home / "history.new").mkdir()
+        with self.assertRaises(IsADirectoryError):
+            m.daily(self.home, {"one": lambda: "current"})
+        self.assertEqual(history.read_bytes(), b"old\n")
+
     def test_second_job_skips_locked_state(self):
         with (self.home / "lock").open("a") as lock:
             m.fcntl.flock(lock, m.fcntl.LOCK_EX)
