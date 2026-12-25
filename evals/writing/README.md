@@ -10,13 +10,13 @@ A short message needs the entry alone. All three entries can consult [argument](
 
 Use `write` for new prose, `technical-writing` for contracts and substantive engineering reports, and `edit` for revisions that preserve the author's intent. The entries confer no authority to send. Product methodology stays within the [NMT scope](../../config/nmt.md). Fact-finding, behavior and design remain with `investigate`, `specify` and `architect`.
 
-### Separate policy question
+### Final review
 
-The global policy already calls for evidence, attribution, language, the result first and an end to the report once complete. It says little about natural phrasing when no writing skill is selected. Consider adding the following sentence to its final paragraph in a separate review only.
-
-> In engineering updates, explain what changed for the user in natural language and connect each material limit to its consequence. Cut repeated status labels and conclusions.
-
-Compare unprompted progress notes and final reports with and without that sentence before adoption. Keep figures, uncertainty, blockers and next actions intact. No policy edit or mandatory style pass is included here.
+The [focused comparison](focus.md) covers the amended contract guidance,
+a full Russian decision memo and unprompted engineering reports. Read
+the [new anonymous pairs](focus-pairs.md) before the results. The
+[policy proposal](policy-proposal.md) is a separate decision and has
+no effect on working instructions.
 
 ## How to repeat the comparison
 

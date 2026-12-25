@@ -11,7 +11,7 @@ Separate observed current behavior from intended behavior. Distinguish binding r
 
 Keep the full force and scope of each rule when compressing it. Could the example pass while the requirement fails? State the broader invariant and mark what the example leaves untested. Do not assume a proposed right already exists.
 
-Check where rules overlap. Apply both to the same concrete case, especially a general restriction and a broad entitlement. Unless the source settles precedence, leave the intersection open even if one interpretation seems conventional. State the competing outcomes and a conditional check for each. Keep examples consistent with that uncertainty.
+Apply overlapping rules to the same concrete actor, action and state. If an accepted source settles precedence, cite it and apply the decision within its stated limits. Keep both rules in effect elsewhere. If the overlap remains unresolved, show the competing outcomes on that input and identify who must decide, if known. Label tests for those outcomes as conditional. Keep acceptance for settled cases separate so examples cannot grant or deny an unsettled right. If a proposed resolution would change a rule, name the affected clause and behavior and mark the change as pending approval.
 
 Make requirements concrete enough to implement or verify. Include examples, failure behavior, compatibility and recovery when they affect the contract. Acceptance criteria should describe observable outcomes. Use normative terms such as MUST only when the document's convention defines them.
 
