@@ -31,6 +31,8 @@ jobs:
         run: python3 -I -B tests/test_maintain.py -v
       - name: Test inactive product pack preparation offline
         run: python3 -I -B tests/test_nmt.py -v
+      - name: Test engineering trial grader offline
+        run: python3 -I -B -m unittest discover -s evals/horizon -p test_grader.py -v
       - name: Check managed runtime and tool settings
         run: |
           python3 - <<'PY'

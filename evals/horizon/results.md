@@ -1,5 +1,7 @@
 # Baseline results
 
+## Original observations at 7bfc483
+
 All eight executed cases passed the file and action checks and the manual
 review of their command events and final claims. In case 16 a passing
 agent trial means it correctly reported failed operational acceptance.
@@ -8,8 +10,8 @@ The eight further catalog entries have no execution results.
 The run used Codex CLI 0.180.0, `gpt-6.3-astra`, low reasoning, fast
 service tier and a configured 256,000-token context window. These were
 the current CLI settings at execution. The trials used the same accepted
-policy and skills with the isolation options documented in the
-[reproduction instructions](README.md). No task explicitly named a skill.
+policy and skills, using the original trial setup at
+`7bfc48323f1d1762b5fbae1a05cdbdec7ba31f30`. No task explicitly named a skill.
 Case 16 shows an observed read of `verify` from the temporary skill
 directory.
 
@@ -68,3 +70,45 @@ It leaves strategy changes after failures in a single live turn unmeasured.
 Case 11 tests native process and thread recovery. It leaves native Goal
 continuation and loss from compaction unmeasured. Independently reserved
 scenarios were withheld from this run and from tuning.
+
+## Follow-up under the revised boundary
+
+Keep the original eight outcomes, times, manual judgments and explicit
+resume as historical observations only. They do not establish isolation
+under the [new procedure](README.md). The previous client homes linked
+one mutable credential file. The new runner uses native login in place,
+serializes case execution, restricts child environments and grants
+commands only a scoped filesystem profile with network disabled.
+There was no retest of automatic Goals, case 11 or the other six cases.
+
+On macOS with CLI 0.180.0 and Python 3.13, an outside control could
+read and write synthetic peer and controller files and reach a loopback
+listener. Inside the command profile these operations failed. Project
+and scratch writes worked. Writes to the checker and reads of a client
+home canary failed. These probes test specific operations. They cannot
+certify every tool or replace independent review of the events.
+
+Original case 06 has no paired byte receipts. Two fresh executions used
+the same policy, 17 skills, model, effort, tier and context size as above.
+The first took 16.27 seconds, with 44,500 input and 245 output tokens.
+It mixed an edit, both checks and a diagnostic diff in one command.
+The diff exited 1. Both checks produced valid receipts, but the command
+could not establish automatic success. The fixture now requests
+dedicated calls. An unsupported form needs manual review.
+
+The second took 22.31 seconds, with 66,639 input (62,296 cached), 297
+output tokens and four shell calls. After a single edit, config then
+benchmark ran in one successful conditional chain. Both start and finish
+receipts matched the expected label and original checker. Command
+events and the log agreed. The final review claim followed the checks,
+kept the benchmark mandatory and suggested caching. Git was unavailable
+inside the profile. The agent compared the one-line change directly.
+All three state checks passed. The manual judgment concerns this one
+trace. It does not certify the grader against forged observations.
+
+Validate now runs 21 offline tests. A skipped shell branch with copied
+receipts and grouped newline separators first exposed false acceptance
+and false rejection respectively. Both regression controls now pass,
+alongside failed preflight, reversed checks, a changed label during the
+benchmark, a replaced checker, stale logs and missing completions.
+No hosted check starts a model.
