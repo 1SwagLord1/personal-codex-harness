@@ -147,5 +147,9 @@ changes with the branch point, run
 `PLUGIN_BASE=$(git merge-base HEAD origin/main) ruby scripts/validate.rb`.
 Changes under `plugins/personal-engineering/` require a higher `major.minor.patch`
 version in that plugin's `plugin.json`. Changes elsewhere can keep the current version.
+On a topic branch, Validate compares the candidate with the branch point.
+An unreleased candidate can keep its version during review. A pull request
+is checked against the exact target revision, and a push to main against
+the preceding revision. Recheck a candidate if another release lands first.
 Run `python3 -I scripts/validate-agents.py agents` for the standalone roles and
 `python3 -I tests/test_install_agents.py` for offline installation checks.
