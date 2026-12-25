@@ -11,9 +11,14 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - run: ruby scripts/validate.rb
+      - name: Validate the release against its base
         env:
           PLUGIN_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/* && "$GITHUB_REF" != refs/heads/main ]]; then
+            PLUGIN_BASE=$(git merge-base HEAD origin/main)
+          fi
+          ruby scripts/validate.rb
       - run: bash -n scripts/verify-install.sh
       - name: Check global policy source and discovery guard
         run: |
