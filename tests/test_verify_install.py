@@ -33,6 +33,7 @@ class VerifyInstall(unittest.TestCase):
             path.mkdir()
         self.env = {
             "HOME": str(home), "TMPDIR": str(self.tmp),
+            "EXPECTED_SCRATCH": str(self.tmp),
             "PATH": str(commands) + os.pathsep + os.environ["PATH"],
             "REAL_GIT": shutil.which("git"),
             "GIT_CONFIG_NOSYSTEM": "1", "GIT_ALLOW_PROTOCOL": "",
@@ -63,9 +64,13 @@ class VerifyInstall(unittest.TestCase):
             "source": {"path": str(self.source)},
         }]})
         codex = commands / "codex"
-        codex.write_text("""#!/bin/sh
+        codex.write_text(r"""#!/bin/sh
 [ "$*" = "plugin list --marketplace personal-harness --json" ] || exit 2
-[ "$(dirname "$PWD")" = "$TMPDIR" ] || exit 3
+[ "$(dirname "$PWD")" = "$EXPECTED_SCRATCH" ] || exit 3
+if [ "${FAIL_CODEX:-}" = 1 ]; then
+    printf 'Controlled codex failure in %s\n' "$PWD" >&2
+    exit 42
+fi
 echo "$LIST_JSON"
 """)
         git = commands / "git"
@@ -117,6 +122,15 @@ fi
     def test_source_drift(self):
         (self.source / "payload.txt").write_bytes(b"local edit\n")
         self.verify(1, "payload.txt")
+
+    def test_relative_tmpdir_cleanup_after_plugin_list_failure(self):
+        neighbor = self.tmp / "verify-install.keep"
+        neighbor.mkdir()
+        (neighbor / "payload.txt").write_bytes(b"keep this directory\n")
+        self.env["TMPDIR"] = self.tmp.name
+        self.env["FAIL_CODEX"] = "1"
+
+        self.verify(42, f"Controlled codex failure in {self.tmp}/")
 
 
 if __name__ == "__main__":
