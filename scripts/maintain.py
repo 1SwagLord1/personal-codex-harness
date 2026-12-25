@@ -401,10 +401,12 @@ def daily(state, checks):
                 failed = True
                 results[name] = "error " + type(e).__name__
         log = state / "history.jsonl"
-        lines = log.read_text().splitlines()[-29:] if log.exists() else []
-        lines.append(json.dumps(dict(at=int(time.time()), results=results)))
+        # Match status's LF boundaries without decoding earlier, possibly damaged records.
+        data = log.read_bytes() if log.exists() else b""
+        lines = data.removesuffix(b"\n").rsplit(b"\n", 29)[-29:] if data else []
+        lines.append(json.dumps(dict(at=int(time.time()), results=results)).encode("utf-8"))
         temporary = state / "history.new"
-        temporary.write_text("\n".join(lines) + "\n")
+        temporary.write_bytes(b"\n".join(lines) + b"\n")
         temporary.replace(log)
         return int(failed)
 
