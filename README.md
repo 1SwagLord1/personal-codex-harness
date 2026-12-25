@@ -18,8 +18,9 @@ The separately licensed product pack stays outside the plugin.
 Harness v1.1 qualification covers [local security tools and restricted execution](config/security.md),
 [observed results](evals/security.md#activation-checks) and [Claude-Mem discovery](config/claude-mem-skills.md).
 Codex Security remains disconnected. The v1.1 inventory records Personal Engineering 0.7.0.
-The [0.8.0 writing candidate](evals/writing/README.md) keeps the same 17 skills.
-Its three writing entries can load shared material from inside the plugin.
+The [0.8.0 installation record](evals/operating-0.8.md) covers the same 17 skills
+and the three shared [writing references](evals/writing/README.md).
+The [second Stack comparison](evals/stack-second.md) used this release.
 
 ## Choose a skill
 
