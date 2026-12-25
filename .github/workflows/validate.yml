@@ -27,6 +27,8 @@ jobs:
           test -s instructions/global/AGENTS.override.md
       - name: Test global policy installation offline
         run: python3 -I tests/test_install_global.py -v
+      - name: Test installed plugin verification offline
+        run: python3 -I -B tests/test_verify_install.py -v
       - name: Validate standalone roles and test installation offline
         run: |
           python3 -I scripts/validate-agents.py agents
