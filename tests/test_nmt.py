@@ -63,6 +63,34 @@ class Preparation(unittest.TestCase):
                 self.assertTrue(path.is_file())
         self.assertEqual(nmt.prepare(self.src, self.root), release)
 
+    def assert_overlap_rejected(self, source, root):
+        paths = set(source.rglob("*"))
+        with self.assertRaisesRegex(ValueError, "inside source"):
+            nmt.prepare(source, root)
+        self.assertEqual(set(source.rglob("*")), paths)
+        self.assertEqual(nmt.files(source), self.before)
+
+    def test_output_inside_source(self):
+        alias = self.src.with_name("alias")
+        alias.symlink_to(self.src)
+        for root in (self.src, self.skills / "new/output", alias / "new/output"):
+            with self.subTest(root=root):
+                self.assert_overlap_rejected(self.src, root)
+        alternate = self.src.with_name("PUBLIC")
+        if alternate.exists():
+            self.assert_overlap_rejected(self.src, alternate / "new/output")
+
+    def test_release_inside_source(self):
+        source = self.src.rename(self.src.parent / "releases")
+        self.assert_overlap_rejected(source, source.parent)
+
+    def test_disjoint_outputs(self):
+        for root in (self.src.with_name("public library"), self.src.parent):
+            release = nmt.prepare(self.src, root)
+            self.assertEqual(release, root / "releases" / nmt.COMMIT)
+            self.assertEqual(nmt.prepare(self.src, root), release)
+            self.assertEqual(nmt.files(self.src), self.before)
+
     def test_drift_never_replaces_output(self):
         release = nmt.prepare(self.src, self.root)
         path = release / "source/LICENSE"

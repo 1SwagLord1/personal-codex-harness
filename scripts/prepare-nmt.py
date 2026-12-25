@@ -93,6 +93,12 @@ def prepare(source, root):
     if any(c in str(root) for c in "\r\n`"):
         raise ValueError("unsupported path")
     release = root / "releases" / COMMIT
+    if release.parent.is_symlink():
+        raise ValueError("unexpected releases link")
+    # The release ancestry includes root. Compare directory identities for case aliases.
+    for path in (release, *release.parents):
+        if path.exists() and path.samefile(source):
+            raise ValueError("cannot prepare output inside source directory")
     content = {"source/" + name: data for name, data in original.items()}
     for name, data in original.items():
         if not name.startswith("Skills/codex/"):
@@ -115,8 +121,6 @@ def prepare(source, root):
                    license="https://creativecommons.org/licenses/by-nc-sa/4.0/",
                    changes="Local scope, resource paths, explicit invocation, constrained source fallback, no updater or version requests.")
     content["receipt.json"] = (json.dumps(receipt, indent=2) + "\n").encode()
-    if release.parent.is_symlink():
-        raise ValueError("unexpected releases link")
     if release.exists() or release.is_symlink():
         if files(release) != content:
             raise ValueError("existing release differs")
