@@ -1,5 +1,7 @@
 # Proposed Autopilot Stack pilot
 
+This is the original design. See the [completed local comparison](stack-results.md) for the outcome and the follow-up cleanup finding.
+
 Use Personal Codex Harness itself. At inspection the working main was clean at
 `df5bd8ff3313d2a114d77af8531cb2a53c92d25c`. Refresh the base and verify the
 three conditions before starting. Use the same frozen revision in both
