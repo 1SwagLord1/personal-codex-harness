@@ -188,8 +188,10 @@ def graph(home):
         return report(old, new)
     dest = base / new
     receipt = base / (new + ".installed.json")
+    if dest.exists() or dest.is_symlink() or receipt.exists() or receipt.is_symlink():
+        return f"{old} reconcile {new}"
     revision = compatible_revision(old, source, new)
-    if not revision or dest.exists() or dest.is_symlink() or receipt.exists() or busy():
+    if not revision or busy():
         return f"{old} pending {new}"
     with tempfile.TemporaryDirectory(dir=base) as tmp:
         tmp = Path(tmp)

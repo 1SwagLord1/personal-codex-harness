@@ -255,10 +255,7 @@ class Maintenance(unittest.TestCase):
                              ["one pending 2.0.0", "two error ZeroDivisionError"])
         self.assertFalse(self.commands)
 
-    def test_status_cli_is_passive(self):
-        state = self.home / "Library/Application Support/Personal Codex Harness/Updates"
-        history = state / "history.jsonl"
-        valid = b'{"at":1704067200,"results":{"one":"current","two":"error TimeoutError"}}\n'
+    def read_status(self):
         # Stop accidental job or external calls before they can have effects.
         probe = """
 import runpy, sys
@@ -275,6 +272,14 @@ sys.setprofile(guard)
 runpy.run_path(sys.argv[0], run_name='__main__')
 """
 
+        return subprocess.run(
+            [sys.executable, "-I", "-B", "-c", probe, spec.origin, "--status"],
+            env={"HOME": str(self.home), "TZ": "UTC"}, capture_output=True, text=True)
+
+    def test_status_cli_is_passive(self):
+        state = self.home / "Library/Application Support/Personal Codex Harness/Updates"
+        history = state / "history.jsonl"
+        valid = b'{"at":1704067200,"results":{"one":"current","two":"error TimeoutError"}}\n'
         def snapshot():
             return {p.relative_to(state): p.read_bytes() if p.is_file() else None
                     for p in state.rglob("*")}
@@ -297,9 +302,7 @@ runpy.run_path(sys.argv[0], run_name='__main__')
                     (state / "lock").write_bytes(b"untouched")
                     history.write_bytes((valid.replace(b'current', b'old') if last else b'') + last)
                 before = snapshot()
-                result = subprocess.run(
-                    [sys.executable, "-I", "-B", "-c", probe, spec.origin, "--status"],
-                    env={"HOME": str(self.home), "TZ": "UTC"}, capture_output=True, text=True)
+                result = self.read_status()
                 self.assertEqual(snapshot(), before)
                 self.assertEqual(state.exists(), last is not None)
                 if last in complete:
@@ -325,6 +328,37 @@ runpy.run_path(sys.argv[0], run_name='__main__')
             m.graph(self.home)
         self.assertEqual(self.link.readlink(), self.old)
         self.assertFalse((self.old.parents[2] / "1.6.8.installed.json").exists())
+
+        candidate = self.old.parents[2] / "1.6.8"
+        digest = m.bundle_digest(candidate)
+        m.run.reset_mock()
+        state = self.home / "Library/Application Support/Personal Codex Harness/Updates"
+        state.parent.mkdir(parents=True)
+        self.assertEqual(m.daily(state, {"codegraph": lambda: m.graph(self.home)}), 0)
+        result = self.read_status()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("codegraph 1.6.7 reconcile 1.6.8", result.stdout.splitlines())
+        self.assertEqual(self.link.readlink(), self.old)
+        self.assertEqual(m.bundle_digest(candidate), digest)
+        m.run.assert_not_called()
+
+    def test_occupied_publication_slot(self):
+        for name, dangling in (("1.6.8", True), ("1.6.8.installed.json", True),
+                               ("1.6.8.installed.json", False)):
+            with self.subTest(name=name, dangling=dangling):
+                slot = self.old.parents[2] / name
+                if dangling:
+                    slot.symlink_to("missing")
+                else:
+                    slot.write_text("evidence")
+                self.assertEqual(m.graph(self.home), "1.6.7 reconcile 1.6.8")
+                self.assertEqual(self.link.readlink(), self.old)
+                if dangling:
+                    self.assertEqual(slot.readlink(), Path("missing"))
+                else:
+                    self.assertEqual(slot.read_text(), "evidence")
+                m.run.assert_not_called()
+                slot.unlink()
 
     def test_work_started_during_download(self):
         self.mock("busy", side_effect=[False, True])
