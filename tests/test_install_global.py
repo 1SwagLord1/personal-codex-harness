@@ -22,7 +22,13 @@ case "$*" in
     echo "$MAIN" ;;
   "api --hostname github.com -H Accept: application/vnd.github.raw+json $repo/contents/instructions/global/AGENTS.md?ref=$MAIN")
     case "$RESPONSE" in
-      policy) cat "$POLICY" ;;
+      policy)
+        cat "$POLICY"
+        case "${DURING_FETCH:-}" in
+          override) echo local > "$CODEX_HOME/AGENTS.override.md" ;;
+          directory) mkdir "$CODEX_HOME/AGENTS.md" ;;
+          link) ln -s "$HOME/external" "$CODEX_HOME/AGENTS.md" ;;
+        esac ;;
       placeholder) echo '<!-- Reserved for the future global Codex policy. -->' ;;
       interrupted) echo '# Engineering decisions and delivery'; echo interrupted >&2; exit 19 ;;
     esac ;;
@@ -44,7 +50,7 @@ class InstallGlobal(unittest.TestCase):
         # No inherited environment or PATH fallback to an authenticated gh.
         tools = self.root / "bin"
         tools.mkdir()
-        for name in ("cat", "cmp", "cp", "grep", "mkdir", "mktemp", "mv", "rm"):
+        for name in ("cat", "cmp", "cp", "grep", "ln", "mkdir", "mktemp", "mv", "rm"):
             (tools / name).symlink_to(shutil.which(name, path=os.defpath))
         gh = tools / "gh"
         gh.write_text(FAKE_GH)
@@ -63,7 +69,8 @@ class InstallGlobal(unittest.TestCase):
         if error is not None:
             self.assertNotEqual(result.returncode, 0)
             self.assertIn(error, result.stderr)
-            self.assertEqual(self.target.read_bytes(), OLD)
+            if self.env.get("DURING_FETCH") not in ("directory", "link"):
+                self.assertEqual(self.target.read_bytes(), OLD)
             self.assertEqual(self.backups(), [])
         else:
             self.assertEqual(result.returncode, 0, result.stderr)
@@ -99,6 +106,44 @@ class InstallGlobal(unittest.TestCase):
         self.target.symlink_to(original)
         self.install(MAIN, error="Unsafe target")
         self.assertTrue(self.target.is_symlink())
+
+    def test_linked_backups(self):
+        external = self.root / "external"
+        external.mkdir()
+        backups = self.home / "backups"
+        backups.symlink_to(external)
+        self.install(MAIN, error="Unsafe backups")
+        self.assertEqual(os.readlink(backups), str(external))
+        self.assertEqual(list(external.iterdir()), [])
+
+    def test_override_during_fetch(self):
+        self.env["DURING_FETCH"] = "override"
+        self.install(MAIN, error="override first")
+        self.assertEqual((self.home / "AGENTS.override.md").read_bytes(), b"local\n")
+        self.assertFalse((self.home / "backups").exists())
+
+    def test_directory_during_fetch(self):
+        neighbor = self.target.rename(self.home / "neighbor")
+        self.env["DURING_FETCH"] = "directory"
+        self.install(MAIN, error="Unsafe target")
+        self.assertEqual(list(self.target.iterdir()), [])
+        self.assertEqual(neighbor.read_bytes(), OLD)
+        self.assertFalse((self.home / "backups").exists())
+
+    def test_symlink_during_fetch(self):
+        external = self.target.rename(self.root / "external")
+        self.env["DURING_FETCH"] = "link"
+        self.install(MAIN, error="Unsafe target")
+        self.assertEqual(os.readlink(self.target), str(external))
+        self.assertEqual(external.read_bytes(), OLD)
+        self.assertFalse((self.home / "backups").exists())
+
+    def test_unused_linked_backups(self):
+        self.target.unlink()
+        (self.home / "backups").symlink_to(self.root / "missing")
+        self.install(MAIN)
+        self.assertIn("Already installed", self.install(MAIN))
+        self.assertFalse((self.root / "missing").exists())
 
     def test_first_install(self):
         self.target.unlink()
