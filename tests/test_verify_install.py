@@ -96,10 +96,74 @@ fi
         output = result.stdout + result.stderr
         self.assertEqual(result.returncode, status, output)
         self.assertIn(message, output)
+        if status:
+            self.assertNotIn("matches main", output)
         self.assertEqual(snapshot(self.root), before)
 
     def matching(self):
         self.verify(0, f"{PLUGIN}@personal-harness {VERSION} matches main {self.main}")
+
+    def test_exactly_one_target_before_checking_flags(self):
+        target = json.loads(self.env["LIST_JSON"])["installed"][0]
+        other = dict(target, pluginId="other@personal-harness", version="4.5.6",
+                     source={"path": str(self.repo / "plugins/other")})
+        for records in ([other], [target, target], [target, dict(target, enabled=False)],
+                        [dict(target, installed=False), target]):
+            with self.subTest(records=records):
+                self.env["LIST_JSON"] = json.dumps({"installed": records})
+                self.verify(1, PLUGIN)
+
+        self.env["LIST_JSON"] = json.dumps({"installed": [other, target]})
+        self.matching()
+
+    def test_strict_installation_fields(self):
+        target = json.loads(self.env["LIST_JSON"])["installed"][0]
+        for field in ("installed", "enabled"):
+            for value in ("false", "true", 1, False, None, [], {}):
+                with self.subTest(field=field, value=value):
+                    record = {**target, field: value}
+                    self.env["LIST_JSON"] = json.dumps({"installed": [record]})
+                    self.verify(1, PLUGIN)
+
+        for field in ("installed", "enabled", "version", "source", "marketplaceSource"):
+            with self.subTest(missing=field):
+                record = target.copy()
+                del record[field]
+                self.env["LIST_JSON"] = json.dumps({"installed": [record]})
+                self.verify(1, PLUGIN)
+
+        for fields in ({"version": VERSION + "\n"}, {"version": 1},
+                       {"source": {"path": str(self.source) + "\n"}},
+                       {"source": {"path": None}},
+                       {"marketplaceSource": {"sourceType": "git", "source": REPO + ".other"}},
+                       {"marketplaceSource": {"sourceType": "local", "source": REPO}}):
+            with self.subTest(fields=fields):
+                self.env["LIST_JSON"] = json.dumps({"installed": [{**target, **fields}]})
+                self.verify(1, PLUGIN)
+
+    def test_ambiguous_or_non_json_evidence(self):
+        valid = self.env["LIST_JSON"]
+        for field in ('"enabled": false', '"installed": false', '"pluginId": "other"',
+                      '"extra": NaN', '"extra": Infinity', '"extra": -Infinity'):
+            with self.subTest(field=field):
+                self.env["LIST_JSON"] = valid.replace('"pluginId":', field + ', "pluginId":')
+                self.verify(1, PLUGIN)
+
+        for evidence in ('{"installed": [], ' + valid[1:],
+                         valid.replace('"path":', '"path": null, "path":')):
+            with self.subTest(evidence=evidence):
+                self.env["LIST_JSON"] = evidence
+                self.verify(1, PLUGIN)
+
+    def test_malformed_plugin_list(self):
+        valid = self.env["LIST_JSON"]
+        target = json.loads(valid)["installed"][0]
+        for evidence in ("", "{", valid + "\n{}", json.dumps({"installed": {"a": target}}),
+                         json.dumps({"installed": [target, None]}),
+                         json.dumps({"installed": [target, {}]})):
+            with self.subTest(evidence=evidence):
+                self.env["LIST_JSON"] = evidence
+                self.verify(1, PLUGIN)
 
     def test_cache_drift_and_recovery(self):
         self.matching()
