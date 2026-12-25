@@ -13,7 +13,11 @@ In Russian, check calques, word order, collocations and noun-heavy constructions
 
 Replace an unnecessary English borrowing in Russian only if the alternative preserves precision. A reported improvement stays attributed. A sequence of events alone cannot support a causal claim. Keep a request, refusal or conditional offer intact.
 
-Do not add facts, sources, emotion, slang, mistakes or promises. Keep code, units and technical literals exact. Flag a substantive gap separately. Never optimize for AI detectors. Return drafts only for human correspondence.
+Do not add facts, sources, emotion, slang, mistakes or promises. Keep code, units and technical literals exact. Test overlapping requirements on one case. Preserve both readings when precedence is missing. Flag a substantive gap separately. Never optimize for AI detectors. Return drafts only for human correspondence.
+
+For substantial work, open only the relevant guidance relative to this installed SKILL.md. Use [argument](../../editorial/argument.md) for complex reasoning, product or engineering documents, [research](../../editorial/research.md) for academic work and source synthesis, and [language](../../editorial/language.md) for difficult Russian or English phrasing. Skip extra reads for a straightforward message or correction.
+
+Keep fact-finding with `investigate`, behavior with `specify`, design with `architect` and product methodology with NMT only in its authorized scope. Distinguish evidence, interpretation, hypothesis, plan and decision where the distinction affects meaning. Do not speak for the user or communicate with others.
 
 ## Completion
 

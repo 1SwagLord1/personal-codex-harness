@@ -9,6 +9,8 @@ Identify the reader, decision or task, document type, and authoritative inputs. 
 
 Separate observed current behavior from intended behavior. Distinguish binding requirements, preferences, assumptions, accepted decisions and open questions. Preserve scope, exclusions, dependencies, constraints and ownership. Do not turn a proposal into an approved decision through phrasing.
 
+Keep the full force and scope of each rule when compressing it. Could the example pass while the requirement fails? State the broader invariant and mark what the example leaves untested. Do not assume a proposed right already exists.
+
 Check where rules overlap. Apply both to the same concrete case, especially a general restriction and a broad entitlement. Unless the source settles precedence, leave the intersection open even if one interpretation seems conventional. State the competing outcomes and a conditional check for each. Keep examples consistent with that uncertainty.
 
 Make requirements concrete enough to implement or verify. Include examples, failure behavior, compatibility and recovery when they affect the contract. Acceptance criteria should describe observable outcomes. Use normative terms such as MUST only when the document's convention defines them.
@@ -18,6 +20,14 @@ For reports, separate observation, inference and uncertainty. For issues and PR 
 In a PRD, connect the agreed user need to outcomes and non-goals. Keep product discovery with the product owner or applicable product method. Leave unresolved intent to `specify` and design selection to `architect`. If two readings conflict, show an example where they differ and mark the decision needed.
 
 An RFC invites a decision through alternatives and tradeoffs. An ADR records status, rationale, consequences and any superseded decision. For architecture explain boundaries and state ownership. For a README or procedure check that a new reader can find prerequisites, follow the path, recognize success and recover from likely failure.
+
+Write idiomatically in the reader’s language. Name the action behind an abstraction. Keep a causal explanation together and cut empty conclusions. Preserve the author’s stance. Drafting never permits sending.
+
+For substantial work, open only the relevant guidance relative to this installed SKILL.md. Use [argument](../../editorial/argument.md) for complex reasoning, product or engineering documents, [research](../../editorial/research.md) for academic work and source synthesis, and [language](../../editorial/language.md) for difficult Russian or English phrasing. Skip extra reads for a straightforward message or correction.
+
+Keep fact-finding with `investigate`, behavior with `specify`, design with `architect` and product methodology with NMT only in its authorized scope. Distinguish evidence, interpretation, hypothesis, plan and decision where the distinction affects meaning. Do not speak for the user or communicate with others.
+
+Give each decision one home. Combine examples with their expected outcomes when separate summaries would repeat the contract. For a strict word limit, aim comfortably below it, include headings in the count and check the final length. Shorten framing before cutting conditions or evidence.
 
 ## Completion
 

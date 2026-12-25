@@ -51,4 +51,17 @@ skills.each do |dir|
   description = metadata.fetch("description")
   abort "Invalid description in #{path}" unless description.is_a?(String) && description.strip.size.between?(1, 1024)
 end
+# The marketplace copies the plugin directory, without its source checkout.
+%w[write edit technical-writing].each do |skill|
+  dir = "#{root}/skills/#{skill}"
+  body = File.read("#{dir}/SKILL.md")
+  %w[argument language research].each do |topic|
+    link = "../../editorial/#{topic}.md"
+    target = File.join(dir, link)
+    unless body.include?("](#{link})") && File.file?(target) && File.size?(target) &&
+           File.realpath(target).start_with?(File.realpath(root) + "/")
+      abort "Missing or nonportable #{topic} reference in #{skill}"
+    end
+  end
+end
 puts "#{name} #{plugin['version']}: #{skills.size} skill(s) validated"
