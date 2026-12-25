@@ -124,6 +124,9 @@ def prepare(source, root):
     if release.exists() or release.is_symlink():
         if files(release) != content:
             raise ValueError("existing release differs")
+        for name in content:
+            if (release / name).stat().st_mode & 0o222:
+                raise ValueError(f"existing release contains a writable file: {name}")
         return release
     release.parent.mkdir(parents=True, mode=0o700, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=release.parent) as tmp:

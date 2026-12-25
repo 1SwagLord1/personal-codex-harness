@@ -91,6 +91,34 @@ class Preparation(unittest.TestCase):
             self.assertEqual(nmt.prepare(self.src, root), release)
             self.assertEqual(nmt.files(self.src), self.before)
 
+    def test_reject_writable_release_files(self):
+        cases = (("source/LICENSE", 0o600),
+                 ("codex/nmt-chat/SKILL.md", 0o420),
+                 ("receipt.json", 0o402))
+        for name, mode in cases:
+            with self.subTest(name=name, mode=oct(mode)):
+                root = self.root / str(mode)
+                release = nmt.prepare(self.src, root)
+                prepared = nmt.files(release)
+                path = release / name
+                self.assertEqual(path.stat().st_mode & 0o777, 0o400)
+                path.chmod(mode)
+                before = path.stat()
+                with self.assertRaisesRegex(ValueError, "writable"):
+                    nmt.prepare(self.src, root)
+                after = path.stat()
+                self.assertEqual(after.st_mode, before.st_mode)
+                self.assertEqual(after.st_ino, before.st_ino)
+                self.assertEqual(after.st_mtime_ns, before.st_mtime_ns)
+                self.assertEqual(nmt.files(release), prepared)
+
+    def test_repeat_accepts_read_only_permissions(self):
+        release = nmt.prepare(self.src, self.root)
+        path = release / "receipt.json"
+        path.chmod(0o444)
+        self.assertEqual(nmt.prepare(self.src, self.root), release)
+        self.assertEqual(path.stat().st_mode & 0o777, 0o444)
+
     def test_drift_never_replaces_output(self):
         release = nmt.prepare(self.src, self.root)
         path = release / "source/LICENSE"
