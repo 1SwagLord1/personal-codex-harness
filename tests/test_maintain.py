@@ -8,6 +8,8 @@ import os
 from pathlib import Path
 import shutil
 import socket
+import subprocess
+import sys
 import tarfile
 import tempfile
 import unittest
@@ -252,6 +254,63 @@ class Maintenance(unittest.TestCase):
             self.assertEqual(out.getvalue().splitlines()[1:],
                              ["one pending 2.0.0", "two error ZeroDivisionError"])
         self.assertFalse(self.commands)
+
+    def test_status_cli_is_passive(self):
+        state = self.home / "Library/Application Support/Personal Codex Harness/Updates"
+        history = state / "history.jsonl"
+        valid = b'{"at":1704067200,"results":{"one":"current","two":"error TimeoutError"}}\n'
+        # Stop accidental job or external calls before they can have effects.
+        probe = """
+import runpy, sys
+sys.argv = sys.argv[1:]
+def guard(frame, event, arg):
+    if (event == 'call' and frame.f_code.co_filename == sys.argv[0]
+            and frame.f_code.co_name not in ('<module>', 'status', 'reject_constant', '<genexpr>')):
+        raise SystemExit('unexpected maintenance activity')
+def audit(event, args):
+    if event in ('subprocess.Popen', 'socket.connect', 'socket.getaddrinfo'):
+        raise SystemExit('unexpected external activity')
+sys.addaudithook(audit)
+sys.setprofile(guard)
+runpy.run_path(sys.argv[0], run_name='__main__')
+"""
+
+        def snapshot():
+            return {p.relative_to(state): p.read_bytes() if p.is_file() else None
+                    for p in state.rglob("*")}
+
+        complete = (valid, valid[:-1], valid[:-1] + b'\r\n')
+        constants = [valid.replace(b'{', b'{"extra":' + token + b',', 1)
+                     for token in (b'NaN', b'Infinity', b'-Infinity')]
+        for last in (None, b'', b'\n', b'{private', b'\xff', b'[]', b'{}',
+                     b'{"at":true,"results":{"one":"ok"}}',
+                     b'{"at":1,"results":[]}', b'{"at":1,"results":{}}',
+                     b'{"at":1,"results":{"one":"ok","two":null}}',
+                     valid.replace(b'error TimeoutError', br'\ud800'),
+                     valid.replace(b'two', br'\udcff'),
+                     valid.replace(b'current', b'bad\x00'),
+                     valid.replace(b'current', br'bad\u001b'),
+                     b'\xff\r' + valid, *constants, *complete):
+            with self.subTest(last=last):
+                if last is not None:
+                    state.mkdir(parents=True, exist_ok=True)
+                    (state / "lock").write_bytes(b"untouched")
+                    history.write_bytes((valid.replace(b'current', b'old') if last else b'') + last)
+                before = snapshot()
+                result = subprocess.run(
+                    [sys.executable, "-I", "-B", "-c", probe, spec.origin, "--status"],
+                    env={"HOME": str(self.home), "TZ": "UTC"}, capture_output=True, text=True)
+                self.assertEqual(snapshot(), before)
+                self.assertEqual(state.exists(), last is not None)
+                if last in complete:
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertEqual(result.stdout.splitlines(),
+                                     ["2024-01-01 00:00:00 UTC", "one current", "two error TimeoutError"])
+                    self.assertEqual(result.stderr, "")
+                else:
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertEqual(result.stdout, "")
+                    self.assertRegex(result.stderr, r"^Maintenance status unavailable[^\n]{1,140}\n$")
 
     def test_second_job_skips_locked_state(self):
         with (self.home / "lock").open("a") as lock:
