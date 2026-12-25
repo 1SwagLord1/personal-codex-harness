@@ -4,7 +4,9 @@ set -euo pipefail
 repo=https://github.com/1SwagLord1/personal-codex-harness.git
 plugin=plugins/personal-engineering
 home=${CODEX_HOME:-"$HOME/.codex"}
-tmp=$(mktemp -d)
+tmp_base=${TMPDIR:-/tmp}
+[[ "$tmp_base" = /* ]] || tmp_base="$PWD/$tmp_base"
+tmp=$(mktemp -d "${tmp_base%/}/verify-install.XXXXXXXX")
 trap 'rm -rf "$tmp"' EXIT
 
 # Resolve the configured Git marketplace outside any development checkout.
