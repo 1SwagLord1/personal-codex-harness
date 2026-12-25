@@ -1,0 +1,11 @@
+# From evidence to a defensible conclusion
+
+In coursework, answer each required question in the assigned form. Explain a concept through a case where applying it changes the answer. Follow the supplied vocabulary and distinguish extensions from the assigned framework. Match the venue's citation, length, formatting and disclosure requirements.
+
+A research report needs a question and the evidence that could answer it. Identify the sample and unit of analysis, what varied, what stayed fixed, how outcomes were measured, exclusions and uncertainty. Check counts against denominators. Before naming the remainder, ask whether the categories are exhaustive. A count of completed cases leaves the others unclassified unless the source distinguishes pending, failed and excluded cases. Report only what the data support. Explain a credible rival interpretation and its implications for generalization. A proposed study should specify controls, repeats and a result that would weaken the hypothesis. Keep proposed work in the future.
+
+«После подсказки участники справились быстрее» does not isolate a cause if they saw the same task twice. «При повторной попытке участники уже знали задачу. Чтобы отделить эффект подсказки от эффекта тренировки, можно менять порядок условий в разных группах».
+
+For a literature review, organize findings around a disputed question. Compare populations, methods and endpoints before declaring agreement or contradiction. Explain how works were selected if known. Avoid implying exhaustive coverage of supplied excerpts. In an annotated bibliography distinguish each work's finding and limitation from its possible use in the reader's project.
+
+Place evidence next to the claim it supports. Trace numbers to the relevant table, edition and conditions. Check metadata against the original, publisher, archive or authoritative catalogue within the permitted source set. Prefer the corresponding published version when appropriate. Cite the version actually consulted. Identify abstract-only access and gaps. Never invent authors, identifiers, pages, access dates, quotations or reading history. Preserve quotations exactly and mark omissions or changes as the required style permits. Make sure in-text references resolve to the right entries.

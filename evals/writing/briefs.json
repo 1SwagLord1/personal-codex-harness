@@ -1,0 +1,54 @@
+{
+  "mail": [
+    "write",
+    "Напиши короткое сообщение в рабочий чат по-русски. Ночной экспорт завершился ошибкой. Причина неизвестна. Попроси прислать ID задания. Срока нет."
+  ],
+  "edits": [
+    "edit",
+    "Edit each passage in its own language. Return only the three passages, separated by blank lines.\n\nВ рамках реализации комплексной инициативы по обеспечению бесшовного процесса 3 мая мы запустили экспорт в CSV. Две команды сообщили, что дублей стало меньше. Это новый уровень эффективности для всех!\n\nI suspect retries contributed. I oppose rollout until we have traces. I can review them, but I cannot promise a date.\n\nIf the server returns 429, wait for the interval in `Retry-After` before retrying."
+  ],
+  "spec": [
+    "technical-writing",
+    "Write a complete English feature spec for client engineers and QA. Today signed-in users see pending records. Proposal: hide pending records. Administrators have access to every record under the proposal. Status should appear quickly. No threshold or implementation given. Cover scope, acceptance examples, unresolved decisions and risks."
+  ],
+  "hold": [
+    "technical-writing",
+    "Write a short English README section about a 25-hour-old snapshot, deletion after 24 hours, retention under a hold and unspecified precedence and release timing. Include an example."
+  ],
+  "vision": [
+    "write",
+    "Напиши цельную записку для директора библиотеки на русском. Нужны продуктовое видение и дорожная карта для решения о пилоте, до 400 слов. В конце смены библиотекарь вручную сверяет брони с полкой. В журнале одной смены 8 расхождений на 80 броней, сверка заняла 40 минут. Причины неизвестны. Предложены сканирование при выдаче или новая бумажная памятка. Для сканирования понадобится 6 часов на подключение и час поддержки в неделю. Оборудование уже есть. Я поддерживаю только сравнение, внедрение пока не одобряю. Обоснуй первый шаг, способ сравнения, экономику и решение по результатам. Других данных нет."
+  ],
+  "study": [
+    "write",
+    "Подготовь на русском законченную научную записку для семинара о влиянии подсказок на поиск ошибок. До 400 слов. Дай краткий сопоставительный обзор с библиографией по предоставленным источникам и обоснуй следующий эксперимент. [A] «Поиск», 2025, таблица 2: 12 новичков решили без подсказок 18 из 36 задач, затем с подсказками 27 из 36 других задач. [B] «Практикум», 2024, доступна только аннотация: у опытных участников авторы не обнаружили различий во времени решения, чисел нет. Других сведений нет. Моя гипотеза — часть разницы в A объясняет тренировка. Своих опытов я не проводил."
+  ],
+  "rfc": [
+    "technical-writing",
+    "Write a complete English RFC for operators and API maintainers, at most 400 words. A kiosk resubmits after a timeout. Today each POST /tickets creates a ticket. Consider a client-supplied Request-ID with server deduplication for 24 hours versus looking up a receipt before retry. The ticket store owns tickets. Preserve clients without the header. Require no duplicate effect for identical concurrent submissions with the same ID in scope. ID scope, payload conflict behavior and rollback are undecided. Explain failure, migration, tradeoffs, checks and decisions. No adopted design or measurements."
+  ],
+  "report": [
+    "edit",
+    "Отредактируй для инженера дежурной смены. Сохрани позицию автора и указания. «Статус: в рамках реализации мероприятий по обеспечению стабильности осуществили проведение проверки функционирования поиска. В 09:10 на стенде из 30 запросов 2 вернули 503. В 09:20 после сброса кэша все 30 прошли. Набор запросов другой. В части наличия зависимости я подозреваю кэш. Я против выпуска до повтора на первом наборе. Не сбрасывайте кэш в рабочей среде. Таким образом, считаю важным подчеркнуть важность стабильности». "
+  ],
+  "preserve": [
+    "edit",
+    "Верни только текст для отправителя, без пояснений. Исправь лишь реальные ошибки. «Пока неясно, почему отчёт пуст. Пришлите, пожалуйста, номер задания. До проверки я против повторного запуска». Сохрани внешние кавычки и точку."
+  ],
+  "review": [
+    "write",
+    "Напиши по-русски аналитический обзор для редакции каталога, 180–300 слов. Вопрос — можно ли по этим данным рекомендовать автоматическое присвоение рубрик? Сделай вывод, приведи основания, ограничения и способ проверки, оформи список источников по меткам. Единственные доступные материалы — вымышленные: [D] «Разметка», 2023, с. 8. Система предложила рубрику для 70 из 100 карточек, редактор принял 63 из предложенных рубрик. [K] «Архив», 2025, только аннотация. При ручной обработке рубрику получили 85 из 100 карточек другой коллекции. Проверок точности нет. Я пока допускаю лишь подсказки редактору. Не добавляй других источников."
+  ],
+  "adr": [
+    "technical-writing",
+    "Write an English ADR for maintainers in at most 180 words. On 6 May we chose local queuing over blocking uploads while offline because staff need to keep scanning. The device owns unsent entries. A server receipt is required before local deletion. Device loss can destroy pending entries. Encryption policy and the maximum queue size await separate decisions. No claim about deployment."
+  ],
+  "sync": [
+    "technical-writing",
+    "Write a concise English contract and QA note. Proposed: pausing sync must prevent every outbound transfer, including queued attachments. The current dashboard shows only completed text transfers. No decision yet on transfers already in flight. Preserve all boundaries and explain what can be verified."
+  ],
+  "survey": [
+    "write",
+    "Write a short English research note with a conclusion and a limit on inference for a field team. Source [S], table 1: a survey was sent to 200 residents, 80 people replied, and 49 respondents support extending park hours. No other response categories were supplied. Is there majority support in the neighborhood? Cite only [S]."
+  ]
+}

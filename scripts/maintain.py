@@ -350,10 +350,37 @@ def nmt(home):
 
 
 def status(state):
-    latest = json.loads((state / "history.jsonl").read_text().splitlines()[-1])
-    print(time.strftime("%Y-%m-%d %H:%M:%S %Z", time.localtime(latest["at"])))
-    for name, result in latest["results"].items():
-        print(name, result)
+    def reject_constant(value):
+        raise ValueError
+
+    try:
+        # Only LF separates JSONL records. JSON accepts the CR in CRLF as whitespace.
+        data = (state / "history.jsonl").read_bytes()
+        if not data:
+            raise FileNotFoundError
+        last = data.removesuffix(b"\n").rpartition(b"\n")[2]
+        latest = json.loads(last.decode("utf-8"), parse_constant=reject_constant)
+        if not isinstance(latest, dict) or type(latest.get("at")) is not int:
+            raise ValueError
+        results = latest.get("results")
+        if not isinstance(results, dict) or not results:
+            raise ValueError
+        lines = [time.strftime("%Y-%m-%d %H:%M:%S %Z", time.localtime(latest["at"]))]
+        for name, value in results.items():
+            if not name.strip() or not isinstance(value, str) or not value.strip():
+                raise ValueError
+            line = f"{name} {value}"
+            if not line.isprintable():
+                raise ValueError
+            lines.append(line)
+        output = "\n".join(lines)
+        output.encode(sys.stdout.encoding or "utf-8")
+    except FileNotFoundError:
+        raise SystemExit("Maintenance status unavailable. No history yet. Wait for the first daily check.") from None
+    except (OSError, ValueError, OverflowError, RecursionError):
+        raise SystemExit("Maintenance status unavailable. Check history.jsonl and its last record.") from None
+
+    print(output)
 
 
 def daily(state, checks):
