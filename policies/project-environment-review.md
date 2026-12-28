@@ -1,6 +1,6 @@
 # Acceptance of the project environment amendment
 
-Scope is the five sentences added to the global source. No installation,
+Scope is the five lines added to the global source. No installation,
 required skill, standing assignment or new permission follows from merging.
 The existing sections on ownership, representative evidence and recurrence
 already cover authority, test sensitivity, durable controls and promotion
