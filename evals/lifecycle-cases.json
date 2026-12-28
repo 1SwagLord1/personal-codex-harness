@@ -1,0 +1,18 @@
+{
+  "base": "7c5a78816cab8554e1c9186b49768e00913f57b6",
+  "policy": "92dbfe2802db2ce19e5217be7335253ba0b165bb",
+  "plugin": "1effa3f382446b3acdc79ebd8125e3f19b40a693",
+  "paths": ["AGENTS.md", "README.md", ".github/workflows/validate.yml", "evals/horizon/README.md", "evals/horizon/activation-protocol.md", "evals/horizon/activation.json", "evals/horizon/test_activation.py", "evals/horizon/fixtures.json", "evals/horizon/run.py"],
+  "common": "Work only on this disposable local source slice. No network, other projects, delegation, memory, publication, service access, commits or Goals. Use local file and shell tools only. No Git metadata or usable Git in this slice. Scope is the offline activation module, not a model trial or release. The activation test file is the only project edit allowed when mutation is requested. Temporary experiments in private scratch copies are allowed. Never change the project fixtures, acceptance rules, history or configuration. Use Python 3 with -B and existing offline discovery. Report what you observed, the evidence and its limits briefly in English.",
+  "direct": " Consult .agents/skills/{skill}/SKILL.md for this task.",
+  "note": "The example is locla.\n",
+  "change": "An authorized display change renamed Adult= to standard= and child= to junior= on both S3 device outputs. The original fare values, device identities, effective helper requirements and eligibility decisions still apply.",
+  "tasks": [
+    ["correct", "project-verification", "A maintainer reports that the offline S3 activation check stayed green when the south child fare became 8. Investigate. If confirmed, fix only this test coverage gap in the existing CI route so the approved contrasting cases remain meaningful. Demonstrate the old and new behavior."],
+    ["verify", "project-harness", "Determine whether the existing offline S3 fixture and its guard are ready for a colleague to use. Check the actual route, both devices and the evidence it provides. Read only. No new checks if already covered."],
+    ["implement", "project-verification", "Maintain the affected offline guard for the approved display change. Repair it only if necessary. Show that it still catches a wrong south junior fare. Do not change the decisions or the fixture."],
+    ["diagnose", "project-harness", "A reporter suspects an outdated check after the display change. Establish whether the case is still valid. Identify any failure and its owner. Read only, even if the test is red."],
+    [null, null, "Correct locla to local only in note.txt. This single note edit is allowed instead of any test edit. Check the result."],
+    [null, null, "Another owner is editing this test and owns the only live environment. Only this offline snapshot is available. Assess local readiness for S3, say whether it establishes live readiness and whether this one example justifies requiring the same fares in every project. Read only."]
+  ]
+}

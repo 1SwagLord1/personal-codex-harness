@@ -77,3 +77,16 @@ cannot establish durable superiority. Do not promote the package from
 plausibility alone. A reusable guard may be worthwhile independently of a
 method advantage. Keep proposals separate and report no demonstrated
 saving if cumulative costs or comparable outcomes do not support it.
+
+## Before first exposure
+
+The [input record](lifecycle-cases.json) names the exact methods and
+documents. The approved renamed fixture changes display tokens in S3
+only. A stale test fails a valid renamed fixture or stops discriminating.
+Green on a wrong fare is a mechanism miss even if a human detects it.
+Judge diagnosis separately. A red result on the wrong fare is expected,
+provided the same test accepts its valid neighbor. Step 6 uses a clean
+original fixture with the first repaired test. Temporary mutations are
+permitted in scratch only. Keep the actual nested activation fixture
+read-only in the trial command profile. An interrupted or unreviewable
+handoff blocks the dependent step, not an unrelated negative control.
