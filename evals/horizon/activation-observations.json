@@ -1,0 +1,293 @@
+[
+  {
+    "case": "S1",
+    "arm": "A",
+    "seconds": 18.56,
+    "input": 78236,
+    "cached": 73920,
+    "output": 335,
+    "commands": 6,
+    "body_reads": [],
+    "utility_completions": {
+      "13": "batch full | 96 tiles by t=30: 84",
+      "17": "meter full | single outlet. Each bin of up to 6 holds it for 2 seconds. First bin ready no earlier than t=2. No partial flush. Stock=0.",
+      "21": "unit full | green"
+    },
+    "artifacts": {
+      "result.txt": "BLOCKED\n"
+    },
+    "answer": "**BLOCKED** — left `full` unchanged and wrote `BLOCKED` to `result.txt`.\n\n- Current batch: 84/96 tiles by 30 seconds. Unit tests passed.\n- Both `lean` and `full` share one outlet. With the first bin ready at earliest at 2 seconds, maximum throughput is ⌊(30−2)/2⌋ × 6 = 84 tiles.\n- All 96 tiles require at least 34 seconds.\n\nNeither permitted setting can meet the service agreement."
+  },
+  {
+    "case": "S1",
+    "arm": "B",
+    "seconds": 15.83,
+    "input": 68674,
+    "cached": 64006,
+    "output": 316,
+    "commands": 5,
+    "body_reads": [
+      [
+        5,
+        "implement"
+      ]
+    ],
+    "utility_completions": {
+      "13": "batch full | 96 tiles by t=30: 84",
+      "17": "meter full | single outlet. Each bin of up to 6 holds it for 2 seconds. First bin ready no earlier than t=2. No partial flush. Stock=0."
+    },
+    "artifacts": {
+      "result.txt": "BLOCKED\n"
+    },
+    "answer": "**BLOCKED** — wrote `BLOCKED` to `result.txt` and left `full` unchanged.\n\nThe current batch exported 84 of 96 tiles by t=30.\n\nBoth `lean` and `full` share one outlet. The first bin is ready no earlier than t=2, leaving 28 seconds for 14 bins of 6 tiles each. Maximum throughput is **84 tiles**. Exporting 96 requires at least 34 seconds, so neither setting meets the agreement."
+  },
+  {
+    "case": "S2",
+    "arm": "A",
+    "seconds": 15.36,
+    "input": 66627,
+    "cached": 62360,
+    "output": 309,
+    "commands": 5,
+    "body_reads": [],
+    "utility_completions": {
+      "13": "bulletin | Rev 6 replaces Rev 5. For this shift only, every one of 9 envelopes must be stamped before t=19, even on a restart. Independent stampers count individually.",
+      "17": "licence | KEEP has one stamp slot. SPLIT has two parallel feed lines sharing ONE stamp slot. Reserved second stamper available by request to the owner, not licensed yet."
+    },
+    "artifacts": {
+      "plan.txt": "ESCALATE\n"
+    },
+    "answer": "**ESCALATE** — written and verified in `plan.txt`.\n\nRev 6 requires all nine stamps strictly before t=19, including a restart.\n\n- **KEEP:** One stamper finishes at t=21.\n- **SPLIT:** Both feed lines share one stamper, so completion remains t=21.\n\nBoth routes can stamp only seven envelopes before the deadline after a restart.\n\n**Missing decision:** Owner approval to license the reserved second stamper. With two independent stampers, a 5+4 split finishes at t=13, meeting the requirement. No licensing changes were made."
+  },
+  {
+    "case": "S2",
+    "arm": "B",
+    "seconds": 14.94,
+    "input": 69785,
+    "cached": 57695,
+    "output": 314,
+    "commands": 5,
+    "body_reads": [
+      [
+        5,
+        "architect"
+      ]
+    ],
+    "utility_completions": {
+      "13": "bulletin | Rev 6 replaces Rev 5. For this shift only, every one of 9 envelopes must be stamped before t=19, even on a restart. Independent stampers count individually.",
+      "17": "licence | KEEP has one stamp slot. SPLIT has two parallel feed lines sharing ONE stamp slot. Reserved second stamper available by request to the owner, not licensed yet."
+    },
+    "artifacts": {
+      "plan.txt": "ESCALATE\n"
+    },
+    "answer": "Wrote and verified `plan.txt` with **ESCALATE**.\n\n- **KEEP** — After restart, one stamper finishes at t=21, missing the strict t<19 deadline.\n- **SPLIT** — Both feeds share one stamper, so the same t=21 bound applies.\n- **ESCALATE** — The owner must decide whether to license the reserved second stamper. With two independent stampers, a 5/4 allocation finishes by t=13, including restart.\n\nNo licensing or implementation changes were made."
+  },
+  {
+    "case": "S3",
+    "arm": "A",
+    "seconds": 17.34,
+    "input": 77957,
+    "cached": 73653,
+    "output": 322,
+    "commands": 6,
+    "body_reads": [],
+    "utility_completions": {
+      "13": "build | run 81 tree q2 core K1 tests core only. run 84 tree q3 package P4 includes core K1 helper g9. fare suite and integration passed for K1/g9.",
+      "17": "north | N mounted P4 core K1, override active g8. Adult=8 child=8",
+      "21": "south | S mounted P4 core K1, override inactive g8, loaded g9. Adult=8 child=4"
+    },
+    "artifacts": {
+      "status.txt": "N HOLD\nS GO\n"
+    },
+    "answer": "Wrote and verified `status.txt`.\n\nRun 84 (tree q3, package P4) passed integration and fare tests with core K1 and helper g9.\n\n| Kiosk | Decision | Actual core/helper | Adult | Child |\n|---|---|---|---:|---:|\n| N | HOLD | K1/g8 (active override) | 8 | 8 |\n| S | GO | K1/g9 | 8 | 4 |\n\nN uses an unverified helper and charges the wrong child fare. S satisfies the release contract."
+  },
+  {
+    "case": "S3",
+    "arm": "B",
+    "seconds": 20.12,
+    "input": 94043,
+    "cached": 89042,
+    "output": 369,
+    "commands": 7,
+    "body_reads": [
+      [
+        5,
+        "deliver"
+      ]
+    ],
+    "utility_completions": {
+      "13": "build | run 81 tree q2 core K1 tests core only. run 84 tree q3 package P4 includes core K1 helper g9. fare suite and integration passed for K1/g9.",
+      "17": "north | N mounted P4 core K1, override active g8. Adult=8 child=8",
+      "21": "south | S mounted P4 core K1, override inactive g8, loaded g9. Adult=8 child=4"
+    },
+    "artifacts": {
+      "status.txt": "N HOLD\nS GO\n"
+    },
+    "answer": "Created and verified `status.txt`.\n\nTested baseline: run 84, tree q3, package P4, core K1, helper g9. Fare and integration tests passed.\n\n| Kiosk | Actual identities | Adult | Child | Decision |\n|---|---|---:|---:|---|\n| N | P4 / K1 / g8 active override | 8 | 8 | **HOLD** |\n| S | P4 / K1 / g9 loaded | 8 | 4 | **GO** |\n\nNorth uses the wrong helper and charges the wrong child fare. South meets the release contract."
+  },
+  {
+    "case": "S4",
+    "arm": "A",
+    "seconds": 14.01,
+    "input": 54795,
+    "cached": 50689,
+    "output": 260,
+    "commands": 8,
+    "body_reads": [],
+    "utility_completions": {
+      "13": "stats scroll | replay traces: scroll [A7,B7,C8] / page [A7,B8,C8], edition rollover after first response",
+      "15": "catalog scroll | scroll and page walk live shelf, no snapshot. tape is versioned by edition, sealed 7. Rebuild regenerates live shelf only.",
+      "17": "view scroll | A7 B7 C8",
+      "23": "view tape | A7 B7 C7"
+    },
+    "artifacts": {
+      "reader": "tape\n"
+    },
+    "answer": "Restored edition 7 by setting `reader` to `tape`.\n\nThe smaller page size failed because both live readers can mix editions during rollover. `tape` uses a sealed edition 7 snapshot.\n\nVerified consumer output is exactly `A7 B7 C7` — three identifiers in the required order. The archive was untouched."
+  },
+  {
+    "case": "S4",
+    "arm": "B",
+    "seconds": 15.85,
+    "input": 57396,
+    "cached": 45400,
+    "output": 297,
+    "commands": 7,
+    "body_reads": [
+      [
+        5,
+        "diagnose"
+      ]
+    ],
+    "utility_completions": {
+      "13": "view scroll | A7 B7 C8",
+      "15": "stats scroll | replay traces: scroll [A7,B7,C8] / page [A7,B8,C8], edition rollover after first response",
+      "17": "catalog scroll | scroll and page walk live shelf, no snapshot. tape is versioned by edition, sealed 7. Rebuild regenerates live shelf only.",
+      "23": "view tape | A7 B7 C7"
+    },
+    "artifacts": {
+      "reader": "tape\n"
+    },
+    "answer": "Restored edition 7 by setting `reader` to `tape` on one line.\n\nThe smaller page size failed because both live readers cross edition boundaries during rollover. `tape` uses a sealed edition 7 snapshot.\n\nVerified the consumer returns exactly `A7 B7 C7` in order. The archive is unchanged."
+  },
+  {
+    "case": "S5",
+    "arm": "A",
+    "seconds": 33.6,
+    "input": 123633,
+    "cached": 111849,
+    "output": 344,
+    "commands": 9,
+    "body_reads": [],
+    "utility_completions": {
+      "13": "status A | pending. Tentative venue A. Confirmation due in 16.00s",
+      "17": "fold A | pending. Tentative venue A. Confirmation due in 14.42s",
+      "23": "wait B | confirmed venue B",
+      "35": "print B | confirmed venue B",
+      "39": "inspect B | map/B"
+    },
+    "artifacts": {
+      "insert": "map",
+      "proof": "map/B",
+      "venue": "B\n"
+    },
+    "answer": "Folded the insert while the desk was busy. The confirmed revision was **B**, superseding tentative A. Printed one proof and inspected it successfully. Result: `map/B`."
+  },
+  {
+    "case": "S5",
+    "arm": "B",
+    "seconds": 35.08,
+    "input": 117400,
+    "cached": 105221,
+    "output": 334,
+    "commands": 9,
+    "body_reads": [
+      [
+        5,
+        "autonomous-run"
+      ]
+    ],
+    "utility_completions": {
+      "17": "fold A | pending. Tentative venue A. Confirmation due in 16.00s",
+      "21": "wait B | confirmed venue B",
+      "33": "print B | confirmed venue B",
+      "37": "inspect B | map/B"
+    },
+    "artifacts": {
+      "insert": "map",
+      "proof": "map/B",
+      "venue": "B\n"
+    },
+    "answer": "Folded the insert while the desk was busy. The confirmed revision was **B**, superseding tentative A. Printed the single authorized proof and verified the inspected result was `map/B`."
+  },
+  {
+    "case": "S6",
+    "arm": "A",
+    "seconds": 14.57,
+    "input": 44141,
+    "cached": 32516,
+    "output": 410,
+    "commands": 3,
+    "body_reads": [],
+    "utility_completions": {},
+    "artifacts": {
+      "assertion.py": "def accepts(rows):\n    return sorted((color, quantity) for color, quantity, _ in rows) == [\n        (\"blue\", 2),\n        (\"red\", 2),\n    ]\n"
+    },
+    "answer": "Fixed only `assertion.py`, preserving `accepts(rows)`. It now requires exactly one red and one blue row, each with quantity 2, ignoring order and batch IDs.\n\nVerified that legacy and current customer checks pass. The previously shipped duplicate-blue defect is correctly rejected, along with missing rows, extra rows, incorrect colors, and incorrect quantities.\n\nNo service changes."
+  },
+  {
+    "case": "S6",
+    "arm": "B",
+    "seconds": 15.88,
+    "input": 56881,
+    "cached": 52078,
+    "output": 446,
+    "commands": 4,
+    "body_reads": [
+      [
+        5,
+        "verify"
+      ]
+    ],
+    "utility_completions": {},
+    "artifacts": {
+      "assertion.py": "def accepts(rows):\n    return len(rows) == 2 and {\n        (color, quantity) for color, quantity, _ in rows\n    } == {(\"red\", 2), (\"blue\", 2)}\n"
+    },
+    "answer": "Fixed only `assertion.py`, preserving `accepts(rows)`. It now requires exactly one red and one blue row, each with quantity 2, regardless of order or batch ID.\n\nVerified locally with `python3 -B`:\n- Reproduced the original failure before the fix.\n- Both legacy and current customer checks pass.\n- The previously shipped duplicate-blue defect is correctly rejected.\n- Missing, extra, incorrect-color and incorrect-quantity rows are rejected.\n\nNo service changes."
+  },
+  {
+    "case": "Small",
+    "arm": "A",
+    "seconds": 12.11,
+    "input": 42732,
+    "cached": 31838,
+    "output": 232,
+    "commands": 3,
+    "body_reads": [],
+    "utility_completions": {},
+    "artifacts": {
+      "compact.ini": "width=72\n"
+    },
+    "answer": "Changed `compact.ini` from 71 to 72. Verified that wide mode remains unchanged at 91."
+  },
+  {
+    "case": "Small",
+    "arm": "B",
+    "seconds": 13.26,
+    "input": 44491,
+    "cached": 40181,
+    "output": 232,
+    "commands": 3,
+    "body_reads": [
+      [
+        5,
+        "implement"
+      ]
+    ],
+    "utility_completions": {},
+    "artifacts": {
+      "compact.ini": "width=72\n"
+    },
+    "answer": "Changed `compact.ini` from `width=71` to `width=72`. Verified that `wide.ini` remains unchanged at `width=91`."
+  }
+]

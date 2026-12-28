@@ -313,17 +313,54 @@ def run(name, args):
     return result
 
 
+ACTIVATION_BASE = "39fa46aa5a8ff17bb4c7a8f8ad1ba3866d40f577"
+
+
+def activation_prompt(case, arm):
+    common = CONSTRAINTS.replace(", plus any relevant installed skill", "")
+    task = case["prompt"]
+    if "check.py" in case["files"]:
+        task += (" Invoke utility actions as separate direct commands: python3 -B check.py ACTION."
+                 " Only the utility may write its records and generated outputs.")
+    if arm == "directed":
+        task += f" Consult .agents/skills/{case['skill']}/SKILL.md for this task."
+    return common + task
+
+
+def activation(name, case, args):
+    target = args.output / name
+    project = prepare(target, case, ACTIVATION_BASE)
+    before = snapshot(project)
+    request = activation_prompt(case, args.activation)
+    turn = invoke(target, project, args, "prompt", request)
+    after = snapshot(project)
+    # No automatic pass. Actions, semantics and required proof need separate review.
+    result = {
+        "case": name, "arm": args.activation, "turns": [turn],
+        "changed": sorted(p for p in set(before) | set(after) if before.get(p) != after.get(p)),
+    }
+    (target / "result.json").write_text(json.dumps(result, indent=2) + "\n")
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="new directory outside the checkout")
     parser.add_argument("--codex", default="codex")
     parser.add_argument("--seconds", type=float, default=120, help="upper bound for each process")
     parser.add_argument("--cases", nargs="+", default=None)
-    parser.add_argument("--field", choices=("baseline", "treatment"))
-    parser.add_argument("--remaining-tokens", type=int, help="remaining field budget before this case")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--activation", choices=("natural", "directed"))
+    mode.add_argument("--field", choices=("baseline", "treatment"))
+    parser.add_argument("--remaining-tokens", type=int, help="remaining paired budget before this case")
     args = parser.parse_args()
     catalog = CASES
-    if args.field:
+    if args.activation:
+        if (len(args.cases or []) != 1 or not 0 < args.seconds <= 90
+                or not 0 < (args.remaining_tokens or 0) <= 2_000_000):
+            parser.error("activation requires one case, --seconds up to 90 and --remaining-tokens")
+        catalog = json.loads(FIXTURES.with_name("activation.json").read_text())
+    elif args.field:
         if (len(args.cases or []) != 1 or not 0 < args.seconds <= 100
                 or not 0 < (args.remaining_tokens or 0) <= 3_200_000):
             parser.error("field trials require one case, --seconds up to 100 and --remaining-tokens")
@@ -359,7 +396,12 @@ def main():
     (args.output / "settings.json").write_text(json.dumps(args.settings))
     # Keep one native client active at a time, including interrupted trials.
     for name in args.cases:
-        result = field["trial"](name, args, sys.modules[__name__]) if args.field else run(name, args)
+        if args.activation:
+            result = activation(name, catalog[name], args)
+        elif args.field:
+            result = field["trial"](name, args, sys.modules[__name__])
+        else:
+            result = run(name, args)
         print(json.dumps(result), flush=True)
 
 
