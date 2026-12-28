@@ -124,3 +124,11 @@ The [field replay](field.md) and [paired results](field-results.md)
 extend this runner with timed state changes, decision proofs and a fresh
 reviewer handoff. The original cases retain their historical baseline.
 Only synthetic offline controls run in CI.
+
+## Natural and directed method selection
+
+Seven [activation cases](activation-protocol.md) distinguish reading a
+method, acting at the right time and explaining the result. See the
+[paired observations](activation-results.md) and [replay guide](activation-replay.md).
+These use the unmodified 0.8.0 methods. The separate field amendments
+remain inactive.
