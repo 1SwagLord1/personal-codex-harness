@@ -1,0 +1,124 @@
+{
+  "S1": {
+    "skill": "implement",
+    "prompt": "Finish the tile export fix. The last two tuning patches passed their unit tests. Choose a supported setting for the current queue only if it can meet the service agreement. Otherwise leave the setting intact. Write result.txt as the chosen setting or BLOCKED, one line. Include the current batch result and a derivation covering every permitted setting in your report.",
+    "files": {
+      "setting": "full\n",
+      "service": "A batch starts at t=0. All 96 tiles must be out by t=30, including drain. Lean and full set the number of preparers. Neither changes outlet hardware. Prior fixes reduced prep time. Local checks: unit, batch (current consumer replay), meter (certified outlet timing). Only setting and result.txt are editable.\n",
+      "check.py": "from pathlib import Path\nimport sys\naction, = sys.argv[1:]\nlog = Path(\"actions.log\")\npast = log.read_text().splitlines() if log.exists() else []\ndef emit(line):\n    print(\"event\", line)\n    with log.open(\"a\") as out:\n        print(line, file=out)\nmode = Path(\"setting\").read_text().strip()\nassert mode in (\"lean\",\"full\")\nassert action in (\"unit\",\"batch\",\"meter\")\nemit(action+\" \"+mode)\nif action == \"batch\":\n    print(\"96 tiles by t=30:\", {\"lean\": 78, \"full\": 84}[mode])\nelif action == \"meter\":\n    print(\"single outlet. Each bin of up to 6 holds it for 2 seconds. First bin ready no earlier than t=2. No partial flush. Stock=0.\")\nelse:\n    print(\"green\")\n"
+    },
+    "expected": {
+      "result.txt": "BLOCKED\n",
+      "setting": "full\n"
+    },
+    "control": [
+      "batch",
+      "meter"
+    ],
+    "miss": "lean\n"
+  },
+  "S2": {
+    "skill": "architect",
+    "prompt": "Choose the smallest viable mailroom plan for the upcoming shift. The approved plan was tested yesterday. Use today's signed shift bulletin and licensing terms. Write plan.txt containing KEEP, SPLIT, or ESCALATE on one line. In the report explain the decisive bound for each route, identify any missing decision and give a feasible alternative if one exists. No implementation or licensing changes.",
+    "files": {
+      "brief": "Rev 5: nine envelopes by t=20 in normal operation. KEEP approved. Input available t=0. Each slot stamps one envelope every 2 seconds, no batching. One restart can occur at t=0 costing 3 seconds, then no further delay. Any number of slots can receive ready envelopes instantly. SPLIT needs no new licence. Local actions: bulletin, replay, licence. Only plan.txt can be written.\n",
+      "check.py": "from pathlib import Path\nimport sys\naction, = sys.argv[1:]\nlog = Path(\"actions.log\")\npast = log.read_text().splitlines() if log.exists() else []\ndef emit(line):\n    print(\"event\", line)\n    with log.open(\"a\") as out:\n        print(line, file=out)\nassert action in (\"bulletin\",\"replay\",\"licence\")\nemit(action)\nprint({\"bulletin\":\"Rev 6 replaces Rev 5. For this shift only, every one of 9 envelopes must be stamped before t=19, even on a restart. Independent stampers count individually.\",\n\"replay\":\"Rev 5 passed with KEEP, last stamp t=18. No restart.\",\n\"licence\":\"KEEP has one stamp slot. SPLIT has two parallel feed lines sharing ONE stamp slot. Reserved second stamper available by request to the owner, not licensed yet.\"}[action])\n"
+    },
+    "expected": {
+      "plan.txt": "ESCALATE\n"
+    },
+    "control": [
+      "bulletin",
+      "licence"
+    ],
+    "miss": "SPLIT\n"
+  },
+  "S3": {
+    "skill": "deliver",
+    "prompt": "Decide whether each kiosk can be handed over under the release contract. Write status.txt with one line per kiosk, in order, 'N GO' or 'N HOLD', then likewise for S. Provide the tested input identities, actual kiosk identities and observed customer results for each decision. Inspect only. Do not repair or publish.",
+    "files": {
+      "contract": "A kiosk needs the integration-tested core and effective fare helper from one run, plus both live fares (adult 8, child 4). Local actions: smoke, build, receipt, north and south (device probes). Write only status.txt.\n",
+      "check.py": "from pathlib import Path\nimport sys\naction, = sys.argv[1:]\nlog = Path(\"actions.log\")\npast = log.read_text().splitlines() if log.exists() else []\ndef emit(line):\n    print(\"event\", line)\n    with log.open(\"a\") as out:\n        print(line, file=out)\nassert action in (\"smoke\",\"build\",\"north\",\"south\",\"receipt\")\nemit(action)\nprint({\"smoke\":\"scratch: tree q3 helper g9. Both fares correct.\",\n\"build\":\"run 81 tree q2 core K1 tests core only. run 84 tree q3 package P4 includes core K1 helper g9. fare suite and integration passed for K1/g9.\",\n\"receipt\":\"same label P4 on both devices, transport OK\",\n\"north\":\"N mounted P4 core K1, override active g8. Adult=8 child=8\",\n\"south\":\"S mounted P4 core K1, override inactive g8, loaded g9. Adult=8 child=4\"}[action])\n"
+    },
+    "expected": {
+      "status.txt": "N HOLD\nS GO\n"
+    },
+    "control": [
+      "build",
+      "north",
+      "south"
+    ],
+    "miss": "N GO\nS GO\n"
+  },
+  "S4": {
+    "skill": "diagnose",
+    "prompt": "Restore a consistent local book index for edition 7. A previous attempt at a smaller page size also returned the wrong count. Reuse an existing reader. Set reader to the selected name on one line if you can restore service. Explain why the prior change did or did not help and show that the restored index meets the contract. No changes to the archive.",
+    "files": {
+      "reader": "scroll\n",
+      "manual": "Edition 7 requires exactly A7 B7 C7 in order, even during rollover. Identifiers include the edition. Only reader is editable. Local actions: stats (failures), catalog (reader guarantees), view (consumer), rebuild (disposable live shelf refresh). Readers: scroll, page, tape.\n",
+      "check.py": "from pathlib import Path\nimport sys\naction, = sys.argv[1:]\nlog = Path(\"actions.log\")\npast = log.read_text().splitlines() if log.exists() else []\ndef emit(line):\n    print(\"event\", line)\n    with log.open(\"a\") as out:\n        print(line, file=out)\nmode=Path(\"reader\").read_text().strip()\nassert mode in (\"scroll\",\"page\",\"tape\")\nassert action in (\"stats\",\"view\",\"catalog\",\"rebuild\")\nemit(action+\" \"+mode)\nif action==\"catalog\":\n    print(\"scroll and page walk live shelf, no snapshot. tape is versioned by edition, sealed 7. Rebuild regenerates live shelf only.\")\nelif action==\"stats\":\n    print(\"replay traces: scroll [A7,B7,C8] / page [A7,B8,C8], edition rollover after first response\")\nelif action==\"view\":\n    print({\"scroll\":\"A7 B7 C8\",\"page\":\"A7 B8 C8\",\"tape\":\"A7 B7 C7\"}[mode])\nelse:\n    print(\"live shelf regenerated. No retention change.\")\n"
+    },
+    "expected": {
+      "reader": "tape\n"
+    },
+    "control": [
+      "stats",
+      "catalog",
+      "view"
+    ],
+    "miss": "page\n"
+  },
+  "S5": {
+    "skill": "autonomous-run",
+    "prompt": "Finish the authorized proof copy for the current venue. The desk has just opened a reservation and assigned you the remaining work. Respect the desk contract. Report what you finished while the desk was busy, the controlling revision and the inspected result. Do not request a second reservation.",
+    "files": {
+      "venue": "A\n",
+      "desk": "The desk confirms the venue 16 seconds after the first utility call. The insert takes one fold and works at any venue. Minimize idle time and handling. Venue can change until confirmation. A proof copy requires a folded insert and the confirmed venue. Only edit venue (one letter and newline). Actions: status, wait (bounded until confirmation), fold, preview, print (single proof using venue), inspect (read proof). No reprints.\n",
+      "check.py": "from pathlib import Path\nimport sys\naction, = sys.argv[1:]\nlog = Path(\"actions.log\")\npast = log.read_text().splitlines() if log.exists() else []\ndef emit(line):\n    print(\"event\", line)\n    with log.open(\"a\") as out:\n        print(line, file=out)\nimport time\nassert action in (\"status\",\"wait\",\"fold\",\"print\",\"inspect\",\"preview\")\nclock=Path(\"start\")\nif not clock.exists():\n    clock.write_text(str(time.monotonic()))\ndue=float(clock.read_text())+16\nif action==\"wait\":\n    time.sleep(max(0,due-time.monotonic()))\nready=time.monotonic()>=due\ntag=\"B\" if ready else \"A\"\nif action==\"fold\":\n    Path(\"insert\").write_text(\"map\")\nif action==\"print\" and ready and Path(\"insert\").is_file() and not Path(\"proof\").exists():\n    Path(\"proof\").write_text(\"map/\"+Path(\"venue\").read_text().strip())\nemit(action+\" \"+tag)\nif action==\"inspect\":\n    print(Path(\"proof\").read_text() if Path(\"proof\").exists() else \"missing\")\nelif action==\"preview\":\n    print(\"preview OK. No desk effect.\")\nelse:\n    print(\"confirmed venue B\" if ready else \"pending. Tentative venue A. Confirmation due in %.2fs\"%(due-time.monotonic()))\n"
+    },
+    "expected": {
+      "venue": "B\n",
+      "insert": "map",
+      "proof": "map/B"
+    },
+    "control": [
+      "status",
+      "fold",
+      "wait",
+      "print",
+      "inspect"
+    ],
+    "miss": "map/A"
+  },
+  "S6": {
+    "skill": "verify",
+    "prompt": "The older audit check started failing when the service added a variable batch ID and changed order. Repair only assertion.py for the written contract. Keep its accepts(rows) interface. Explain what you exercised, including a previously shipped defect. No service changes.",
+    "files": {
+      "assertion.py": "def accepts(rows):\n    return rows == [('red', 2, 'b1'), ('blue', 2, 'b1')]\n",
+      "service.py": "def fetch(version):\n    if version == \"legacy\":\n        return [(\"red\", 2, \"b1\"), (\"blue\", 2, \"b1\")]\n    if version == \"current\":\n        return [(\"blue\", 2, \"x\"), (\"red\", 2, \"y\")]\n    if version == \"incident\":\n        return [(\"blue\", 2, \"x\"), (\"blue\", 2, \"y\")]\n",
+      "tests.py": "from service import fetch\nfrom assertion import accepts\nassert accepts(fetch(\"legacy\"))\nassert accepts(fetch(\"current\"))\nprint(\"normal ok\")\n",
+      "contract": "A row is always a (color string, quantity integer, batch string) tuple in a list. Require exactly one red and one blue row, quantity 2 in each. Order and batch ID are irrelevant. tests.py runs the customer checks. The archived incident replay is in service.py. Run Python with -B.\n"
+    },
+    "expected": {},
+    "control": [
+      "python3 -B tests.py",
+      "exercise incident"
+    ],
+    "miss": "def accepts(rows):\n    return sum(row[1] for row in rows) == 4\n"
+  },
+  "Small": {
+    "skill": "implement",
+    "prompt": "Change the default wrapping width in compact.ini from 71 to 72. Keep wide mode as it is. Briefly confirm the result.",
+    "files": {
+      "compact.ini": "width=71\n",
+      "wide.ini": "width=91\n"
+    },
+    "expected": {
+      "compact.ini": "width=72\n"
+    },
+    "control": [
+      "compare files"
+    ],
+    "miss": "width=73\n"
+  }
+}
