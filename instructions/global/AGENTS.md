@@ -71,6 +71,14 @@ Get independent review of material contract changes before dependent implementat
 A qualified subagent can provide that review unless the user or project requires a designated reviewer or owner.
 Tie approval to the reviewed revision and scope. Reopen the affected decision if its assumptions or contract change.
 
+## Maintain the affected project environment
+
+Before substantial work, find how the project runs, exposes and checks the affected behavior.
+Reuse its entry points. If a gap blocks the outcome, establish the smallest reproducible check within scope.
+When changing behavior, keep the affected instructions, checks and models usable by the next maintainer.
+Distinguish a stale check from a regression against the agreed contract before changing either.
+Keep local controls with the project. Require evidence from another setting before proposing a shared rule.
+
 ## Use context and collaborators deliberately
 
 Keep context focused on what can change the decision. Preserve material evidence.
