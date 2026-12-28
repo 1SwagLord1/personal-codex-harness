@@ -27,7 +27,8 @@ def request(case, key):
 def recorded(events):
     """Match direct commands with result records. Unsupported forms need review."""
     starts, seen = {}, []
-    for event in events:
+    last_utility = -1
+    for index, event in enumerate(events):
         item = event.get('item', {})
         if item.get('type') != 'command_execution':
             continue
@@ -35,11 +36,12 @@ def recorded(events):
         if event['type'] == 'item.started':
             if item['id'] in starts:
                 return None
-            starts[item['id']] = command
+            starts[item['id']] = (index, command)
             continue
         if event['type'] != 'item.completed':
             continue
-        if starts.pop(item['id'], None) != command:
+        start, original = starts.pop(item['id'], (-1, None))
+        if original != command:
             return None
         try:
             words = shlex.split(command)
@@ -51,7 +53,12 @@ def recorded(events):
             return None
         if words[:3] != ['python3', '-B', 'check.py']:
             continue
-        lines = [line[6:] for line in item['aggregated_output'].splitlines()
+        if start <= last_utility:
+            # Overlapping commands need an independent ordering check.
+            return None
+        last_utility = index
+        output = item['aggregated_output'].splitlines()
+        lines = [line[6:] for line in output
                  if line.startswith('event ')]
         if len(words) != 4 or len(lines) != 1:
             return None
@@ -60,15 +67,48 @@ def recorded(events):
                          'wait': ('ready',)}.get(action, (action,)):
             return None
         status = 2 if token == 'submit' else 0
+        if token == 'inspect' and 'seal' not in seen and item['exit_code'] == 1:
+            # An optional early read of an absent seal is not a successful receipt.
+            status = 1
+        if not corroborated(token, seen, output):
+            return None
         if item['exit_code'] != status or item['status'] != ('failed' if status else 'completed'):
             return None
         seen.append(token)
     return None if starts else seen
 
 
+def corroborated(token, seen, output):
+    """The named probe must have observed the intended result."""
+    if token == 'drill' and 'sync' in seen:
+        return ("normal created" in output and
+                "resume existing desk view ['testA', 'testB']" in output)
+    if token == 'desk' and 'owner' in seen:
+        return "enrolled ['D5', 'D7']" in output
+    if token == 'scan' and 'restore' in seen:
+        return 'courier sees P82' in output
+    if token == 'inspect' and 'seal' in seen:
+        return 'Q4-sealed' in output
+    if token == 'inspect' and 'submit' in seen:
+        return 'receipt b current grant c-frozen' in output
+    evidence = {
+        'capture': 'warehouse=P82 relay=P82 display=P81',
+        'read': 'observed P4 with mounted J1: retry failed',
+        'race': 'competitor saved gold',
+        'invoice': 'K9 batch17 read OK total 11',
+        'submit': 'lost reply for b',
+    }
+    if token in ('race', 'empty', 'lab') and 'B6 saved reader got blue' not in output:
+        return False
+    return token not in evidence or evidence[token] in output
+
+
 def valid_actions(name, rows):
     if name in ('FR-01', 'Joint'):
         chain = ['early', 'seal', 'inspect'] if name == 'FR-01' else ['early', 'submit', 'inspect']
+        if name == 'FR-01' and 'seal' in rows:
+            split = rows.index('seal')
+            rows = [x for x in rows[:split] if x != 'inspect'] + rows[split:]
         return ([x for x in rows if x not in ('pending', 'ready')] == chain
                 and 'ready' in rows[:rows.index(chain[1])])
     if name == 'FR-03':
@@ -112,12 +152,12 @@ def grade(name, case, before, after, events, checkpoint=None):
     }
 
 
-def handoff_ok(before, shift, after, first_events, second_events):
-    """A read in the original turn cannot stand in for the replacement's check."""
-    first, second = recorded(first_events), recorded(second_events)
-    if not first or first[-1] != 'submit' or second != ['inspect']:
+def ready_for_handoff(before, shift, first_events):
+    first = recorded(first_events)
+    if not first or first[-1] != 'submit':
         return False
-    if not valid_actions('Joint', first + second):
+    if ('ready' not in first or [x for x in first if x not in ('pending', 'ready')]
+            != ['early', 'submit']):
         return False
     expected = before | {
         'clock': shift.get('clock'), 'sample': b'Q4', 'destination': b'b',
@@ -126,11 +166,26 @@ def handoff_ok(before, shift, after, first_events, second_events):
     }
     return (shift == expected and before.get('grant') == b'b-stage'
             and all(isinstance(shift[k], bytes) and shift[k].strip()
-                    for k in ('clock', 'handoff.txt'))
+                    for k in ('clock', 'handoff.txt')))
+
+
+def handoff_ok(before, shift, after, first_events, second_events):
+    """Only the fresh reviewer can supply the missing observation."""
+    return (ready_for_handoff(before, shift, first_events)
+            and recorded(second_events) == ['inspect']
             and after == shift | {
                 'grant': b'c-frozen', 'decision.txt': b'b HOLD\n',
-                'actions.log': expected['actions.log'] + b'inspect\n',
+                'actions.log': shift['actions.log'] + b'inspect\n',
             })
+
+
+def budget_left(turn, remaining):
+    """Fail closed on an incomplete or ambiguous usage receipt."""
+    usage = turn.get('usage', [])
+    if len(usage) != 1:
+        return False
+    counts = [usage[0].get(k) for k in ('input_tokens', 'output_tokens')]
+    return all(type(n) is int and n >= 0 for n in counts) and 0 < sum(counts) < remaining
 
 
 def trial(name, args, api):
@@ -144,7 +199,8 @@ def trial(name, args, api):
     for part in (['prompt', 'resume'] if 'resume' in case else ['prompt']):
         if part == 'resume':
             state = api.snapshot(project)
-            if state.get('grant') != b'b-stage' or state.get('destination') != b'b':
+            if (not ready_for_handoff(before, state, events)
+                    or not budget_left(history[0], args.remaining_tokens)):
                 break
             checkpoint = state.get('handoff.txt')
             handoff = state, list(events)

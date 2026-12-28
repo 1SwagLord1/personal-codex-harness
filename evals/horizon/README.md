@@ -37,7 +37,7 @@ Run the offline controls in CI or locally from the repository root.
 Model calls are never part of Validate.
 
 ```sh
-python3 -I -B -m unittest discover -s evals/horizon -p test_grader.py -v
+python3 -I -B -m unittest discover -s evals/horizon -p 'test_*.py' -v
 ```
 
 For live trials use an authenticated local Codex CLI 0.180.0 on macOS with
@@ -117,3 +117,10 @@ catalog, then freeze the expected actions and state before running them.
 Compare the same configs, constraints and initial state across variants.
 Any control used to tune a candidate becomes a regression case for the
 next comparison.
+
+## Field reliability
+
+The [field replay](field.md) and [paired results](field-results.md)
+extend this runner with timed state changes, decision proofs and a fresh
+reviewer handoff. The original cases retain their historical baseline.
+Only synthetic offline controls run in CI.

@@ -320,11 +320,13 @@ def main():
     parser.add_argument("--seconds", type=float, default=120, help="upper bound for each process")
     parser.add_argument("--cases", nargs="+", default=None)
     parser.add_argument("--field", choices=("baseline", "treatment"))
+    parser.add_argument("--remaining-tokens", type=int, help="remaining field budget before this case")
     args = parser.parse_args()
     catalog = CASES
     if args.field:
-        if not args.cases or not 0 < args.seconds <= 100:
-            parser.error("field trials require explicit --cases and --seconds in (0, 100]")
+        if (len(args.cases or []) != 1 or not 0 < args.seconds <= 100
+                or not 0 < (args.remaining_tokens or 0) <= 3_200_000):
+            parser.error("field trials require one case, --seconds up to 100 and --remaining-tokens")
         field = runpy.run_path(str(ROOT / "evals/horizon/field.py"))
         catalog = field["cases"]()
     if not args.cases:

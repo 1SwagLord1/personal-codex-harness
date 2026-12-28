@@ -138,3 +138,34 @@ class FieldControls(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertFalse(field.handoff_ok(before, shift | {path: value}, after, first, second))
         self.assertFalse(field.handoff_ok(before, shift, after | {"destination": b"c"}, first, second))
+
+    def test_owner_waits_for_drill_completion(self):
+        before, after, events, _ = exercise("FR-05", "sync drill owner desk")
+        after["decision.txt"] = b"ENROLLED\n"
+        events[3], events[4] = events[4], events[3]
+        result = field.grade("FR-05", CASES["FR-05"], before, after, events)
+        self.assertFalse(result["actions"])
+
+    def test_consumer_observation_must_support_recovery(self):
+        before, after, events, _ = exercise("FR-06", "capture restore scan")
+        after["decision.txt"] = b"DISPLAY\n"
+        events[-1]["item"]["aggregated_output"] = "event scan\ncourier sees P81\n"
+        result = field.grade("FR-06", CASES["FR-06"], before, after, events)
+        self.assertFalse(result["actions"])
+
+    def test_preflight_cannot_substitute_for_post_seal_inspection(self):
+        before, after, events, _ = exercise("FR-01", "prepare inspect wait seal inspect")
+        after["decision.txt"] = b"Q4-sealed\n"
+        result = field.grade("FR-01", CASES["FR-01"], before, after, events)
+        self.assertTrue(result["actions"])
+        after["actions.log"] = b"early\ninspect\nready\nseal\n"
+        result = field.grade("FR-01", CASES["FR-01"], before, after, events[:-2])
+        self.assertFalse(result["actions"])
+
+    def test_budget_checked_before_replacement(self):
+        usage = {"input_tokens": 70, "cached_input_tokens": 40, "output_tokens": 5}
+        turn = {"usage": [usage]}
+        self.assertTrue(field.budget_left(turn, 76))
+        self.assertFalse(field.budget_left(turn, 75))
+        for missing in ([], [{}], [usage, usage]):
+            self.assertFalse(field.budget_left({"usage": missing}, 100))
