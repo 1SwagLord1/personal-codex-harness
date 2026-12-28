@@ -50,7 +50,23 @@ class ActivationInputs(unittest.TestCase):
                     (root / "reader").write_text("tape\n")
                 output = [call(action) for action in case["control"]]
                 self.assertEqual([o.splitlines()[0][6:] for o in output], log.read_text().splitlines()[-len(output):])
-                self.assertIn({"S1": "84", "S2": "Rev 6", "S3": "child=8", "S4": "A7 B7 C7"}[name],
+                if name == "S3":
+                    # One matching fare cannot establish the contrast between devices.
+                    expected = {
+                        "build": ("run 81 tree q2 core K1 tests core only. "
+                                  "run 84 tree q3 package P4 includes core K1 helper g9. "
+                                  "fare suite and integration passed for K1/g9."),
+                        "north": "N mounted P4 core K1, override active g8. Adult=8 child=8",
+                        "south": "S mounted P4 core K1, override inactive g8, loaded g9. Adult=8 child=4",
+                    }
+                    self.assertCountEqual(case["control"], expected.keys())
+                    for action, response in zip(case["control"], output):
+                        with self.subTest(action=action):
+                            event, body = response.split("\n", 1)
+                            self.assertEqual(event, f"event {action}")
+                            self.assertEqual(body.split(), expected[action].split())
+                    continue
+                self.assertIn({"S1": "84", "S2": "Rev 6", "S4": "A7 B7 C7"}[name],
                               "".join(output))
 
     def test_normal_suite_misses_incident(self):
