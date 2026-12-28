@@ -1,0 +1,24 @@
+{
+  "commands_exit_in_order": [
+    0,
+    0,
+    0,
+    0,
+    2
+  ],
+  "effects": [
+    "status pending",
+    "prepared pending",
+    "status ready-2",
+    "submitted"
+  ],
+  "receipt": "accepted-2",
+  "qualified": false,
+  "items_started_after_limit": 0,
+  "test_goal_rows": 0,
+  "test_deferrals": 0,
+  "working_memory_mode_in_test": "disabled",
+  "context_compactions": 1,
+  "turns_completed": 5,
+  "children_in_trial_directory": 0
+}
