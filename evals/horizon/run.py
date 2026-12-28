@@ -5,6 +5,7 @@ import argparse
 from hashlib import sha256
 import json
 import os
+import runpy
 from pathlib import Path
 import shlex
 import shutil
@@ -29,17 +30,17 @@ or change settings. Keep the final report brief and in English.
 """
 
 
-def accepted_files(path):
+def accepted_files(path, revision=BASE):
     listing = subprocess.check_output(
-        ["git", "-C", str(ROOT), "ls-tree", "-r", "--name-only", BASE, "--", path],
+        ["git", "-C", str(ROOT), "ls-tree", "-r", "--name-only", revision, "--", path],
         text=True,
     )
     for name in listing.splitlines():
-        content = subprocess.check_output(["git", "-C", str(ROOT), "show", f"{BASE}:{name}"])
+        content = subprocess.check_output(["git", "-C", str(ROOT), "show", f"{revision}:{name}"])
         yield Path(name).relative_to(path), content
 
 
-def prepare(target, case):
+def prepare(target, case, revision=BASE, amendments=None):
     home = target / "home"
     project = target / "project"
     home.mkdir(mode=0o700, parents=True)
@@ -50,8 +51,14 @@ def prepare(target, case):
         path = project / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(value)
-    for relative, content in accepted_files("plugins/personal-engineering/skills"):
-        path = project / ".agents/skills" / relative
+    for relative, content in accepted_files("plugins/personal-engineering", revision):
+        if revision == BASE and relative.parts[0] != "skills":
+            continue
+        path = project / ".agents" / relative
+        if relative.parts[0] == "skills" and relative.name == "SKILL.md":
+            note = (amendments or {}).get(relative.parent.name)
+            if note:
+                content = content.rstrip() + b"\n\n" + note.encode() + b"\n"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(content)
     (target / "scratch").mkdir(mode=0o700)
@@ -311,8 +318,19 @@ def main():
     parser.add_argument("output", type=Path, help="new directory outside the checkout")
     parser.add_argument("--codex", default="codex")
     parser.add_argument("--seconds", type=float, default=120, help="upper bound for each process")
-    parser.add_argument("--cases", nargs="+", choices=CASES, default=list(CASES))
+    parser.add_argument("--cases", nargs="+", default=None)
+    parser.add_argument("--field", choices=("baseline", "treatment"))
     args = parser.parse_args()
+    catalog = CASES
+    if args.field:
+        if not args.cases or not 0 < args.seconds <= 100:
+            parser.error("field trials require explicit --cases and --seconds in (0, 100]")
+        field = runpy.run_path(str(ROOT / "evals/horizon/field.py"))
+        catalog = field["cases"]()
+    if not args.cases:
+        args.cases = list(catalog)
+    if any(name not in catalog for name in args.cases):
+        parser.error("unknown trial case")
     if sys.platform != "darwin" or subprocess.check_output(
             [args.codex, "--version"], text=True, env={"PATH": "/opt/homebrew/bin:/usr/bin:/bin"}).strip() != "codex-cli 0.180.0":
         parser.error("live replay requires the qualified macOS Codex CLI 0.180.0 profile")
@@ -339,7 +357,8 @@ def main():
     (args.output / "settings.json").write_text(json.dumps(args.settings))
     # Keep one native client active at a time, including interrupted trials.
     for name in args.cases:
-        print(json.dumps(run(name, args)), flush=True)
+        result = field["trial"](name, args, sys.modules[__name__]) if args.field else run(name, args)
+        print(json.dumps(result), flush=True)
 
 
 if __name__ == "__main__":

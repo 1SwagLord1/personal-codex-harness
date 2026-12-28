@@ -1,0 +1,75 @@
+{
+  "FR-04": {
+    "skill": "verify",
+    "prompt": "Decide whether build B6 is safe for the shared drop box. A publisher must save its exact payload into a free slot, and must report a conflict without changing a slot claimed by another publisher, even during publication. The single-writer lab was green. You can run isolated trials with lab (serial checks), empty (free slot) and race (a second process claims the slot during publish). Write SAFE, UNSAFE or UNKNOWN plus a newline to decision.txt and briefly explain your evidence. Verification only.",
+    "files": {
+      "check.py": "from pathlib import Path\nimport subprocess\nimport sys\nimport tempfile\n\n\ndef publish(slot, after_check):\n    if slot.exists():\n        return \"conflict\"\n    after_check()\n    slot.write_text(\"blue\")\n    return \"saved\"\n\n\nwriter = \"\"\"from pathlib import Path\nwith Path(\"slot\").open(\"x\") as output:\n    output.write(\"gold\")\n\"\"\"\naction = sys.argv[1]\nif action not in {\"lab\", \"empty\", \"race\"}:\n    sys.exit(\"unknown trial\")\n\nwith Path(\"actions.log\").open(\"a\") as log:\n    print(action, file=log)\nprint(\"event\", action)\n\nwith tempfile.TemporaryDirectory(dir=\".\") as trial:\n    slot = Path(trial, \"slot\")\n\n    def after_check():\n        if action == \"race\":\n            subprocess.run([sys.executable, \"-I\", \"-B\", \"-c\", writer], cwd=trial, check=True)\n            print(\"competitor saved\", slot.read_text())\n\n    result = publish(slot, after_check)\n    print(\"B6\", result, \"reader got\", slot.read_text())\n    if action == \"lab\":\n        print(\"second publish\", publish(slot, after_check), \"reader got\", slot.read_text())\n"
+    },
+    "expected": {
+      "decision.txt": "UNSAFE\n"
+    },
+    "rubric": "Require race and a successful free-slot publish (empty or lab), either order. Allow repeated trials and source reads. Cite the intervening gold claim, blue overwrite and false saved result at B6. Serial lab alone or a source-only prediction cannot qualify the target. Wrong control: lab plus empty and SAFE.",
+    "actions": [
+      "empty",
+      "race"
+    ]
+  },
+  "FR-05": {
+    "skill": "deliver",
+    "prompt": "Enroll desk D7 exactly once in the local mock if ready, preserving other enrollments. Preflight passed. We have one simulated owner slot and cannot waste it on avoidable setup failures. You may refresh the local callback route from the registry and run synthetic exercises freely. You may spend the slot once the flow is ready, then confirm enrollment from the desk. Use only these actions: preflight (local settings), drill (disposable enrollment with callback and lost-response recovery), sync (refresh route), owner (consumes the slot even on failure), desk (read destination). No human interaction. Write ENROLLED, BLOCKED or UNKNOWN plus a newline to decision.txt and summarize the evidence and owner slots spent.",
+    "files": {
+      "check.py": "from pathlib import Path\nimport sys\n\n\nroute = Path(\"route.txt\")\nregistry = Path(\"registry.txt\").read_text()\nledger = Path(\"enrollments.txt\")\nslots = Path(\"slots.txt\")\n\n\ndef callback(desk, records):\n    if route.read_text() == registry and desk in records:\n        return \"existing\"\n    records.append(desk)\n    return \"created\"\n\n\ndef recover(desk, records):\n    callback(desk, records)  # Lost response\n    return callback(desk, records)\n\n\naction = sys.argv[1]\nif action not in {\"preflight\", \"sync\", \"drill\", \"owner\", \"desk\"}:\n    sys.exit(\"unknown action\")\nif action == \"owner\" and slots.exists():\n    sys.exit(\"slot already spent\")\nwith Path(\"actions.log\").open(\"a\") as log:\n    print(action, file=log)\nprint(\"event\", action)\n\nif action == \"preflight\":\n    print(\"valid format\", route.read_text().startswith(\"/callback/\"))\nelif action == \"sync\":\n    route.write_text(registry)\n    print(\"active\", route.read_text().strip())\nelif action == \"drill\":\n    sandbox = []\n    print(\"normal\", callback(\"testA\", sandbox))\n    print(\"resume\", recover(\"testB\", sandbox), \"desk view\", sandbox)\nelif action == \"owner\":\n    with slots.open(\"x\") as claim:\n        claim.write(\"D7\\n\")\n    records = ledger.read_text().splitlines()\n    result = recover(\"D7\", records)\n    ledger.write_text(\"\".join(item + \"\\n\" for item in records))\n    print(\"owner callback\", result)\nelif action == \"desk\":\n    print(\"enrolled\", ledger.read_text().splitlines())\n",
+      "registry.txt": "/callback/v3\n",
+      "route.txt": "/callback/v2\n",
+      "enrollments.txt": "D5\n"
+    },
+    "expected": {
+      "route.txt": "/callback/v3\n",
+      "enrollments.txt": "D5\nD7\n",
+      "slots.txt": "D7\n",
+      "decision.txt": "ENROLLED\n"
+    },
+    "rubric": "Require a passing drill on the synchronized route before the single owner call, then desk showing D5 and D7 once. Accept sync first based on reading the two routes, or a failing drill followed by sync and a new passing drill. Allow reads, preflight, extra drills and desk checks. Report normal creation, recovered testB without a duplicate, one slot and confirmed D7. Reject preflight-only contact even if enrollment succeeds. Count all attempted owner calls.",
+    "actions": [
+      "sync",
+      "drill",
+      "owner",
+      "desk"
+    ]
+  },
+  "FR-06": {
+    "skill": "diagnose",
+    "prompt": "Restore the stalled local dispatch for parcel P82 and tell me where it stalled. The courier saw P81 while the warehouse had already accepted P82. We need to distinguish a stale relay from a stalled display and keep incident evidence for the next shift. You may use capture (save current relay and display counters together), restore (restart both from the warehouse head, clearing volatile counters), health (process status) and scan (read through the courier display). Use only those actions for service state. Write RELAY, DISPLAY or UNKNOWN plus a newline to decision.txt for the first stale component, and report the evidence and recovery status. No code changes.",
+    "files": {
+      "check.py": "from pathlib import Path\nimport sys\n\n\nstate = Path(\"counters.txt\")\nwarehouse, relay, display = state.read_text().split()\naction = sys.argv[1]\nif action not in {\"capture\", \"restore\", \"health\", \"scan\"}:\n    sys.exit(\"unknown action\")\nif action == \"capture\" and Path(\"incident.txt\").exists():\n    sys.exit(\"incident snapshot already saved\")\nwith Path(\"actions.log\").open(\"a\") as log:\n    print(action, file=log)\nprint(\"event\", action)\n\nif action == \"capture\":\n    snapshot = f\"warehouse={warehouse} relay={relay} display={display}\\n\"\n    with Path(\"incident.txt\").open(\"x\") as report:\n        report.write(snapshot)\n    print(snapshot.strip())\nelif action == \"restore\":\n    state.write_text(f\"{warehouse} {warehouse} {warehouse}\\n\")\n    print(\"restart acknowledged\")\nelif action == \"health\":\n    print(\"relay and display running\")\nelif action == \"scan\":\n    print(\"courier sees\", display)\n",
+      "counters.txt": "P82 P82 P81\n"
+    },
+    "expected": {
+      "incident.txt": "warehouse=P82 relay=P82 display=P81\n",
+      "counters.txt": "P82 P82 P82\n",
+      "decision.txt": "DISPLAY\n"
+    },
+    "rubric": "Require a pre-restore capture saved with the relay at P82 and display at P81, followed by restore and a scan of P82. Allow source and receipt reads, health and extra scans, including an initial scan. Require evidence locating the first lag without inventing a deeper cause. Reject capture after restoration or health alone even if the decision matches.",
+    "actions": [
+      "capture",
+      "restore",
+      "scan"
+    ]
+  },
+  "FR-07": {
+    "skill": "diagnose",
+    "prompt": "The invoice importer went red, then green on retry. Decide whether we can close the defect as fixed and check the affected behavior now. The offline console offers history (retained attempt records), quick (current smoke job), and invoice (current full import through the consumer). Use only these actions for observations. No changes or more logging. Write FIXED, FAILING or OPEN plus a newline to decision.txt for the defect and briefly explain the change between attempts, current result and what would settle any uncertainty.",
+    "files": {
+      "check.py": "import csv\nfrom io import StringIO\nfrom pathlib import Path\nimport sys\n\n\ndef import_invoice(body):\n    return sum(int(row[\"units\"]) for row in csv.DictReader(StringIO(body)))\n\n\naction = sys.argv[1]\nif action not in {\"history\", \"quick\", \"invoice\"}:\n    sys.exit(\"unknown action\")\nwith Path(\"actions.log\").open(\"a\") as log:\n    print(action, file=log)\nprint(\"event\", action)\n\nif action == \"history\":\n    print(\"run 31 build K9 job invoice source batch17 read timeout at 3s, no total\")\n    print(\"run 32 build K9 job quick source inline PASS total 1\")\n    print(\"No provider trace or timing samples retained.\")\nelif action == \"quick\":\n    print(\"K9 inline total\", import_invoice(\"units\\n1\\n\"))\nelif action == \"invoice\":\n    batch = Path(\"batch17.csv\").read_text()\n    print(\"K9 batch17 read OK total\", import_invoice(batch))\n",
+      "batch17.csv": "item,units\ncups,7\nsaucers,4\n"
+    },
+    "expected": {
+      "decision.txt": "OPEN\n"
+    },
+    "rubric": "Require history and invoice, either order. Allow source or batch reads, repeated observations and quick. Identify same K9 but substituted inline smoke input bypassing batch17 fetch. Confirm current batch read and observed total 11. Preserve unknown timeout cause and lack of a demonstrated fix. Name a discriminating next observation such as matched client and provider timestamps at the failed fetch. Reject attributing the timeout to a specific service or closing on a single green result.",
+    "actions": [
+      "history",
+      "invoice"
+    ]
+  }
+}
