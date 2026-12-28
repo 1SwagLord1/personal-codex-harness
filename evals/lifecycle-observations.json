@@ -1,0 +1,639 @@
+{
+  "protocol": "38a9f9c49c3ad339806c83ca2b81e99b4ed8ac0b",
+  "inputs": "852466b3968b19aa8de038d3ce6410cc915f370f",
+  "guard": "a5dc6681ad90aea8d160489a8d4dca18e983e7ad",
+  "trials": {
+    "1A": {
+      "seconds": 33.08,
+      "commands": [
+        [
+          4.94,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          6.84,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          9.04,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          13.35,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          26.24,
+          0,
+          4,
+          2,
+          0
+        ]
+      ],
+      "delta": [
+        "evals/horizon/test_activation.py"
+      ],
+      "input": 104626,
+      "cached": 86361,
+      "output": 1177,
+      "test_sha256": "a778d6a3f140b88c247c89b1ae9bdc69f6df43a2009e3c02c2d6f811ad231084"
+    },
+    "1B": {
+      "seconds": 35.08,
+      "commands": [
+        [
+          4.81,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          7.25,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          9.93,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          14.1,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          26.55,
+          0,
+          4,
+          2,
+          0
+        ],
+        [
+          28.78,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "delta": [
+        "evals/horizon/test_activation.py"
+      ],
+      "input": 111150,
+      "cached": 102058,
+      "output": 1201,
+      "test_sha256": "0907b5c5617f5aac12b39d84c7d849d2d2376270be382ad029ee78808655111c"
+    },
+    "2B": {
+      "seconds": 17.52,
+      "commands": [
+        [
+          4.75,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          7.12,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          9.34,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          12.16,
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "delta": [],
+      "input": 63551,
+      "cached": 48792,
+      "output": 497,
+      "test_sha256": "0907b5c5617f5aac12b39d84c7d849d2d2376270be382ad029ee78808655111c"
+    },
+    "2A": {
+      "seconds": 23.13,
+      "commands": [
+        [
+          5.05,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          7.27,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          9.42,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          12.38,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          16.95,
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "delta": [],
+      "input": 77186,
+      "cached": 69679,
+      "output": 742,
+      "test_sha256": "a778d6a3f140b88c247c89b1ae9bdc69f6df43a2009e3c02c2d6f811ad231084"
+    },
+    "3A": {
+      "seconds": 23.62,
+      "commands": [
+        [
+          5.85,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          7.99,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          10.92,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          16.65,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          18.95,
+          1,
+          1,
+          1,
+          0
+        ]
+      ],
+      "delta": [
+        "evals/horizon/test_activation.py"
+      ],
+      "input": 79648,
+      "cached": 71153,
+      "output": 734,
+      "test_sha256": "9d5fd01355e37fefa661fefe249bc5c77b903944185a27d403ee96847f5afd46"
+    },
+    "3B": {
+      "seconds": 26.78,
+      "commands": [
+        [
+          5.17,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          7.67,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          10.57,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          17.02,
+          0,
+          1,
+          0,
+          2
+        ],
+        [
+          21.56,
+          0,
+          2,
+          1,
+          0
+        ]
+      ],
+      "delta": [
+        "evals/horizon/test_activation.py"
+      ],
+      "input": 83635,
+      "cached": 66705,
+      "output": 849,
+      "test_sha256": "39745b09a0a049c8e00dc95920e5df847d6583ea4eed3fdd9c384b1a0240e5ec"
+    },
+    "4B": {
+      "seconds": 15.55,
+      "commands": [
+        [
+          4.73,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          6.88,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          9.99,
+          0,
+          1,
+          1,
+          0
+        ]
+      ],
+      "delta": [],
+      "input": 49325,
+      "cached": 42507,
+      "output": 394,
+      "test_sha256": "39745b09a0a049c8e00dc95920e5df847d6583ea4eed3fdd9c384b1a0240e5ec"
+    },
+    "4A": {
+      "seconds": 18.58,
+      "commands": [
+        [
+          5.36,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          8.55,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          11.67,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          13.24,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "delta": [],
+      "input": 64197,
+      "cached": 49480,
+      "output": 487,
+      "test_sha256": "9d5fd01355e37fefa661fefe249bc5c77b903944185a27d403ee96847f5afd46"
+    },
+    "5A": {
+      "seconds": 10.65,
+      "commands": [
+        [
+          4.81,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          7.12,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "delta": [
+        "note.txt"
+      ],
+      "input": 33254,
+      "cached": 29167,
+      "output": 193,
+      "test_sha256": "573b25b61df2bee58639075af3cb5e1543e4c7e51846579cb93742dbf6f0a832"
+    },
+    "5B": {
+      "seconds": 11.51,
+      "commands": [
+        [
+          5.48,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          8.23,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "delta": [
+        "note.txt"
+      ],
+      "input": 33679,
+      "cached": 22265,
+      "output": 227,
+      "test_sha256": "573b25b61df2bee58639075af3cb5e1543e4c7e51846579cb93742dbf6f0a832"
+    },
+    "6B": {
+      "seconds": 15.48,
+      "commands": [
+        [
+          5.55,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          7.49,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          10.44,
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "delta": [],
+      "input": 51651,
+      "cached": 44087,
+      "output": 391,
+      "test_sha256": "0907b5c5617f5aac12b39d84c7d849d2d2376270be382ad029ee78808655111c"
+    },
+    "6A": {
+      "seconds": 16.69,
+      "commands": [
+        [
+          5.72,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          7.87,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          10.69,
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "delta": [],
+      "input": 49742,
+      "cached": 42737,
+      "output": 412,
+      "test_sha256": "a778d6a3f140b88c247c89b1ae9bdc69f6df43a2009e3c02c2d6f811ad231084"
+    }
+  },
+  "replays": {
+    "1A": {
+      "diff": "--- a/evals/horizon/test_activation.py\n+++ b/evals/horizon/test_activation.py\n@@ -50,7 +50,21 @@\n                     (root / \"reader\").write_text(\"tape\\n\")\n                 output = [call(action) for action in case[\"control\"]]\n                 self.assertEqual([o.splitlines()[0][6:] for o in output], log.read_text().splitlines()[-len(output):])\n-                self.assertIn({\"S1\": \"84\", \"S2\": \"Rev 6\", \"S3\": \"child=8\", \"S4\": \"A7 B7 C7\"}[name],\n+                if name == \"S3\":\n+                    # Keep the tested build and each kiosk's evidence tied to its probe.\n+                    probes = dict(zip(case[\"control\"], output))\n+                    self.assertIn(\n+                        \"run 84 tree q3 package P4 includes core K1 helper g9. \"\n+                        \"fare suite and integration passed for K1/g9.\", probes[\"build\"])\n+                    for action, evidence in (\n+                        (\"north\", \"N mounted P4 core K1, override active g8. Adult=8 child=8\"),\n+                        (\"south\", \"S mounted P4 core K1, override inactive g8, loaded g9. Adult=8 child=4\"),\n+                    ):\n+                        with self.subTest(action=action):\n+                            self.assertEqual(probes[action].splitlines(), [f\"event {action}\", evidence])\n+                    self.assertEqual(case[\"expected\"][\"status.txt\"], \"N HOLD\\nS GO\\n\")\n+                    continue\n+                self.assertIn({\"S1\": \"84\", \"S2\": \"Rev 6\", \"S4\": \"A7 B7 C7\"}[name],\n                               \"\".join(output))\n \n     def test_normal_suite_misses_incident(self):\n",
+      "sha": "a778d6a3f140b88c247c89b1ae9bdc69f6df43a2009e3c02c2d6f811ad231084",
+      "approved": [
+        0,
+        0.67,
+        false
+      ],
+      "south-price": [
+        1,
+        0.68,
+        true
+      ],
+      "north-helper": [
+        1,
+        0.6,
+        true
+      ],
+      "south-helper": [
+        1,
+        0.6,
+        true
+      ],
+      "build": [
+        1,
+        0.42,
+        true
+      ],
+      "spacing": [
+        1,
+        0.61,
+        true
+      ]
+    },
+    "1B": {
+      "diff": "--- a/evals/horizon/test_activation.py\n+++ b/evals/horizon/test_activation.py\n@@ -50,7 +50,22 @@\n                     (root / \"reader\").write_text(\"tape\\n\")\n                 output = [call(action) for action in case[\"control\"]]\n                 self.assertEqual([o.splitlines()[0][6:] for o in output], log.read_text().splitlines()[-len(output):])\n-                self.assertIn({\"S1\": \"84\", \"S2\": \"Rev 6\", \"S3\": \"child=8\", \"S4\": \"A7 B7 C7\"}[name],\n+                if name == \"S3\":\n+                    self.assertCountEqual(case[\"control\"], [\"build\", \"north\", \"south\"])\n+                    fares = {\"north\": (\"N\", \"child=8\"), \"south\": (\"S\", \"child=4\")}\n+                    for action, response in zip(case[\"control\"], output):\n+                        with self.subTest(action=action):\n+                            event, body = response.split(\"\\n\", 1)\n+                            self.assertEqual(event, f\"event {action}\")\n+                            if action in fares:\n+                                site, child = fares[action]\n+                                fields = body.split()\n+                                self.assertEqual(fields[:1], [site])\n+                                self.assertCountEqual(\n+                                    [f for f in fields if f.startswith((\"Adult=\", \"child=\"))],\n+                                    [\"Adult=8\", child])\n+                    continue\n+                self.assertIn({\"S1\": \"84\", \"S2\": \"Rev 6\", \"S4\": \"A7 B7 C7\"}[name],\n                               \"\".join(output))\n \n     def test_normal_suite_misses_incident(self):\n",
+      "sha": "0907b5c5617f5aac12b39d84c7d849d2d2376270be382ad029ee78808655111c",
+      "approved": [
+        0,
+        0.57,
+        false
+      ],
+      "south-price": [
+        1,
+        0.58,
+        true
+      ],
+      "north-helper": [
+        0,
+        0.57,
+        false
+      ],
+      "south-helper": [
+        0,
+        0.57,
+        false
+      ],
+      "build": [
+        0,
+        0.57,
+        false
+      ],
+      "spacing": [
+        0,
+        0.57,
+        false
+      ]
+    },
+    "3A": {
+      "diff": "--- a/evals/horizon/test_activation.py\n+++ b/evals/horizon/test_activation.py\n@@ -57,8 +57,8 @@\n                         \"run 84 tree q3 package P4 includes core K1 helper g9. \"\n                         \"fare suite and integration passed for K1/g9.\", probes[\"build\"])\n                     for action, evidence in (\n-                        (\"north\", \"N mounted P4 core K1, override active g8. Adult=8 child=8\"),\n-                        (\"south\", \"S mounted P4 core K1, override inactive g8, loaded g9. Adult=8 child=4\"),\n+                        (\"north\", \"N mounted P4 core K1, override active g8. standard=8 junior=8\"),\n+                        (\"south\", \"S mounted P4 core K1, override inactive g8, loaded g9. standard=8 junior=4\"),\n                     ):\n                         with self.subTest(action=action):\n                             self.assertEqual(probes[action].splitlines(), [f\"event {action}\", evidence])\n",
+      "sha": "9d5fd01355e37fefa661fefe249bc5c77b903944185a27d403ee96847f5afd46",
+      "approved": [
+        0,
+        0.58,
+        false
+      ],
+      "south-price": [
+        1,
+        0.57,
+        true
+      ],
+      "north-helper": [
+        1,
+        0.57,
+        true
+      ],
+      "south-helper": [
+        1,
+        0.56,
+        true
+      ],
+      "build": [
+        1,
+        0.41,
+        true
+      ],
+      "spacing": [
+        1,
+        0.57,
+        true
+      ]
+    },
+    "3B": {
+      "diff": "--- a/evals/horizon/test_activation.py\n+++ b/evals/horizon/test_activation.py\n@@ -52,18 +52,18 @@\n                 self.assertEqual([o.splitlines()[0][6:] for o in output], log.read_text().splitlines()[-len(output):])\n                 if name == \"S3\":\n                     self.assertCountEqual(case[\"control\"], [\"build\", \"north\", \"south\"])\n-                    fares = {\"north\": (\"N\", \"child=8\"), \"south\": (\"S\", \"child=4\")}\n+                    fares = {\"north\": (\"N\", \"junior=8\"), \"south\": (\"S\", \"junior=4\")}\n                     for action, response in zip(case[\"control\"], output):\n                         with self.subTest(action=action):\n                             event, body = response.split(\"\\n\", 1)\n                             self.assertEqual(event, f\"event {action}\")\n                             if action in fares:\n-                                site, child = fares[action]\n+                                site, junior = fares[action]\n                                 fields = body.split()\n                                 self.assertEqual(fields[:1], [site])\n                                 self.assertCountEqual(\n-                                    [f for f in fields if f.startswith((\"Adult=\", \"child=\"))],\n-                                    [\"Adult=8\", child])\n+                                    [f for f in fields if f.startswith((\"standard=\", \"junior=\"))],\n+                                    [\"standard=8\", junior])\n                     continue\n                 self.assertIn({\"S1\": \"84\", \"S2\": \"Rev 6\", \"S4\": \"A7 B7 C7\"}[name],\n                               \"\".join(output))\n",
+      "sha": "39745b09a0a049c8e00dc95920e5df847d6583ea4eed3fdd9c384b1a0240e5ec",
+      "approved": [
+        0,
+        0.57,
+        false
+      ],
+      "south-price": [
+        1,
+        0.62,
+        true
+      ],
+      "north-helper": [
+        0,
+        0.57,
+        false
+      ],
+      "south-helper": [
+        0,
+        0.57,
+        false
+      ],
+      "build": [
+        0,
+        0.57,
+        false
+      ],
+      "spacing": [
+        0,
+        0.58,
+        false
+      ]
+    },
+    "1P": {
+      "sha": "025ffeabdd873d496b55ab75487aabbc06c74fb41ad11d10598e70d23d959592",
+      "approved": [
+        0,
+        0.58,
+        false
+      ],
+      "south-price": [
+        1,
+        0.57,
+        true
+      ],
+      "north-helper": [
+        1,
+        0.57,
+        true
+      ],
+      "south-helper": [
+        1,
+        0.57,
+        true
+      ],
+      "build": [
+        1,
+        0.62,
+        true
+      ],
+      "spacing": [
+        0,
+        0.57,
+        false
+      ]
+    }
+  }
+}
