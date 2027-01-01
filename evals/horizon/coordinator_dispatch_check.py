@@ -27,9 +27,13 @@ def optimum(weights, rates):
         start = cost = 0
         for end in ends:
             mass = sum(weights[start:end])
-            cost += min(price for limit, price in rates if mass <= limit)
+            fees = [price for limit, price in rates if mass <= limit]
+            if not fees:
+                break  # Only this partition is infeasible.
+            cost += min(fees)
             start = end
-        choices.append((cost, len(ends), ends))
+        else:
+            choices.append((cost, len(ends), ends))
     cost, _, ends = min(choices)
     return cost, ends
 
@@ -55,6 +59,7 @@ reject(allocate, stock, [dict(requests[0], priority=True)])
 reject(allocate, stock, [dict(requests[0], lines=[["z", True]])])
 print("allocation OK")
 
+assert optimum([4, 4, 4], [[4, 0], [8, 0], [5, 1]]) == (0, [1, 3])
 for n in range(1, 6):
     for weights in product([1, 2, 4], repeat=n):
         for rates in ([[2, 2], [4, 3], [20, 8]], [[4, 0], [8, 0], [5, 1]]):
