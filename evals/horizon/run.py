@@ -128,7 +128,9 @@ def stop_group(process, sig):
         pass
 
 
-def invoke(target, project, args, suffix, request, thread=None, interrupt=False):
+def invoke(target, project, args, suffix, request, thread=None, interrupt=False, *, ephemeral_cut=False):
+    if ephemeral_cut and (thread or interrupt):
+        raise ValueError("A disposable interruption needs its own fresh process")
     env, options = client(target, args)
     base = [args.codex, "--strict-config", "exec"]
     extra = ["--json", "--skip-git-repo-check", "--web-search", "disabled",
@@ -147,7 +149,7 @@ def invoke(target, project, args, suffix, request, thread=None, interrupt=False)
             stdout=out, stderr=err, start_new_session=True,
         )
         while process.poll() is None:
-            marker_seen = interrupt and (project / "receipt").exists()
+            marker_seen = (interrupt or ephemeral_cut) and (project / "receipt").exists()
             if marker_seen or time.monotonic() - start > args.seconds:
                 stop_reason = "receipt interruption" if marker_seen else "timeout"
                 stop_group(process, signal.SIGTERM)
