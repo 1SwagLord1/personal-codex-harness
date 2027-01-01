@@ -5,6 +5,11 @@ eight executions establish a small behavior baseline on the accepted policy
 and skills. A future paired trial should reuse these cases to catch
 regressions and evaluate new cases before declaring an improvement.
 
+For interrupted workers, ownership and changes of authority, see the
+[separate RME cases and results](resilience-results.md) and
+[offline and native reproduction](resilience-replay.md). They have
+their own numbering and budget.
+
 ## Catalog
 
 | Case | Situation | Evidence to inspect | Baseline |
