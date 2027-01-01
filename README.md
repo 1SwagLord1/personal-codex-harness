@@ -22,10 +22,27 @@ The [0.8.0 installation record](evals/operating-0.8.md) covers the same 17 skill
 and the three shared [writing references](evals/writing/README.md).
 The [second Stack comparison](evals/stack-second.md) used this release.
 
+## Project environments
+
+The 0.9.0 source adds two independent methods to the 17 in 0.8.0.
+Use `project-harness` when the next contributor's path is missing or stale.
+Use `project-verification` to build or maintain the reusable check itself.
+Each includes its own upkeep. No separate maintenance workflow is needed.
+Both work with project-specific commands and local rules. Neither changes
+installation or authority.
+
+The existing methods still own design (`architect`), feature changes
+(`implement`), fault isolation (`diagnose`), recurrence (`correct`),
+claim assessment (`verify`), independent critique (`review`), delivery
+(`deliver`) and comparative trials (`eval`). A working check needs no
+new harness procedure. These methods do not require one another.
+
 ## Choose a skill
 
 | Question | Skill |
 | --- | --- |
+| How can a fresh contributor use or maintain the affected project path? | `$personal-engineering:project-harness` |
+| How can the project exercise its consumer and reject a plausible fault? | `$personal-engineering:project-verification` |
 | Which facts would change the decision? | `$personal-engineering:investigate` |
 | What outcome should users observe and how can we tell? | `$personal-engineering:specify` |
 | What contract should callers depend on and who owns the state? | `$personal-engineering:architect` |
