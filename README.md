@@ -22,6 +22,14 @@ The [0.8.0 installation record](evals/operating-0.8.md) covers the same 17 skill
 and the three shared [writing references](evals/writing/README.md).
 The [second Stack comparison](evals/stack-second.md) used this release.
 
+## Recover an interrupted assignment
+
+Use the [Fresh Coordinator procedure](policies/recover.md) on demand.
+Identify the task, original request, live owner and any active Goal before
+opening a thread. The procedure works from existing project records.
+The [interruption trials](evals/horizon/recovery-results.md) distinguish
+explicit recovery from the limited automatic paths in Codex.
+
 ## Choose a skill
 
 | Question | Skill |

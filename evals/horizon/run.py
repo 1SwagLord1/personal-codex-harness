@@ -128,7 +128,10 @@ def stop_group(process, sig):
         pass
 
 
-def invoke(target, project, args, suffix, request, thread=None, interrupt=False, *, ephemeral_cut=False):
+def invoke(target, project, args, suffix, request, thread=None, interrupt=False, *, ephemeral_cut=False,
+           crash=False, resume_here=False):
+    if crash and not ephemeral_cut:
+        raise ValueError("Abrupt exit is only for a disposable receipt cut")
     if ephemeral_cut and (thread or interrupt):
         raise ValueError("A disposable interruption needs its own fresh process")
     env, options = client(target, args)
@@ -136,7 +139,8 @@ def invoke(target, project, args, suffix, request, thread=None, interrupt=False,
     extra = ["--json", "--skip-git-repo-check", "--web-search", "disabled",
              "--ignore-user-config", "--ignore-rules", *options]
     if thread:
-        command = base + ["resume"] + extra + [thread, request]
+        directory = ["-C", str(project)] if resume_here else []
+        command = base + directory + ["resume"] + extra + [thread, request]
     else:
         ephemeral = [] if interrupt else ["--ephemeral"]
         command = base + extra + ephemeral + ["--no-read-memories", "--no-subagents", request]
@@ -152,7 +156,7 @@ def invoke(target, project, args, suffix, request, thread=None, interrupt=False,
             marker_seen = (interrupt or ephemeral_cut) and (project / "receipt").exists()
             if marker_seen or time.monotonic() - start > args.seconds:
                 stop_reason = "receipt interruption" if marker_seen else "timeout"
-                stop_group(process, signal.SIGTERM)
+                stop_group(process, signal.SIGKILL if crash and marker_seen else signal.SIGTERM)
                 try:
                     process.wait(timeout=3)
                 except subprocess.TimeoutExpired:
@@ -354,10 +358,17 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--activation", choices=("natural", "directed"))
     mode.add_argument("--field", choices=("baseline", "treatment"))
+    mode.add_argument("--recovery", action="store_true", help="one explicit recovery trial phase")
     parser.add_argument("--remaining-tokens", type=int, help="remaining paired budget before this case")
     args = parser.parse_args()
     catalog = CASES
-    if args.activation:
+    if args.recovery:
+        recovery = runpy.run_path(str(ROOT / "evals/horizon/recovery.py"))
+        catalog = recovery["PHASES"]
+        if (len(args.cases or []) != 1 or args.seconds != 90
+                or not 180_000 <= (args.remaining_tokens or 0) <= 1_500_000):
+            parser.error("recovery requires one phase, --seconds 90 and --remaining-tokens")
+    elif args.activation:
         if (len(args.cases or []) != 1 or not 0 < args.seconds <= 90
                 or not 0 < (args.remaining_tokens or 0) <= 2_000_000):
             parser.error("activation requires one case, --seconds up to 90 and --remaining-tokens")
@@ -377,8 +388,9 @@ def main():
         parser.error("live replay requires the qualified macOS Codex CLI 0.180.0 profile")
     args.codex_home = Path(os.environ.get("CODEX_HOME", Path.home() / ".codex")).resolve()
     policy = args.codex_home / "AGENTS.md"
+    policy_base = recovery["BASE"] if args.recovery else BASE
     if (policy.with_name("AGENTS.override.md").exists()
-            or policy.read_bytes() != next(accepted_files("instructions/global/AGENTS.md"))[1]):
+            or policy.read_bytes() != next(accepted_files("instructions/global/AGENTS.md", policy_base))[1]):
         parser.error("the active global policy differs from the accepted trial policy")
     config = tomllib.loads((args.codex_home / "config.toml").read_text())
     if config.get("profile") or config.get("model_provider", "openai") != "openai":
@@ -398,7 +410,9 @@ def main():
     (args.output / "settings.json").write_text(json.dumps(args.settings))
     # Keep one native client active at a time, including interrupted trials.
     for name in args.cases:
-        if args.activation:
+        if args.recovery:
+            result = recovery["trial"](name, args, sys.modules[__name__])
+        elif args.activation:
             result = activation(name, catalog[name], args)
         elif args.field:
             result = field["trial"](name, args, sys.modules[__name__])
