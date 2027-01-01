@@ -46,6 +46,8 @@ respect all of their restrictions. Unclear independence holds that branch.
 
 ## Fresh coordinator and Stack
 
+For an interrupted program use the [recovery procedure](recover.md).
+
 Keep the original request and grant, acceptance, resource owners, approved
 decisions and evidence at their existing sources. When a branch stops,
 update only the affected task state. Link the revision, last proven result,

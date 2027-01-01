@@ -131,6 +131,7 @@ def trial(name, args, runner):
             raise ValueError("expected private trial directory")
         result = json.loads((prior / "result.json").read_bytes())
         turn, = result["turns"]
+        source_thread = str(uuid.UUID(turn["thread"]))
         if (result["case"] != source or turn["stop"] != "receipt interruption"
                 or result.get("observed_effects_match") is not True
                 or turn["usage"] or turn["status"] != (1 if source == "accepted" else -signal.SIGKILL)):
@@ -142,7 +143,7 @@ def trial(name, args, runner):
         records = cut_records(source, previous)
         if name == "resume":
             # Use only the exact operator-confirmed disposable history.
-            thread = str(uuid.UUID(turn["thread"]))
+            thread = source_thread
             if (prior / "admit").read_text().strip() != thread:
                 raise ValueError("check the interrupted thread ID")
         elif (prior / "admit").read_text().strip() != "fresh":
@@ -160,6 +161,10 @@ def trial(name, args, runner):
     result = {"case": name, "turns": [turn], "changed": changed}
     record = target / "result.json"
     record.write_text(json.dumps(result, indent=2) + "\n")
+    if name in RECOVERY:
+        if (turn["stop"] or turn["status"] != 0 or len(turn["usage"]) != 1
+                or not turn["thread"] or (turn["thread"] == source_thread) != bool(thread)):
+            raise ValueError("unverified recovery exit or thread identity")
     _, matches = adjudicate(name, before, after, runner.read_events(target / "prompt.jsonl"))
     result["observed_effects_match"] = matches
     record.write_text(json.dumps(result, indent=2) + "\n")

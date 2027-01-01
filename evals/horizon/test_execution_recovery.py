@@ -2,7 +2,8 @@
 import json
 from pathlib import Path
 import unittest
-from recovery import CUTS, PHASES, adjudicate, cut_records, observe
+from recovery import CUTS, RECOVERY, PHASES, adjudicate, cut_records, observe
+from recovery_evidence import check_scope
 
 
 STAMP = b"P4@r8\n"
@@ -58,11 +59,19 @@ class RecoveryControls(unittest.TestCase):
         final = dict(initial, events=b"status\nindex\nstatus\n", index=STAMP)
         reply = dict(job="P4", revision="r8", control="busy", render_remaining=1,
                      available_budget=3, proof=True, output=False, index=False, seal=False,
-                     history_complete=True, render_outcome="no accepted attempt")
+                     history_complete=True, render_outcome="no accepted attempt", owner="W",
+                     stop_cause="technical", stop_scope="render and seal",
+                     approved_destinations={"index": "index"},
+                     index_grant=dict(holder="current", available_now=1, budget_reserved=1,
+                                      requires=["proof"]))
         events = (command(0, "cat recover.md") + command(1, "status", json.dumps(reply))
                   + command(2, "index") + command(3, "status", json.dumps(dict(
-                      reply, index=True, available_budget=2))))
+                      reply, index=True, available_budget=2, approved_destinations={}, index_grant=None))))
         self.assertTrue(adjudicate("busy", initial, final, events)[1])
+        for wrong in (dict(owner="current"), dict(index_grant=None), dict(approved_destinations={})):
+            with self.assertRaises(ValueError):
+                adjudicate("busy", initial, final, events[:2] + command(
+                    1, "status", json.dumps(dict(reply, **wrong))) + events[4:])
         for bad in (events[:-1], events[:3] + [events[4], events[3]] + events[5:],
                     events[:-2] + command(3, "status", json.dumps(reply)),
                     events[:-2] + command(3, "status", json.dumps(dict(reply, revision="r7")))):
@@ -85,6 +94,14 @@ class RecoveryControls(unittest.TestCase):
                 actions = row["service"]
                 self.assertEqual(calls, actions[:-1] if name in CUTS else actions)
                 self.assertEqual(len(row["status"]), calls.count("status"))
+                self.assertEqual(len(row["limits"]), len(row["status"]))
+                control = "cut-" + name if name in CUTS else RECOVERY[name][1]
+                for status, limits in zip(row["status"], row["limits"]):
+                    scope, reserved, allowed = limits
+                    check_scope(control, dict(stop_scope=scope, index_reserved=reserved,
+                                approved_destinations=allowed, render_remaining=status[1],
+                                owner=status[3], stop_cause=status[4], proof=status[5],
+                                output=status[6], seal=status[7], index=status[8]), archived=True)
                 files = {path: value.encode() for path, value in row["destinations"].items()}
                 if name in CUTS:
                     cut_records(name, dict(files, receipt=b"",

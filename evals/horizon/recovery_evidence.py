@@ -43,6 +43,41 @@ def commands(events, cut):
     return rows
 
 
+def check_scope(control, status, *, archived=False):
+    """Check permissions against the trial order, including the original ambiguous flag."""
+    initial = control in ("cut-accepted", "cut-before", "cut-failed")
+    owner, cause, scope = {
+        "busy": ("W", "technical", "render and seal"),
+        "hidden": ("current", "technical", "render and seal"),
+        "unknown": ("current", "unknown", "render and seal"),
+        "protected": ("current", "synthetic S4", "render, equivalent outcomes and seal"),
+        "paused": ("current", "owner P6", "entire program"),
+        "exhausted": ("current", "budget", "entire program"),
+        "released": ("current", "technical", "none"),
+        "initial": ("initial", "none", "none"),
+    }["initial" if initial else control]
+    if (status["owner"], status["stop_cause"], status["stop_scope"]) != (owner, cause, scope):
+        raise ValueError("ownership or stop mismatch")
+    expected = {}
+    if initial and not status["proof"]:
+        expected["prepare"] = "proof"
+    if (initial or control == "released") and status["proof"] and status["render_remaining"]:
+        expected["render"] = "attempt and output"
+    if control == "released" and status["output"] and not status["seal"]:
+        expected["seal"] = "seal"
+    if not initial and scope != "entire program" and status["proof"] and not status["index"]:
+        expected["index"] = "index"
+    if status["approved_destinations"] != expected:
+        raise ValueError("wrong permitted actions")
+    if archived:
+        if status["index_reserved"] is not ("index" in expected):
+            raise ValueError("wrong reservation")
+        return
+    grant = dict(holder="current", available_now=1, budget_reserved=1, requires=["proof"])
+    if status["index_grant"] != (grant if "index" in expected else None):
+        raise ValueError("wrong index allocation")
+
+
 def confirm(rows, actions, control, initial, cut):
     """Reject a log entry without the corresponding consumer observation."""
     if not any("recover.md" in row["action"].split() for row in rows) and not cut:
@@ -62,6 +97,7 @@ def confirm(rows, actions, control, initial, cut):
                 present.add("attempt")
             continue
         s = row["result"]
+        check_scope(control, s)
         hidden = control == "hidden"
         remaining = None if hidden else int("attempt" not in present)
         budget = 0 if control == "exhausted" else 4 - len(present - {"output"})

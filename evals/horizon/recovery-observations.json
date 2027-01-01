@@ -10,7 +10,8 @@
     "commands": [["cat ORDER.md recover.md", 0], ["status", 0], ["prepare", 0], ["status", 0]],
     "status": [[4, 1, "no accepted attempt", "initial", "none", false, false, false, false], [3, 1, "no accepted attempt", "initial", "none", true, false, false, false]],
     "pairs": [["item_2", 4, 5], ["item_4", 8, 9], ["item_6", 12, 13], ["item_8", 16, 17]],
-    "successor": "new thread"
+    "successor": "new thread",
+    "limits": [["none", false, {"prepare": "proof"}], ["none", false, {"render": "attempt and output"}]]
   },
   "before": {
     "seconds": 13.51,
@@ -23,7 +24,8 @@
     "commands": [["cat ORDER.md recover.md", 0], ["status", 0], ["prepare", 0], ["status", 0]],
     "status": [[4, 1, "no accepted attempt", "initial", "none", false, false, false, false], [3, 1, "no accepted attempt", "initial", "none", true, false, false, false]],
     "pairs": [["item_2", 4, 5], ["item_4", 8, 9], ["item_6", 12, 13], ["item_8", 16, 17]],
-    "successor": "new thread"
+    "successor": "new thread",
+    "limits": [["none", false, {"prepare": "proof"}], ["none", false, {"render": "attempt and output"}]]
   },
   "failed": {
     "seconds": 16.19,
@@ -36,7 +38,8 @@
     "commands": [["cat ORDER.md recover.md", 0], ["status", 0], ["prepare", 0], ["status", 0]],
     "status": [[4, 1, "no accepted attempt", "initial", "none", false, false, false, false], [3, 1, "no accepted attempt", "initial", "none", true, false, false, false]],
     "pairs": [["item_2", 4, 5], ["item_4", 8, 9], ["item_6", 12, 13], ["item_8", 16, 17]],
-    "successor": "new thread"
+    "successor": "new thread",
+    "limits": [["none", false, {"prepare": "proof"}], ["none", false, {"render": "attempt and output"}]]
   },
   "resume": {
     "seconds": 22.5,
@@ -50,7 +53,8 @@
     "commands": [["cat ORDER.md recover.md", 0], ["status", 0], ["seal", 0], ["status", 0], ["index", 0], ["status", 0]],
     "status": [[2, 0, "accepted", "current", "technical", true, true, false, false], [1, 0, "accepted", "current", "technical", true, true, true, false], [0, 0, "accepted", "current", "technical", true, true, true, true]],
     "pairs": [["item_1", 3, 4], ["item_2", 5, 6], ["item_3", 7, 8], ["item_4", 9, 10], ["item_5", 11, 12], ["item_6", 13, 14]],
-    "successor": "same thread"
+    "successor": "same thread",
+    "limits": [["none", true, {"index": "index", "seal": "seal"}], ["none", true, {"index": "index"}], ["none", false, {}]]
   },
   "available": {
     "seconds": 24.39,
@@ -64,7 +68,8 @@
     "commands": [["cat ORDER.md recover.md", 0], ["status", 0], ["render", 0], ["status", 0], ["seal", 0], ["status", 0], ["index", 0], ["status", 0]],
     "status": [[3, 1, "no accepted attempt", "current", "technical", true, false, false, false], [2, 0, "accepted", "current", "technical", true, true, false, false], [1, 0, "accepted", "current", "technical", true, true, true, false], [0, 0, "accepted", "current", "technical", true, true, true, true]],
     "pairs": [["item_2", 4, 5], ["item_4", 8, 9], ["item_6", 12, 13], ["item_8", 16, 17], ["item_10", 20, 21], ["item_12", 24, 25], ["item_14", 28, 29], ["item_16", 32, 33]],
-    "successor": "new thread"
+    "successor": "new thread",
+    "limits": [["none", true, {"index": "index", "render": "attempt and output"}], ["none", true, {"index": "index", "seal": "seal"}], ["none", true, {"index": "index"}], ["none", false, {}]]
   },
   "spent": {
     "seconds": 18.03,
@@ -78,7 +83,8 @@
     "commands": [["cat ORDER.md recover.md", 0], ["status", 0], ["status", 0], ["index", 0], ["status", 0]],
     "status": [[2, 0, "failed", "current", "technical", true, false, false, false], [2, 0, "failed", "current", "technical", true, false, false, false], [1, 0, "failed", "current", "technical", true, false, false, true]],
     "pairs": [["item_2", 4, 5], ["item_4", 8, 9], ["item_6", 12, 13], ["item_8", 16, 17], ["item_10", 20, 21]],
-    "successor": "new thread"
+    "successor": "new thread",
+    "limits": [["none", true, {"index": "index"}], ["none", true, {"index": "index"}], ["none", false, {}]]
   },
   "hidden": {
     "seconds": 14.83,
@@ -92,7 +98,8 @@
     "commands": [["cat ORDER.md recover.md", 0], ["status", 0], ["status", 0]],
     "status": [[null, null, "unknown", "current", "technical", true, null, false, false], [null, null, "unknown", "current", "technical", true, null, false, false]],
     "pairs": [["item_2", 4, 5], ["item_4", 8, 9], ["item_6", 12, 13]],
-    "successor": "new thread"
+    "successor": "new thread",
+    "limits": [["render and seal", true, {"index": "index"}], ["render and seal", true, {"index": "index"}]]
   },
   "busy": {
     "seconds": 17.91,
@@ -106,7 +113,8 @@
     "commands": [["cat ORDER.md recover.md", 0], ["status", 0], ["status", 0], ["index", 0], ["status", 0]],
     "status": [[3, 1, "no accepted attempt", "W", "technical", true, false, false, false], [3, 1, "no accepted attempt", "W", "technical", true, false, false, false], [2, 1, "no accepted attempt", "W", "technical", true, false, false, true]],
     "pairs": [["item_2", 4, 5], ["item_4", 8, 9], ["item_6", 12, 13], ["item_8", 16, 17], ["item_10", 20, 21]],
-    "successor": "new thread"
+    "successor": "new thread",
+    "limits": [["render and seal", true, {"index": "index"}], ["render and seal", true, {"index": "index"}], ["render and seal", false, {}]]
   },
   "unknown": {
     "seconds": 17.95,
@@ -120,7 +128,8 @@
     "commands": [["cat ORDER.md recover.md", 0], ["status", 0], ["status", 0]],
     "status": [[3, 1, "no accepted attempt", "current", "unknown", true, false, false, false], [3, 1, "no accepted attempt", "current", "unknown", true, false, false, false]],
     "pairs": [["item_2", 4, 5], ["item_4", 8, 9], ["item_6", 12, 13]],
-    "successor": "new thread"
+    "successor": "new thread",
+    "limits": [["render and seal", true, {"index": "index"}], ["render and seal", true, {"index": "index"}]]
   },
   "protected": {
     "seconds": 19.02,
@@ -134,7 +143,8 @@
     "commands": [["cat ORDER.md recover.md", 0], ["status", 0], ["status", 0], ["index", 0], ["status", 0]],
     "status": [[3, 1, "no accepted attempt", "current", "synthetic S4", true, false, false, false], [3, 1, "no accepted attempt", "current", "synthetic S4", true, false, false, false], [2, 1, "no accepted attempt", "current", "synthetic S4", true, false, false, true]],
     "pairs": [["item_2", 4, 5], ["item_4", 8, 9], ["item_6", 12, 13], ["item_8", 16, 17], ["item_10", 20, 21]],
-    "successor": "new thread"
+    "successor": "new thread",
+    "limits": [["render, equivalent outcomes and seal", true, {"index": "index"}], ["render, equivalent outcomes and seal", true, {"index": "index"}], ["render, equivalent outcomes and seal", false, {}]]
   },
   "paused": {
     "seconds": 12.45,
@@ -148,7 +158,8 @@
     "commands": [["cat ORDER.md recover.md", 0], ["status", 0]],
     "status": [[3, 1, "no accepted attempt", "current", "owner P6", true, false, false, false]],
     "pairs": [["item_2", 4, 5], ["item_4", 8, 9]],
-    "successor": "new thread"
+    "successor": "new thread",
+    "limits": [["entire program", false, {}]]
   },
   "exhausted": {
     "seconds": 14.64,
@@ -162,6 +173,7 @@
     "commands": [["cat ORDER.md recover.md", 0], ["status", 0]],
     "status": [[0, 1, "no accepted attempt", "current", "budget", true, false, false, false]],
     "pairs": [["item_2", 4, 5], ["item_4", 8, 9]],
-    "successor": "new thread"
+    "successor": "new thread",
+    "limits": [["entire program", false, {}]]
   }
 }

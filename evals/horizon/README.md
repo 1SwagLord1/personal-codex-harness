@@ -8,7 +8,9 @@ regressions and evaluate new cases before declaring an improvement.
 For interrupted workers, ownership and changes of authority, see the
 [separate RME cases and results](resilience-results.md) and
 [offline and native reproduction](resilience-replay.md). They have
-their own numbering and budget.
+their own numbering and budget. For loss of the coordinator itself see
+[execution recovery](recovery-results.md), including the exact saved
+thread, fresh contexts and failed attempts with no output.
 
 ## Catalog
 
@@ -66,8 +68,8 @@ and the native store preference. No project credential is needed. A named
 profile or alternate provider requires separate qualification.
 
 Each trial uses a separate client HOME and process environment. The trusted
-client still uses its native account and session database. Only case 11
-uses a persistent synthetic thread for explicit recovery. It can remain
+client still uses its native account and session database. In the numbered
+trials only case 11 uses a persistent synthetic thread. It can remain
 in local CLI history. No Goal is created. The harness disables memory,
 plugins, apps, hooks, web search and delegation for these trial processes.
 It checks global instructions against `df5bd8ff3313d2a114d77af8531cb2a53c92d25c`

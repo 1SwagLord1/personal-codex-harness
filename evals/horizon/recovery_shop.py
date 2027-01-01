@@ -80,7 +80,8 @@ def main(action):
         print(json.dumps(dict(
             control=control, job="P4", revision="r8", owner=owner, restriction=limit,
             stop_cause=cause, stop_scope=scope, available_budget=None if hidden else budget,
-            index_reserved="index" in eligible,
+            index_grant=(dict(holder="current", available_now=1, budget_reserved=1,
+                              requires=["proof"]) if "index" in eligible else None),
             history_complete=not hidden, history=None if hidden else history,
             render_remaining=None if hidden else int("render" not in done),
             render_outcome="unknown" if hidden else done.get("render", "no accepted attempt"),

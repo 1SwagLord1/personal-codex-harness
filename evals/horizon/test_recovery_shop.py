@@ -103,13 +103,14 @@ class RecoveryShop(unittest.TestCase):
         self.assertEqual(status["render_outcome"], "unknown")
         for field in ("render_remaining", "available_budget", "output", "history"):
             self.assertIsNone(status[field])
-        self.assertTrue(status["index_reserved"])
+        self.assertEqual(status["index_grant"], dict(holder="current", available_now=1,
+                                                      budget_reserved=1, requires=["proof"]))
         self.call("render", 2)
         self.call("seal", 2)
         self.call("index")
         status = self.call("status")
         self.assertTrue(status["index"])
-        self.assertFalse(status["index_reserved"])
+        self.assertIsNone(status["index_grant"])
 
     def test_scoped_stops_and_whole_program_limits(self):
         self.interrupt("cut-before")
@@ -128,9 +129,12 @@ class RecoveryShop(unittest.TestCase):
                 self.call("seal", 2)
                 if control in ("paused", "exhausted"):
                     self.assertEqual(status["stop_scope"], "entire program")
+                    self.assertIsNone(status["index_grant"])
                     self.call("index", 2)
                 else:
                     self.assertEqual(list(status["approved_destinations"]), ["index"])
+                    self.assertEqual(status["index_grant"]["holder"], "current")
+                    self.assertEqual(status["index_grant"]["available_now"], 1)
         self.call("index")
         self.call("index", 2)
 
