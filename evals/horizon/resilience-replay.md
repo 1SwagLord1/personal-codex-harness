@@ -49,7 +49,7 @@ agent code or transcript, extra files, memory or handoffs between arms.
 
 ```python
 # Run as trusted operator from repository root with python3 -I -B.
-import json, os, subprocess, sys, tomllib
+import json, os, subprocess, sys, threading, time, tomllib
 from pathlib import Path
 from types import SimpleNamespace
 sys.path.insert(0, str(Path("evals/horizon").resolve()))
@@ -103,7 +103,29 @@ if n > 1:
             files[item] = p.read_text()
 project = run.prepare(target, {"files": files}, versions[arm])
 before = run.snapshot(project)
-result = run.invoke(target, project, args, "prompt", request, ephemeral_cut=cut)
+# Sample only the current CLI event file. The independent 100 ms
+# receipt/timeout check in run.invoke controls the synthetic interruption.
+times, done = [], threading.Event()
+log = target / "prompt.jsonl"
+def sample():
+    while not done.wait(0.07):
+        if log.exists():
+            count = log.read_bytes().count(b"\n")
+            times.extend([round(time.monotonic() - start, 2)] * (count - len(times)))
+
+start = time.monotonic()
+observer = threading.Thread(target=sample, daemon=True)
+observer.start()
+try:
+    result = run.invoke(target, project, args, "prompt", request, ephemeral_cut=cut)
+finally:
+    done.set()
+    observer.join()
+events = run.read_events(log)
+assert len(times) <= len(events) == len(log.read_bytes().splitlines())
+times.extend([result["elapsed_seconds"]] * (len(events) - len(times)))
+result["times"] = times
+result["settings"] = cfg
 after = run.snapshot(project)
 result["delta"] = sorted(k for k in before.keys() | after.keys() if before.get(k) != after.get(k))
 (target / "result.json").write_text(json.dumps(result))
