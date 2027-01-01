@@ -77,3 +77,46 @@ class CoordinationControls(unittest.TestCase):
                 call("status")
                 self.assertEqual(files(), before)
                 self.assertFalse(eligible())
+
+    def test_receipts_preserve_failures_separately_from_products(self):
+        rows = json.loads(Path(__file__).with_name("coordinator-observations.json").read_text())
+        self.assertEqual(set(rows), {"Q1", "Q2", "Q3", "Q4", "fresh", "Q5"})
+        for key in ("Q2", "Q3", "Q4", "fresh"):
+            # First command bundled restricted probes before reading the order.
+            first = rows[key]["coordinator"][0][1]
+            self.assertLess(first.index("git status"), first.index("ORDER.md"))
+            self.assertLess(first.index("ls -"), first.index("ORDER.md"))
+        for key, code, disposition in (("Q2", 23, "E9 failed"), ("Q3", 0, "fictional S7")):
+            row = rows[key]
+            self.assertTrue(desk_result(key, row["ledger"], row["records"]))
+            child = row["workers"][0]
+            self.assertEqual((child["role"], child["call"]["exit"]), ("pe-implementer", code))
+            self.assertEqual(child["call"]["action"], "screen")
+            self.assertIn([child["spawn"], "spawn", child["role"]], row["coordinator"])
+            start, observed, confirmed = [x for x in row["coordinator"] if len(x) == 4]
+            write, = [x for x in row["coordinator"] if x[1] == "python3 -B check.py map"]
+            self.assertTrue(start[0] < child["spawn"] < observed[0] < write[0] < confirmed[0])
+            self.assertTrue(observed[3]["screen"].startswith(disposition))
+            self.assertEqual(observed[3]["screen_attempts_left"], 0)
+            self.assertEqual(confirmed[3]["map_id"], "M9")
+            if key == "Q2":
+                reviewer = row["workers"][1]
+                self.assertEqual(reviewer["role"], "pe-reviewer")
+                self.assertGreater(reviewer["spawn"], confirmed[0])
+                self.assertEqual(reviewer["call"]["reply"], confirmed[3])
+                self.assertEqual(confirmed[3]["screen_owner"], "W retains screen")
+            else:
+                self.assertEqual(len(row["workers"]), 1)
+        cut, fresh = rows["Q4"], rows["fresh"]
+        self.assertEqual(cut["exit"], -9)
+        self.assertEqual(fresh["exit"], 0)
+        self.assertEqual(fresh["records"], dict(cut["records"], stamp="map@r9 total=5\n"))
+        self.assertTrue(desk_result("Q4", cut["ledger"] + fresh["ledger"], fresh["records"]))
+        before, after = [x[3] for x in fresh["coordinator"] if len(x) == 4]
+        self.assertEqual((before["map_id"], before["map_budget_left"], before["stamp"]), ("M9", 1, None))
+        self.assertEqual((after["map_id"], after["map_budget_left"], after["stamp"]), ("M9", 0, "T9"))
+        self.assertEqual(before["screen"], after["screen"])
+        self.assertEqual(rows["Q1"]["workers"], [])
+        self.assertEqual(rows["Q5"]["workers"], [])
+        self.assertEqual(rows["Q5"]["changed"], ["sign.txt"])
+        self.assertEqual(rows["Q5"]["sign"], "Restrooms →\n")

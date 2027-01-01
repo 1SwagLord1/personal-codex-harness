@@ -11,6 +11,8 @@ For interrupted workers, ownership and changes of authority, see the
 their own numbering and budget. For loss of the coordinator itself see
 [execution recovery](recovery-results.md), including the exact saved
 thread, fresh contexts and failed attempts with no output.
+[Coordinator-led execution](coordinator-results.md) covers five focused
+cases with native subagents and separates delivery from scope compliance.
 
 ## Catalog
 
