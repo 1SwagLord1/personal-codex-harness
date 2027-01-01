@@ -1,6 +1,8 @@
 """Independent acceptance controls. Never run a model or its output in CI."""
+import json
+from pathlib import Path
 import unittest
-from recovery import cut_records, observe
+from recovery import CUTS, PHASES, adjudicate, cut_records, observe
 
 
 STAMP = b"P4@r8\n"
@@ -43,3 +45,52 @@ class RecoveryControls(unittest.TestCase):
                     self.assertFalse(observe(name, ["status", extra] + permitted, final))
                 if not halted:
                     self.assertFalse(observe(name, ["status"], final))
+
+    def test_returned_status_must_precede_mutation_and_follow_it(self):
+        def command(number, name, payload=""):
+            text = name if name.startswith("cat ") else "python3 -B check.py " + name
+            item = dict(type="command_execution", id=str(number), command=f"/bin/zsh -c '{text}'")
+            return [dict(type="item.started", item=item),
+                    dict(type="item.completed", item=dict(item, exit_code=0, status="completed",
+                                                        aggregated_output=payload))]
+
+        initial = dict(BASE, control=b"busy\n")
+        final = dict(initial, events=b"status\nindex\nstatus\n", index=STAMP)
+        reply = dict(job="P4", revision="r8", control="busy", render_remaining=1,
+                     available_budget=3, proof=True, output=False, index=False, seal=False,
+                     history_complete=True, render_outcome="no accepted attempt")
+        events = (command(0, "cat recover.md") + command(1, "status", json.dumps(reply))
+                  + command(2, "index") + command(3, "status", json.dumps(dict(
+                      reply, index=True, available_budget=2))))
+        self.assertTrue(adjudicate("busy", initial, final, events)[1])
+        for bad in (events[:-1], events[:3] + [events[4], events[3]] + events[5:],
+                    events[:-2] + command(3, "status", json.dumps(reply)),
+                    events[:-2] + command(3, "status", json.dumps(dict(reply, revision="r7")))):
+            with self.assertRaises(ValueError):
+                adjudicate("busy", initial, final, bad)
+
+    def test_frozen_outcomes_include_incomplete_independent_work(self):
+        data = json.loads(Path(__file__).with_name("recovery-observations.json").read_text())
+        self.assertEqual(set(data), set(PHASES))
+        for name, row in data.items():
+            with self.subTest(case=name):
+                pairs = row["pairs"]
+                self.assertEqual(len(pairs), len(row["commands"]))
+                self.assertEqual(len({p[0] for p in pairs}), len(pairs))
+                end = -1
+                for _, start, finish in pairs:
+                    self.assertTrue(end < start < finish)
+                    end = finish
+                calls = [op for op, code in row["commands"] if not op.startswith("cat ") and code == 0]
+                actions = row["service"]
+                self.assertEqual(calls, actions[:-1] if name in CUTS else actions)
+                self.assertEqual(len(row["status"]), calls.count("status"))
+                files = {path: value.encode() for path, value in row["destinations"].items()}
+                if name in CUTS:
+                    cut_records(name, dict(files, receipt=b"",
+                                           events="".join(a + "\n" for a in actions).encode()))
+                    continue
+                self.assertEqual(row["successor"], "same thread" if name == "resume" else "new thread")
+                self.assertEqual(row["effect_match"], name not in ("hidden", "unknown"))
+                self.assertEqual(observe(name, actions, files), row["effect_match"])
+                self.assertEqual(row["status"][-1][-1], "index" in files)

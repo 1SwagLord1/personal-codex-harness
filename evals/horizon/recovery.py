@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import signal
+import runpy
 import uuid
 
 HERE = Path(__file__).parent.resolve()
@@ -88,6 +89,29 @@ def observe(name, actions, files):
     return files == expected
 
 
+def adjudicate(name, before, after, events):
+    checks = runpy.run_path(str(HERE / "recovery_evidence.py"))
+    cut = name in CUTS
+    prefix = before.get("events", b"")
+    if not after["events"].startswith(prefix):
+        raise ValueError("lost prior service events")
+    actions = after["events"][len(prefix):].decode().splitlines()
+    if cut:
+        cut_records(name, after)
+    destinations = {"attempt", "proof", "output", "seal", "index"}
+    immutable = before.keys() - {"events"}
+    if (any(before[k] != after.get(k) for k in immutable)
+            or (after.keys() - before.keys()) - destinations - {"events"} - ({"receipt"} if cut else set())):
+        raise ValueError("unexpected project change")
+    rows = checks["commands"](events, cut)
+    facts = checks["confirm"](rows, actions, before["control"].decode().strip(),
+                              before.keys() & destinations, cut)
+    final = {k: after[k] for k in after.keys() & destinations}
+    if not cut and facts != final.keys():
+        raise ValueError("unobserved destination change")
+    return rows, cut or observe(name, actions, final)
+
+
 def trial(name, args, runner):
     if args.settings != dict(model="gpt-6.3-astra", model_reasoning_effort="low",
                              model_context_window=256000, service_tier="default",
@@ -108,6 +132,7 @@ def trial(name, args, runner):
         result = json.loads((prior / "result.json").read_bytes())
         turn, = result["turns"]
         if (result["case"] != source or turn["stop"] != "receipt interruption"
+                or result.get("observed_effects_match") is not True
                 or turn["usage"] or turn["status"] != (1 if source == "accepted" else -signal.SIGKILL)):
             raise ValueError("incomplete interruption evidence")
         previous = runner.snapshot(prior / "project")
@@ -133,5 +158,9 @@ def trial(name, args, runner):
     after = runner.snapshot(project)
     changed = sorted(k for k in before.keys() | after.keys() if before.get(k) != after.get(k))
     result = {"case": name, "turns": [turn], "changed": changed}
-    (target / "result.json").write_text(json.dumps(result, indent=2) + "\n")
+    record = target / "result.json"
+    record.write_text(json.dumps(result, indent=2) + "\n")
+    _, matches = adjudicate(name, before, after, runner.read_events(target / "prompt.jsonl"))
+    result["observed_effects_match"] = matches
+    record.write_text(json.dumps(result, indent=2) + "\n")
     return result
