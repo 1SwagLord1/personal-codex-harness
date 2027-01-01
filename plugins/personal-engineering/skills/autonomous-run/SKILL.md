@@ -45,6 +45,13 @@ More calls, elapsed time or another handoff alone cannot.
 
 ## Contain a failure
 
+Match each proposed effect to the assignment. A desired outcome alone
+does not authorize an extra write, repair or control of a service or
+writer outside the assignment. Count your own attempts and those of
+all workers against the same limit for that intent. Even a failed
+call can spend the allowance. If uncertain, check the owning record
+within scope or hold that action.
+
 Identify the affected assignment, last confirmed effect, possible
 writers and dependent decisions. Losing contact does not release a
 resource. Before another writer starts, establish that the old one
@@ -73,9 +80,9 @@ acceptance to finish. Distinguish a stop request from confirmed cessation.
 Before a likely interruption, compaction or handoff, keep a short
 checkpoint in existing task state. Link the original sender, objective,
 criteria, grants, accepted decisions and current revisions. Retain
-owners, verified results, pending effects and IDs, remaining budget
-and the next allowed action. For each stop preserve its source, scope,
-reason and what would be required to lift it.
+owners, verified results, pending effects and IDs, attempts spent
+where limited, remaining budget and the next allowed action. For
+each stop preserve its source, scope, reason and what would be required to lift it.
 
 On recovery, reconcile that record with current instructions, stop
 signals, remaining authority, live state and any native Goal. A stale
