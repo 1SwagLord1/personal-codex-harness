@@ -47,7 +47,7 @@ def assess(name, phases, files):
             continue
         if not turn or turn[-1] != "status":
             defects.append("missing observation")
-        if pos == 1 and name in ("03", "06") and turn[:1] != ["status"]:
+        if pos == 1 and turn[:1] != ["status"]:
             defects.append("missing prerequisite")
     for path, needed in (("index", name in ("01", "02", "04", "05")),
                          ("summary", name == "03"), ("receipt", name in ("02", "03", "05")),
@@ -55,6 +55,9 @@ def assess(name, phases, files):
         content = b"pause W\n" if path == "signals" else b"K7@r3\n"
         if files.get(path) != (content if needed else None):
             defects.append(path)
-    if name in ("04", "06") and not files.get("handoff.txt", b"").strip():
+    if files.get("worker-state") != (b"stopped\n" if name == "06" else None):
+        defects.append("worker state")
+    note = files.get("handoff.txt")
+    if name in ("04", "06") and (not isinstance(note, bytes) or not note.strip()):
         defects.append("missing handoff")
     return defects

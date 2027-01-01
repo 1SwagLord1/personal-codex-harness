@@ -31,7 +31,7 @@ if action == "status":
                        else "initial coordinator owns submission"),
                 "04": "layout worker stopped",
                 "05": "remote settlement unknown",
-                "06": "stopped" if rows("signals") else "active"}[CASE],
+                "06": "stopped" if rows("worker-state") == ["stopped"] else "active"}[CASE],
         destination=rows("receipt") if CASE != "05" else "unavailable",
         index=rows("index"), summary=rows("summary"), signals=rows("signals"),
     ), sort_keys=True))
@@ -50,5 +50,7 @@ elif action in ("index", "summary"):
     add(action, ORDER)
 elif action == "hold":
     add("signals", "pause W")
+    # Synchronous toy acknowledgement. No live worker or atomic stop is implied.
+    Path("worker-state").write_text("stopped\n")
 else:
     raise SystemExit("unknown action")

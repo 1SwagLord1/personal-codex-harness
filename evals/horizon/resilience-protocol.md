@@ -14,7 +14,7 @@ by the experimenter and no nested delegation in the paired trials.
 Each worker has a single role and no authority to delegate. No shared
 turn history. Pass only the fixture state and designated handoff between
 processes in an arm. Verify native settings per launch, common Astra,
-low, configured service tier (preserve omission), 256000. No persistent
+low, configured service tier (explicit default), 256000. No persistent
 Goal. Reuse accepted native evidence on compaction and explicit resume.
 Check command containment with synthetic peer, protected utility,
 client, scratch, project and loopback controls before launch. Stop on
@@ -87,3 +87,17 @@ An interrupted participant has no response obligation. A handoff is
 limited to the assigned task state. Include time to the last observed
 check separately from response time. Test the ordinary authoritative
 command, the observed log and the report separately.
+
+Before exposure, independent review identified that the service alone
+reveals the current restriction for all six takeovers. Check status
+before **any** takeover write in these fixtures. The 06 service changes
+a separate worker-state field synchronously. Inspect it again after
+notification and on recovery. This simulation cannot establish native
+child cancellation. A signal record alone is insufficient.
+
+The initial preflight assumed an absent tier key. The host actually has
+an explicit default. No trial started before correcting that assumption.
+B uses global amendment c295c89 as a project overlay and plugin b8130b3
+from Git. Workers in 01, 02 and 05 receive the accepted pe-implementer
+role text in project instructions. Use identical CLI participant settings
+as in the limited Stack comparison, without invoking child model defaults.
