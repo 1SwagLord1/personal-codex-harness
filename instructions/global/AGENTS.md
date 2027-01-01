@@ -131,7 +131,7 @@ After compaction or recovery, reconcile that checkpoint with current instruction
 Reuse evidence that still applies. Recheck what may have changed.
 An unknown stop cause rules out automatic retry. After a technical failure, timeout or uncertain result,
 inspect the destination and reconcile effects, owners and remaining attempts before retry or reassignment.
-Verify command cessation and resource release before transferring ownership.
+Before transferring ownership, confirm prior writers can no longer act, commands have ended and resources are released.
 Repeat a consequential action only when safe and authorized. Leave it pending if duplication cannot be ruled out.
 
 ## Prove the result and prevent recurrence
